@@ -73,6 +73,7 @@ class ImageStorageManager(private val context: Context) {
         bitmap: Bitmap,
         quality: Int,
         bgType: BgType,
+        chooserTitle: String,
         scope: CoroutineScope,
         onFinished: (Boolean) -> Unit
     ) {
@@ -96,7 +97,7 @@ class ImageStorageManager(private val context: Context) {
                         putExtra(Intent.EXTRA_STREAM, contentUri)
                         type = "image/*"
                     }
-                    val chooser = Intent.createChooser(shareIntent, "Share generated text image via:")
+                    val chooser = Intent.createChooser(shareIntent, chooserTitle)
                     chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     context.startActivity(chooser)
                     withContext(Dispatchers.Main) { onFinished(true) }

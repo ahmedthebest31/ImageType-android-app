@@ -1,0 +1,123 @@
+<resources>
+    <string name="app_name">ImageType</string>
+
+    <!-- Colors -->
+    <string name="color_white">Putih</string>
+    <string name="color_black">Hitam</string>
+    <string name="color_red">Merah</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_islamic_green">Hijau Islami</string>
+    <string name="color_yellow">Kuning</string>
+    <string name="color_orange">Oranye</string>
+    <string name="color_pink">Merah muda</string>
+    <string name="color_purple">Ungu</string>
+    <string name="color_gray">Abu-abu</string>
+    <string name="color_cyan">Sian</string>
+    <string name="color_magenta">Magenta</string>
+    <string name="color_light_blue">Biru muda</string>
+    <string name="color_light_green">Hijau muda</string>
+
+    <!-- Text Positions -->
+    <string name="pos_top_left">Kiri atas</string>
+    <string name="pos_top_center">Tengah atas</string>
+    <string name="pos_top_right">Kanan atas</string>
+    <string name="pos_middle_left">Kiri tengah</string>
+    <string name="pos_center">Tengah</string>
+    <string name="pos_middle_right">Kanan tengah</string>
+    <string name="pos_bottom_left">Kiri bawah</string>
+    <string name="pos_bottom_center">Tengah bawah</string>
+    <string name="pos_bottom_right">Kanan bawah</string>
+
+    <!-- Background Types -->
+    <string name="bg_solid">Warna solid</string>
+    <string name="bg_transparent">Transparan</string>
+    <string name="bg_existing">Gambar yang ada</string>
+
+    <!-- Dimensions -->
+    <string name="dim_standard">Standar (1920x1080)</string>
+    <string name="dim_hd">Standar HD (1280x720)</string>
+    <string name="dim_square">Persegi (1080x1080)</string>
+    <string name="dim_portrait">Potret/Reels (1080x1920)</string>
+    <string name="dim_4_3">4:3 (1024x768)</string>
+    <string name="dim_3_4">3:4 (768x1024)</string>
+    <string name="dim_ultrawide">Ultrawide (2560x1080)</string>
+    <string name="dim_twitter">Header Twitter (1500x500)</string>
+
+    <!-- Qualities -->
+    <string name="qual_high">100%% (Tinggi)</string>
+    <string name="qual_medium">80%% (Sedang)</string>
+    <string name="qual_low">60%% (Rendah)</string>
+
+    <!-- Font Styles -->
+    <string name="style_regular">Reguler</string>
+    <string name="style_bold">Tebal</string>
+    <string name="style_italic">Miring</string>
+    <string name="style_bold_italic">Tebal miring</string>
+
+    <!-- App Theme -->
+    <string name="theme_dark">Mode gelap</string>
+    <string name="theme_light">Mode terang</string>
+    <string name="theme_system">Bawaan sistem</string>
+    <string name="language_system_default">Bawaan sistem</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_editor">Editor</string>
+    <string name="tab_preview">Pratinjau</string>
+    <string name="tab_settings">Pengaturan</string>
+
+    <!-- UI Labels -->
+    <string name="paste_success">Teks ditempel dari papan klip</string>
+    <string name="paste_error">Tidak dapat membaca papan klip</string>
+    <string name="save_error">Gagal menyimpan gambar</string>
+    <string name="share_error">Gagal membagikan gambar</string>
+    <string name="font_size_slider">Ukuran font</string>
+    <string name="font_size_label">Ukuran: %1$d</string>
+    <string name="fit_text_checkbox">Sesuaikan teks dengan gambar</string>
+    <string name="enable_shadow_label">Bayangan</string>
+    <string name="input_placeholder">Ketik teks Anda di sini?</string>
+    <string name="paste_button">Tempel</string>
+    <string name="text_position_label">Posisi</string>
+    <string name="font_family_label">Font</string>
+    <string name="font_style_label">Gaya</string>
+    <string name="font_loading">Memuat %1$s?</string>
+    <string name="text_color_label">Warna teks</string>
+    <string name="dimensions_label">Dimensi</string>
+    <string name="bg_type_label">Latar belakang</string>
+    <string name="bg_color_label">Warna latar belakang</string>
+    <string name="existing_image_button">Pilih gambar</string>
+    <string name="bg_selected">Gambar latar belakang dipilih</string>
+    <string name="image_quality_label">Kualitas</string>
+    <string name="error_empty_text">Silakan masukkan teks terlebih dahulu</string>
+    <string name="success_save">Gambar disimpan ke galeri</string>
+    <string name="save_gallery_button">Simpan</string>
+    <string name="share_image_button">Bagikan</string>
+    <string name="rendering_label">Merender pratinjau?</string>
+    <string name="zoom_out">Perkecil</string>
+    <string name="zoom_in">Perbesar</string>
+    <string name="zoom_level">Zoom %1$d%%</string>
+    <string name="preview_description">Pratinjau gambar yang menampilkan teks Anda di atas latar belakang yang dipilih</string>
+    <string name="no_preview_available">Pratinjau tidak tersedia</string>
+    <string name="template_name_error">Silakan masukkan nama template</string>
+    <string name="share_app_title">Bagikan ImageType</string>
+    <string name="theme_label">Tema</string>
+    <string name="language_label">Bahasa</string>
+    <string name="haptic_toggle">Umpan balik haptik</string>
+    <string name="template_name_placeholder">Nama template?</string>
+    <string name="success_template">Template disimpan</string>
+    <string name="save_template_button">Simpan template</string>
+    <string name="load_template_label">Muat template</string>
+    <string name="template_loaded">Template "%1$s" dimuat</string>
+    <string name="delete_template_button">Hapus</string>
+    <string name="template_deleted">Template dihapus</string>
+    <string name="about_downloads_button">Tentang &amp; unduhan</string>
+    <string name="share_app_button">Bagikan aplikasi</string>
+    <string name="rate_app_button">Beri nilai aplikasi</string>
+
+    <string name="share_chooser_title">Bagikan gambar yang dibuat</string>
+
+    <!-- Accessibility / state -->
+    <string name="state_checked">Dicentang</string>
+    <string name="state_unchecked">Tidak dicentang</string>
+    <string name="dropdown_selection_a11y">%1$s: %2$s. Ketuk dua kali untuk mengubah.</string>
+</resources>

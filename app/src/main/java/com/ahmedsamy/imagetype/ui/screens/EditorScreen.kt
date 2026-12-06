@@ -100,6 +100,9 @@ fun TabEditorWorkspace(viewModel: EditorViewModel, snackbarHostState: SnackbarHo
     val fontSizeSliderText = stringRes(R.string.font_size_slider)
     val fontSizeLabelText = stringRes(R.string.font_size_label)
     val inputPlaceholderText = stringRes(R.string.input_placeholder)
+    val stateCheckedText = stringRes(R.string.state_checked)
+    val stateUncheckedText = stringRes(R.string.state_unchecked)
+    val shareChooserTitleText = stringRes(R.string.share_chooser_title)
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -160,12 +163,14 @@ fun TabEditorWorkspace(viewModel: EditorViewModel, snackbarHostState: SnackbarHo
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
                 ) {
                     Row(
-                        modifier = Modifier.semantics(mergeDescendants = true) {},
+                        modifier = Modifier.semantics(mergeDescendants = true) {
+                            role = Role.Button
+                        },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             Icons.Default.ContentPaste,
-                            contentDescription = stringRes(R.string.paste_button),
+                            contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(Modifier.width(8.dp))
@@ -193,7 +198,10 @@ fun TabEditorWorkspace(viewModel: EditorViewModel, snackbarHostState: SnackbarHo
                             if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                         }
                         .padding(8.dp)
-                        .semantics(mergeDescendants = true) {},
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Checkbox
+                            stateDescription = if (fitText) stateCheckedText else stateUncheckedText
+                        },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(
@@ -309,7 +317,10 @@ fun TabEditorWorkspace(viewModel: EditorViewModel, snackbarHostState: SnackbarHo
                             if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                         }
                         .padding(8.dp)
-                        .semantics(mergeDescendants = true) {},
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Checkbox
+                            stateDescription = if (textShadow) stateCheckedText else stateUncheckedText
+                        },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(
@@ -457,7 +468,8 @@ fun TabEditorWorkspace(viewModel: EditorViewModel, snackbarHostState: SnackbarHo
                     if (inputText.isBlank()) {
                         scope.launch { snackbarHostState.showSnackbar(errorText) }
                     } else {
-                        viewModel.shareGeneratedImage { success ->
+                        val chooserTitle = shareChooserTitleText
+                        viewModel.shareGeneratedImage(chooserTitle) { success ->
                             if (!success) {
                                 scope.launch { snackbarHostState.showSnackbar(shareErrorText) }
                             }
@@ -472,10 +484,12 @@ fun TabEditorWorkspace(viewModel: EditorViewModel, snackbarHostState: SnackbarHo
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
             ) {
                 Row(
-                    modifier = Modifier.semantics(mergeDescendants = true) {},
+                    modifier = Modifier.semantics(mergeDescendants = true) {
+                        role = Role.Button
+                    },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.Share, contentDescription = stringRes(R.string.share_image_button))
+                    Icon(Icons.Default.Share, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(stringRes(R.string.share_image_button), style = MaterialTheme.typography.titleMedium)
                 }

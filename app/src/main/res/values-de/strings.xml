@@ -45,9 +45,9 @@
     <string name="dim_twitter">Twitter-Header (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100% (Hoch)</string>
-    <string name="qual_medium">80% (Mittel)</string>
-    <string name="qual_low">60% (Niedrig)</string>
+    <string name="qual_high">100%% (Hoch)</string>
+    <string name="qual_medium">80%% (Mittel)</string>
+    <string name="qual_low">60%% (Niedrig)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Standard</string>
@@ -115,4 +115,11 @@
     <string name="about_downloads_button">Über die App &amp; Downloads</string>
     <string name="share_app_button">App teilen</string>
     <string name="rate_app_button">App bewerten</string>
+
+    <string name="share_chooser_title">Erzeugtes Bild teilen</string>
+
+    <!-- Accessibility / state -->
+    <string name="state_checked">Aktiviert</string>
+    <string name="state_unchecked">Nicht aktiviert</string>
+    <string name="dropdown_selection_a11y">%1$s: %2$s. Zum Ändern doppeltippen.</string>
 </resources>

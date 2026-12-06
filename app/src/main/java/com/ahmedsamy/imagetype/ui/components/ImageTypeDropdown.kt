@@ -20,12 +20,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.ahmedsamy.imagetype.R
 import com.ahmedsamy.imagetype.util.LocalAppLanguage
+import com.ahmedsamy.imagetype.util.resolveLanguage
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,11 +45,13 @@ fun <T> ImageTypeDropdown(
 ) {
     var expanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val localConfig = LocalConfiguration.current
     val currentLang = LocalAppLanguage.current
+    val resolvedLang = resolveLanguage(currentLang)
 
-    val localizedContext = remember(context, currentLang) {
-        val locale = Locale.forLanguageTag(currentLang)
-        val config = Configuration(context.resources.configuration).apply {
+    val localizedContext = remember(context, localConfig, resolvedLang) {
+        val locale = Locale.forLanguageTag(resolvedLang)
+        val config = Configuration(localConfig).apply {
             setLocale(locale)
         }
         context.createConfigurationContext(config)
@@ -84,7 +88,11 @@ fun <T> ImageTypeDropdown(
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable, true)
                 .fillMaxWidth()
                 .clearAndSetSemantics {
-                    contentDescription = "$label: Selected ${localizedGetLabel(selectedOption)}. Double-tap to change."
+                    contentDescription = localizedContext.getString(
+                        R.string.dropdown_selection_a11y,
+                        label,
+                        localizedGetLabel(selectedOption)
+                    )
                 }
         )
         ExposedDropdownMenu(

@@ -45,9 +45,9 @@
     <string name="dim_twitter">En-tête Twitter (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100% (Haute)</string>
-    <string name="qual_medium">80% (Moyenne)</string>
-    <string name="qual_low">60% (Basse)</string>
+    <string name="qual_high">100%% (Haute)</string>
+    <string name="qual_medium">80%% (Moyenne)</string>
+    <string name="qual_low">60%% (Basse)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Normal</string>
@@ -115,4 +115,11 @@
     <string name="about_downloads_button">À propos et téléchargements</string>
     <string name="share_app_button">Partager l\'application</string>
     <string name="rate_app_button">Noter l\'application</string>
+
+    <string name="share_chooser_title">Partager l\'image générée</string>
+
+    <!-- Accessibility / state -->
+    <string name="state_checked">Coché</string>
+    <string name="state_unchecked">Décoché</string>
+    <string name="dropdown_selection_a11y">%1$s : %2$s. Appuyez deux fois pour modifier.</string>
 </resources>

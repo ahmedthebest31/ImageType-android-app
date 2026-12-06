@@ -75,6 +75,8 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
     val templateLoadedText = stringRes(R.string.template_loaded)
     val deleteTemplateText = stringRes(R.string.delete_template_button)
     val templateDeletedText = stringRes(R.string.template_deleted)
+    val stateCheckedText = stringRes(R.string.state_checked)
+    val stateUncheckedText = stringRes(R.string.state_unchecked)
 
     Column(
         modifier = Modifier
@@ -104,11 +106,19 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                val languages = listOf("system", "en", "ar", "fr", "it", "tr", "de", "es")
+                val languages = listOf("system", "en", "ar", "de", "es", "fr", "in", "it", "pt", "ru", "tr")
                 val languageDisplayNames = mapOf(
                     "system" to stringRes(R.string.language_system_default),
-                    "en" to "English", "ar" to "\u0627\u0644\u0639\u0631\u0628\u064a\u0629", "fr" to "Fran\u00e7ais",
-                    "it" to "Italiano", "tr" to "T\u00fcrk\u00e7e", "de" to "Deutsch", "es" to "Espa\u00f1ol"
+                    "en" to "English",
+                    "ar" to "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+                    "de" to "Deutsch",
+                    "es" to "Espa\u00f1ol",
+                    "fr" to "Fran\u00e7ais",
+                    "in" to "Bahasa Indonesia",
+                    "it" to "Italiano",
+                    "pt" to "Portugu\u00eas",
+                    "ru" to "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+                    "tr" to "T\u00fcrk\u00e7e"
                 )
 
                 ImageTypeDropdown(
@@ -130,7 +140,10 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
                             if (!hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                         }
                         .padding(8.dp)
-                        .semantics(mergeDescendants = true) {},
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Checkbox
+                            stateDescription = if (hapticsEnabled) stateCheckedText else stateUncheckedText
+                        },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(
@@ -239,7 +252,7 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Button(
                     onClick = {
@@ -274,7 +287,9 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)
                 ) {
                     Row(
-                        modifier = Modifier.semantics(mergeDescendants = true) {},
+                        modifier = Modifier.semantics(mergeDescendants = true) {
+                            role = Role.Button
+                        },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(Icons.Default.Share, contentDescription = null)
@@ -306,7 +321,9 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)
                 ) {
                     Row(
-                        modifier = Modifier.semantics(mergeDescendants = true) {},
+                        modifier = Modifier.semantics(mergeDescendants = true) {
+                            role = Role.Button
+                        },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(Icons.Default.StarRate, contentDescription = null)

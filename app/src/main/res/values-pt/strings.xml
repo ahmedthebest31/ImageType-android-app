@@ -1,0 +1,123 @@
+<resources>
+    <string name="app_name">ImageType</string>
+
+    <!-- Colors -->
+    <string name="color_white">Branco</string>
+    <string name="color_black">Preto</string>
+    <string name="color_red">Vermelho</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_green">Verde</string>
+    <string name="color_islamic_green">Verde islâmico</string>
+    <string name="color_yellow">Amarelo</string>
+    <string name="color_orange">Laranja</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_purple">Roxo</string>
+    <string name="color_gray">Cinza</string>
+    <string name="color_cyan">Ciano</string>
+    <string name="color_magenta">Magenta</string>
+    <string name="color_light_blue">Azul-claro</string>
+    <string name="color_light_green">Verde-claro</string>
+
+    <!-- Text Positions -->
+    <string name="pos_top_left">Superior esquerdo</string>
+    <string name="pos_top_center">Superior central</string>
+    <string name="pos_top_right">Superior direito</string>
+    <string name="pos_middle_left">Centro esquerdo</string>
+    <string name="pos_center">Centro</string>
+    <string name="pos_middle_right">Centro direito</string>
+    <string name="pos_bottom_left">Inferior esquerdo</string>
+    <string name="pos_bottom_center">Inferior central</string>
+    <string name="pos_bottom_right">Inferior direito</string>
+
+    <!-- Background Types -->
+    <string name="bg_solid">Cor sólida</string>
+    <string name="bg_transparent">Transparente</string>
+    <string name="bg_existing">Imagem existente</string>
+
+    <!-- Dimensions -->
+    <string name="dim_standard">Padrão (1920x1080)</string>
+    <string name="dim_hd">Padrão HD (1280x720)</string>
+    <string name="dim_square">Quadrado (1080x1080)</string>
+    <string name="dim_portrait">Retrato/Reels (1080x1920)</string>
+    <string name="dim_4_3">4:3 (1024x768)</string>
+    <string name="dim_3_4">3:4 (768x1024)</string>
+    <string name="dim_ultrawide">Ultrawide (2560x1080)</string>
+    <string name="dim_twitter">Cabeçalho do Twitter (1500x500)</string>
+
+    <!-- Qualities -->
+    <string name="qual_high">100%% (Alta)</string>
+    <string name="qual_medium">80%% (Média)</string>
+    <string name="qual_low">60%% (Baixa)</string>
+
+    <!-- Font Styles -->
+    <string name="style_regular">Normal</string>
+    <string name="style_bold">Negrito</string>
+    <string name="style_italic">Itálico</string>
+    <string name="style_bold_italic">Negrito itálico</string>
+
+    <!-- App Theme -->
+    <string name="theme_dark">Modo escuro</string>
+    <string name="theme_light">Modo claro</string>
+    <string name="theme_system">Padrão do sistema</string>
+    <string name="language_system_default">Padrão do sistema</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_editor">Editor</string>
+    <string name="tab_preview">Pré-visualização</string>
+    <string name="tab_settings">Configurações</string>
+
+    <!-- UI Labels -->
+    <string name="paste_success">Texto colado da área de transferência</string>
+    <string name="paste_error">Não foi possível ler a área de transferência</string>
+    <string name="save_error">Falha ao salvar a imagem</string>
+    <string name="share_error">Falha ao compartilhar a imagem</string>
+    <string name="font_size_slider">Tamanho da fonte</string>
+    <string name="font_size_label">Tamanho: %1$d</string>
+    <string name="fit_text_checkbox">Ajustar texto à imagem</string>
+    <string name="enable_shadow_label">Sombra</string>
+    <string name="input_placeholder">Digite seu texto aqui?</string>
+    <string name="paste_button">Colar</string>
+    <string name="text_position_label">Posição</string>
+    <string name="font_family_label">Fonte</string>
+    <string name="font_style_label">Estilo</string>
+    <string name="font_loading">Carregando %1$s?</string>
+    <string name="text_color_label">Cor do texto</string>
+    <string name="dimensions_label">Dimensões</string>
+    <string name="bg_type_label">Fundo</string>
+    <string name="bg_color_label">Cor do fundo</string>
+    <string name="existing_image_button">Escolher imagem</string>
+    <string name="bg_selected">Imagem de fundo selecionada</string>
+    <string name="image_quality_label">Qualidade</string>
+    <string name="error_empty_text">Digite algum texto primeiro</string>
+    <string name="success_save">Imagem salva na galeria</string>
+    <string name="save_gallery_button">Salvar</string>
+    <string name="share_image_button">Compartilhar</string>
+    <string name="rendering_label">Renderizando pré-visualização?</string>
+    <string name="zoom_out">Diminuir zoom</string>
+    <string name="zoom_in">Aumentar zoom</string>
+    <string name="zoom_level">Zoom %1$d%%</string>
+    <string name="preview_description">Pré-visualização da imagem mostrando seu texto sobre o fundo selecionado</string>
+    <string name="no_preview_available">Nenhuma pré-visualização disponível</string>
+    <string name="template_name_error">Digite um nome para o modelo</string>
+    <string name="share_app_title">Compartilhar ImageType</string>
+    <string name="theme_label">Tema</string>
+    <string name="language_label">Idioma</string>
+    <string name="haptic_toggle">Resposta tátil</string>
+    <string name="template_name_placeholder">Nome do modelo?</string>
+    <string name="success_template">Modelo salvo</string>
+    <string name="save_template_button">Salvar modelo</string>
+    <string name="load_template_label">Carregar modelo</string>
+    <string name="template_loaded">Modelo "%1$s" carregado</string>
+    <string name="delete_template_button">Excluir</string>
+    <string name="template_deleted">Modelo excluído</string>
+    <string name="about_downloads_button">Sobre e downloads</string>
+    <string name="share_app_button">Compartilhar app</string>
+    <string name="rate_app_button">Avaliar o app</string>
+
+    <string name="share_chooser_title">Compartilhar imagem gerada</string>
+
+    <!-- Accessibility / state -->
+    <string name="state_checked">Marcado</string>
+    <string name="state_unchecked">Não marcado</string>
+    <string name="dropdown_selection_a11y">%1$s: %2$s. Toque duas vezes para alterar.</string>
+</resources>

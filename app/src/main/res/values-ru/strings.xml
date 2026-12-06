@@ -1,0 +1,123 @@
+<resources>
+    <string name="app_name">ImageType</string>
+
+    <!-- Colors -->
+    <string name="color_white">Белый</string>
+    <string name="color_black">Чёрный</string>
+    <string name="color_red">Красный</string>
+    <string name="color_blue">Синий</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_islamic_green">Исламский зелёный</string>
+    <string name="color_yellow">Жёлтый</string>
+    <string name="color_orange">Оранжевый</string>
+    <string name="color_pink">Розовый</string>
+    <string name="color_purple">Фиолетовый</string>
+    <string name="color_gray">Серый</string>
+    <string name="color_cyan">Голубой</string>
+    <string name="color_magenta">Пурпурный</string>
+    <string name="color_light_blue">Светло-синий</string>
+    <string name="color_light_green">Светло-зелёный</string>
+
+    <!-- Text Positions -->
+    <string name="pos_top_left">Сверху слева</string>
+    <string name="pos_top_center">Сверху по центру</string>
+    <string name="pos_top_right">Сверху справа</string>
+    <string name="pos_middle_left">По центру слева</string>
+    <string name="pos_center">По центру</string>
+    <string name="pos_middle_right">По центру справа</string>
+    <string name="pos_bottom_left">Снизу слева</string>
+    <string name="pos_bottom_center">Снизу по центру</string>
+    <string name="pos_bottom_right">Снизу справа</string>
+
+    <!-- Background Types -->
+    <string name="bg_solid">Сплошной цвет</string>
+    <string name="bg_transparent">Прозрачный</string>
+    <string name="bg_existing">Существующее изображение</string>
+
+    <!-- Dimensions -->
+    <string name="dim_standard">Стандарт (1920x1080)</string>
+    <string name="dim_hd">Стандарт HD (1280x720)</string>
+    <string name="dim_square">Квадрат (1080x1080)</string>
+    <string name="dim_portrait">Портрет/Reels (1080x1920)</string>
+    <string name="dim_4_3">4:3 (1024x768)</string>
+    <string name="dim_3_4">3:4 (768x1024)</string>
+    <string name="dim_ultrawide">Ультраширокий (2560x1080)</string>
+    <string name="dim_twitter">Шапка Twitter (1500x500)</string>
+
+    <!-- Qualities -->
+    <string name="qual_high">100%% (Высокое)</string>
+    <string name="qual_medium">80%% (Среднее)</string>
+    <string name="qual_low">60%% (Низкое)</string>
+
+    <!-- Font Styles -->
+    <string name="style_regular">Обычный</string>
+    <string name="style_bold">Жирный</string>
+    <string name="style_italic">Курсив</string>
+    <string name="style_bold_italic">Жирный курсив</string>
+
+    <!-- App Theme -->
+    <string name="theme_dark">Тёмная тема</string>
+    <string name="theme_light">Светлая тема</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="language_system_default">Как в системе</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_editor">Редактор</string>
+    <string name="tab_preview">Предпросмотр</string>
+    <string name="tab_settings">Настройки</string>
+
+    <!-- UI Labels -->
+    <string name="paste_success">Текст вставлен из буфера обмена</string>
+    <string name="paste_error">Не удалось прочитать буфер обмена</string>
+    <string name="save_error">Не удалось сохранить изображение</string>
+    <string name="share_error">Не удалось поделиться изображением</string>
+    <string name="font_size_slider">Размер шрифта</string>
+    <string name="font_size_label">Размер: %1$d</string>
+    <string name="fit_text_checkbox">Подогнать текст под изображение</string>
+    <string name="enable_shadow_label">Тень</string>
+    <string name="input_placeholder">Введите текст здесь?</string>
+    <string name="paste_button">Вставить</string>
+    <string name="text_position_label">Положение</string>
+    <string name="font_family_label">Шрифт</string>
+    <string name="font_style_label">Стиль</string>
+    <string name="font_loading">Загрузка %1$s?</string>
+    <string name="text_color_label">Цвет текста</string>
+    <string name="dimensions_label">Размеры</string>
+    <string name="bg_type_label">Фон</string>
+    <string name="bg_color_label">Цвет фона</string>
+    <string name="existing_image_button">Выбрать изображение</string>
+    <string name="bg_selected">Фоновое изображение выбрано</string>
+    <string name="image_quality_label">Качество</string>
+    <string name="error_empty_text">Сначала введите текст</string>
+    <string name="success_save">Изображение сохранено в галерею</string>
+    <string name="save_gallery_button">Сохранить</string>
+    <string name="share_image_button">Поделиться</string>
+    <string name="rendering_label">Создание предпросмотра?</string>
+    <string name="zoom_out">Уменьшить</string>
+    <string name="zoom_in">Увеличить</string>
+    <string name="zoom_level">Масштаб %1$d%%</string>
+    <string name="preview_description">Предпросмотр изображения с вашим текстом на выбранном фоне</string>
+    <string name="no_preview_available">Предпросмотр недоступен</string>
+    <string name="template_name_error">Введите название шаблона</string>
+    <string name="share_app_title">Поделиться ImageType</string>
+    <string name="theme_label">Тема</string>
+    <string name="language_label">Язык</string>
+    <string name="haptic_toggle">Виброотклик</string>
+    <string name="template_name_placeholder">Название шаблона?</string>
+    <string name="success_template">Шаблон сохранён</string>
+    <string name="save_template_button">Сохранить шаблон</string>
+    <string name="load_template_label">Загрузить шаблон</string>
+    <string name="template_loaded">Шаблон «%1$s» загружен</string>
+    <string name="delete_template_button">Удалить</string>
+    <string name="template_deleted">Шаблон удалён</string>
+    <string name="about_downloads_button">О приложении и загрузки</string>
+    <string name="share_app_button">Поделиться приложением</string>
+    <string name="rate_app_button">Оценить приложение</string>
+
+    <string name="share_chooser_title">Поделиться созданным изображением</string>
+
+    <!-- Accessibility / state -->
+    <string name="state_checked">Выбрано</string>
+    <string name="state_unchecked">Не выбрано</string>
+    <string name="dropdown_selection_a11y">%1$s: %2$s. Коснитесь дважды, чтобы изменить.</string>
+</resources>

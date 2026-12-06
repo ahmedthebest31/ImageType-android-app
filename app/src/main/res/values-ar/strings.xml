@@ -45,9 +45,9 @@
     <string name="dim_twitter">ترويسة تويتر (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100% (عالٍ)</string>
-    <string name="qual_medium">80% (متوسط)</string>
-    <string name="qual_low">60% (منخفض)</string>
+    <string name="qual_high">100%% (عالٍ)</string>
+    <string name="qual_medium">80%% (متوسط)</string>
+    <string name="qual_low">60%% (منخفض)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">عادي</string>
@@ -113,4 +113,10 @@
     <string name="about_downloads_button">عن التطبيق والتنزيلات</string>
     <string name="share_app_button">مشاركة التطبيق</string>
     <string name="rate_app_button">تقييم التطبيق</string>
+    <string name="share_chooser_title">مشاركة الصورة التي تم إنشاؤها</string>
+
+    <!-- Accessibility / state -->
+    <string name="state_checked">محدد</string>
+    <string name="state_unchecked">غير محدد</string>
+    <string name="dropdown_selection_a11y">%1$s: %2$s. اضغط مرتين للتغيير.</string>
 </resources>

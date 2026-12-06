@@ -283,12 +283,12 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     // --- Share Image (delegates to ImageStorageManager) ---
-    fun shareGeneratedImage(onFinished: (Boolean) -> Unit) {
+    fun shareGeneratedImage(chooserTitle: String, onFinished: (Boolean) -> Unit) {
         val bitmap = _generatedBitmap.value
         if (bitmap == null) {
             onFinished(false)
             return
         }
-        imageStorageManager.shareImage(bitmap, _imageQuality.value.qualityInt, _bgType.value, viewModelScope, onFinished)
+        imageStorageManager.shareImage(bitmap, _imageQuality.value.qualityInt, _bgType.value, chooserTitle, viewModelScope, onFinished)
     }
 }
