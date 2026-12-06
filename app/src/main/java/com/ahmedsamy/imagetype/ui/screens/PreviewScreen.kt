@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Panorama
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -108,11 +109,16 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
                     .align(Alignment.BottomCenter)
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 TextButton(
                     onClick = { scale = (scale / 1.25f).coerceIn(1f, 6f) },
-                    modifier = Modifier.semantics { contentDescription = zoomOutSem }
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics {
+                            contentDescription = zoomOutSem
+                            role = Role.Button
+                        }
                 ) {
                     Text("-", style = MaterialTheme.typography.headlineMedium)
                 }
@@ -124,7 +130,12 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
                 )
                 TextButton(
                     onClick = { scale = (scale * 1.25f).coerceIn(1f, 6f) },
-                    modifier = Modifier.semantics { contentDescription = zoomInSem }
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics {
+                            contentDescription = zoomInSem
+                            role = Role.Button
+                        }
                 ) {
                     Text("+", style = MaterialTheme.typography.headlineMedium)
                 }
@@ -155,11 +166,14 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.35f)),
+                    .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.45f)),
                 contentAlignment = Alignment.Center
             ) {
                 Card(
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surface
+                    )
                 ) {
                     Row(
                         modifier = Modifier.padding(24.dp),
