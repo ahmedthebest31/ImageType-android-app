@@ -17,6 +17,14 @@
     <string name="color_magenta">Magenta</string>
     <string name="color_light_blue">Bleu clair</string>
     <string name="color_light_green">Vert clair</string>
+    <string name="color_emerald_green">Vert émeraude</string>
+    <string name="color_royal_navy">Bleu marine royal</string>
+    <string name="color_deep_burgundy">Bordeaux profond</string>
+    <string name="color_warm_gold">Or chaud</string>
+    <string name="color_soft_ivory">Ivoire doux</string>
+    <string name="color_charcoal_slate">Ardoise anthracite</string>
+    <string name="color_coral">Corail</string>
+    <string name="color_sky_blue">Bleu ciel</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">Haut Gauche</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">En-tête Twitter (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100%% (Haute)</string>
-    <string name="qual_medium">80%% (Moyenne)</string>
-    <string name="qual_low">60%% (Basse)</string>
+    <string name="qual_high" formatted="false">100% (Haute)</string>
+    <string name="qual_medium" formatted="false">80% (Moyenne)</string>
+    <string name="qual_low" formatted="false">60% (Basse)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Normal</string>
@@ -122,4 +130,15 @@
     <string name="state_checked">Coché</string>
     <string name="state_unchecked">Décoché</string>
     <string name="dropdown_selection_a11y">%1$s : %2$s. Appuyez deux fois pour modifier.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">Contenu du texte</string>
+    <string name="section_typography_style">Typographie et style</string>
+    <string name="section_canvas_background">Toile et arrière-plan</string>
+    <string name="section_preferences">Préférences</string>
+    <string name="section_templates">Modèles</string>
+    <string name="section_app_info">Infos sur l’application</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">Saisissez votre texte dans l’onglet Éditeur pour voir un aperçu en direct ici.</string>
 </resources>

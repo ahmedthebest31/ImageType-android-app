@@ -17,6 +17,14 @@
     <string name="color_magenta">Magenta</string>
     <string name="color_light_blue">Azul claro</string>
     <string name="color_light_green">Verde claro</string>
+    <string name="color_emerald_green">Verde esmeralda</string>
+    <string name="color_royal_navy">Azul marino real</string>
+    <string name="color_deep_burgundy">Burdeos profundo</string>
+    <string name="color_warm_gold">Dorado cálido</string>
+    <string name="color_soft_ivory">Marfil suave</string>
+    <string name="color_charcoal_slate">Gris pizarra</string>
+    <string name="color_coral">Coral</string>
+    <string name="color_sky_blue">Azul cielo</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">Superior izquierda</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">Encabezado de Twitter (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100%% (Alta)</string>
-    <string name="qual_medium">80%% (Media)</string>
-    <string name="qual_low">60%% (Baja)</string>
+    <string name="qual_high" formatted="false">100% (Alta)</string>
+    <string name="qual_medium" formatted="false">80% (Media)</string>
+    <string name="qual_low" formatted="false">60% (Baja)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Regular</string>
@@ -122,4 +130,15 @@
     <string name="state_checked">Marcado</string>
     <string name="state_unchecked">No marcado</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Toca dos veces para cambiar.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">Contenido del texto</string>
+    <string name="section_typography_style">Tipografía y estilo</string>
+    <string name="section_canvas_background">Lienzo y fondo</string>
+    <string name="section_preferences">Preferencias</string>
+    <string name="section_templates">Plantillas</string>
+    <string name="section_app_info">Información de la app</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">Escribe tu texto en la pestaña Editor para ver una vista previa en vivo aquí.</string>
 </resources>

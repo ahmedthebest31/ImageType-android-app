@@ -123,6 +123,14 @@ fun getDropdownItemStringResId(option: String): Int {
         "Blue" -> R.string.color_blue
         "Green" -> R.string.color_green
         "Islamic Green" -> R.string.color_islamic_green
+        "Emerald Green" -> R.string.color_emerald_green
+        "Royal Navy" -> R.string.color_royal_navy
+        "Deep Burgundy" -> R.string.color_deep_burgundy
+        "Warm Gold" -> R.string.color_warm_gold
+        "Soft Ivory" -> R.string.color_soft_ivory
+        "Charcoal Slate" -> R.string.color_charcoal_slate
+        "Coral" -> R.string.color_coral
+        "Sky Blue" -> R.string.color_sky_blue
         "Yellow" -> R.string.color_yellow
         "Orange" -> R.string.color_orange
         "Pink" -> R.string.color_pink

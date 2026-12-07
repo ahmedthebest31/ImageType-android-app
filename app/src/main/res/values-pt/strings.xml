@@ -17,6 +17,14 @@
     <string name="color_magenta">Magenta</string>
     <string name="color_light_blue">Azul-claro</string>
     <string name="color_light_green">Verde-claro</string>
+    <string name="color_emerald_green">Verde-esmeralda</string>
+    <string name="color_royal_navy">Azul-marinho real</string>
+    <string name="color_deep_burgundy">Borgonha profundo</string>
+    <string name="color_warm_gold">Dourado quente</string>
+    <string name="color_soft_ivory">Marfim suave</string>
+    <string name="color_charcoal_slate">Cinza-ardósia</string>
+    <string name="color_coral">Coral</string>
+    <string name="color_sky_blue">Azul-céu</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">Superior esquerdo</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">Cabeçalho do Twitter (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100%% (Alta)</string>
-    <string name="qual_medium">80%% (Média)</string>
-    <string name="qual_low">60%% (Baixa)</string>
+    <string name="qual_high" formatted="false">100% (Alta)</string>
+    <string name="qual_medium" formatted="false">80% (Média)</string>
+    <string name="qual_low" formatted="false">60% (Baixa)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Normal</string>
@@ -120,4 +128,15 @@
     <string name="state_checked">Marcado</string>
     <string name="state_unchecked">Não marcado</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Toque duas vezes para alterar.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">Conteúdo do texto</string>
+    <string name="section_typography_style">Tipografia e estilo</string>
+    <string name="section_canvas_background">Tela e fundo</string>
+    <string name="section_preferences">Preferências</string>
+    <string name="section_templates">Modelos</string>
+    <string name="section_app_info">Informações do app</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">Digite seu texto na aba Editor para ver uma prévia ao vivo aqui.</string>
 </resources>

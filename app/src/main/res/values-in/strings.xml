@@ -17,6 +17,14 @@
     <string name="color_magenta">Magenta</string>
     <string name="color_light_blue">Biru muda</string>
     <string name="color_light_green">Hijau muda</string>
+    <string name="color_emerald_green">Hijau zamrud</string>
+    <string name="color_royal_navy">Navy kerajaan</string>
+    <string name="color_deep_burgundy">Burgundi tua</string>
+    <string name="color_warm_gold">Emas hangat</string>
+    <string name="color_soft_ivory">Gading lembut</string>
+    <string name="color_charcoal_slate">Abu arang</string>
+    <string name="color_coral">Koral</string>
+    <string name="color_sky_blue">Biru langit</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">Kiri atas</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">Header Twitter (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100%% (Tinggi)</string>
-    <string name="qual_medium">80%% (Sedang)</string>
-    <string name="qual_low">60%% (Rendah)</string>
+    <string name="qual_high" formatted="false">100% (Tinggi)</string>
+    <string name="qual_medium" formatted="false">80% (Sedang)</string>
+    <string name="qual_low" formatted="false">60% (Rendah)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Reguler</string>
@@ -120,4 +128,15 @@
     <string name="state_checked">Dicentang</string>
     <string name="state_unchecked">Tidak dicentang</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Ketuk dua kali untuk mengubah.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">Konten Teks</string>
+    <string name="section_typography_style">Tipografi &amp; Gaya</string>
+    <string name="section_canvas_background">Kanvas &amp; Latar Belakang</string>
+    <string name="section_preferences">Preferensi</string>
+    <string name="section_templates">Templat</string>
+    <string name="section_app_info">Info Aplikasi</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">Ketik teks Anda di tab Editor untuk melihat pratinjau langsung di sini.</string>
 </resources>

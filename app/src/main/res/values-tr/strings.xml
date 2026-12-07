@@ -17,6 +17,14 @@
     <string name="color_magenta">Galibarda</string>
     <string name="color_light_blue">Açık Mavi</string>
     <string name="color_light_green">Açık Yeşil</string>
+    <string name="color_emerald_green">Zümrüt Yeşili</string>
+    <string name="color_royal_navy">Kraliyet Laciverti</string>
+    <string name="color_deep_burgundy">Koyu Bordo</string>
+    <string name="color_warm_gold">Sıcak Altın</string>
+    <string name="color_soft_ivory">Yumuşak Fildişi</string>
+    <string name="color_charcoal_slate">Kömür Grisi</string>
+    <string name="color_coral">Mercan</string>
+    <string name="color_sky_blue">Gök Mavisi</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">Sol Üst</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">Twitter Başlığı (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">%%100 (Yüksek)</string>
-    <string name="qual_medium">%%80 (Orta)</string>
-    <string name="qual_low">%%60 (Düşük)</string>
+    <string name="qual_high" formatted="false">100% (Yüksek)</string>
+    <string name="qual_medium" formatted="false">80% (Orta)</string>
+    <string name="qual_low" formatted="false">60% (Düşük)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Düzenli</string>
@@ -122,4 +130,15 @@
     <string name="state_checked">İşaretli</string>
     <string name="state_unchecked">İşaretli değil</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Değiştirmek için iki kez dokunun.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">Metin İçeriği</string>
+    <string name="section_typography_style">Tipografi ve Stil</string>
+    <string name="section_canvas_background">Tuval ve Arka Plan</string>
+    <string name="section_preferences">Tercihler</string>
+    <string name="section_templates">Şablonlar</string>
+    <string name="section_app_info">Uygulama Bilgisi</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">Canlı önizlemeyi burada görmek için Düzenleyici sekmesinde metninizi yazın.</string>
 </resources>

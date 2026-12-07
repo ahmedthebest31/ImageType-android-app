@@ -12,6 +12,7 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.text.Layout
 import android.text.StaticLayout
+import android.text.TextDirectionHeuristic
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import android.util.Log
@@ -65,11 +66,7 @@ class ImageGenerator(private val context: Context) {
             }
             textPaint.textSize = finalFontSize
 
-            val textDir = if (FontManager.containsArabic(inputText)) {
-                TextDirectionHeuristics.FIRSTSTRONG_LTR
-            } else {
-                TextDirectionHeuristics.LOCALE
-            }
+            val textDir = resolveTextDirection(inputText)
             val staticLayout = StaticLayout.Builder.obtain(
                 inputText, 0, inputText.length, textPaint, maxTextWidth.toInt()
             )
@@ -122,7 +119,7 @@ class ImageGenerator(private val context: Context) {
         }
     }
 
-    private fun binarySearchBestFontSize(
+    internal fun binarySearchBestFontSize(
         text: String,
         maxWidth: Float,
         maxHeight: Float,
@@ -131,31 +128,63 @@ class ImageGenerator(private val context: Context) {
         minSize: Float = 10f,
         maxSize: Float = 400f
     ): Float {
+        if (text.isBlank()) return minSize
         var low = minSize
         var high = maxSize
         var bestSize = low
-        for (i in 0..12) {
-            val mid = (low + high) / 2
+        val textDir = resolveTextDirection(text)
+        for (i in 0..14) {
+            val mid = (low + high) / 2f
             paint.textSize = mid
-            val testTextDir = if (FontManager.containsArabic(text)) {
-                TextDirectionHeuristics.FIRSTSTRONG_LTR
-            } else {
-                TextDirectionHeuristics.LOCALE
-            }
             val testLayout = StaticLayout.Builder.obtain(text, 0, text.length, paint, maxWidth.toInt())
                 .setAlignment(alignment)
-                .setTextDirection(testTextDir)
+                .setTextDirection(textDir)
                 .setLineSpacing(0f, 1.1f)
                 .setIncludePad(false)
                 .build()
-            if (testLayout.height <= maxHeight) {
+            val fitsHeight = testLayout.height <= maxHeight
+            val fitsWordWidth = widestWordWidth(text, paint) <= maxWidth
+            if (fitsHeight && fitsWordWidth) {
                 bestSize = mid
-                low = mid + 1
+                low = mid + 1f
             } else {
-                high = mid - 1
+                high = mid - 1f
             }
         }
         return bestSize
+    }
+
+    internal fun widestWordWidth(text: String, paint: TextPaint): Float {
+        val tokens = text.split(Regex("\\s+")).filter { it.isNotEmpty() }
+        if (tokens.isEmpty()) return 0f
+        return tokens.maxOf { paint.measureText(it) }
+    }
+
+    internal fun resolveTextDirection(text: String): TextDirectionHeuristic {
+        return when (firstStrongIsRtl(text)) {
+            true -> TextDirectionHeuristics.FIRSTSTRONG_RTL
+            false -> TextDirectionHeuristics.FIRSTSTRONG_LTR
+            null -> TextDirectionHeuristics.LOCALE
+        }
+    }
+
+    internal fun firstStrongIsRtl(text: String): Boolean? {
+        for (ch in text) {
+            val dir = Character.getDirectionality(ch)
+            when (dir) {
+                Character.DIRECTIONALITY_RIGHT_TO_LEFT,
+                Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC,
+                Character.DIRECTIONALITY_RIGHT_TO_LEFT_EMBEDDING,
+                Character.DIRECTIONALITY_RIGHT_TO_LEFT_OVERRIDE -> return true
+
+                Character.DIRECTIONALITY_LEFT_TO_RIGHT,
+                Character.DIRECTIONALITY_LEFT_TO_RIGHT_EMBEDDING,
+                Character.DIRECTIONALITY_LEFT_TO_RIGHT_OVERRIDE -> return false
+
+                else -> Unit
+            }
+        }
+        return null
     }
 
     private fun calculateTranslation(

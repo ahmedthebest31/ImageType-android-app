@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Locale
 
 object FontManager {
     private const val TAG = "FontManager"
@@ -60,7 +61,7 @@ object FontManager {
         return false
     }
 
-    private fun getCachedFile(context: Context, family: String, style: Int): File {
+    internal fun getCachedFile(context: Context, family: String, style: Int): File {
         val cacheDir = File(context.filesDir, CACHE_DIR)
         cacheDir.mkdirs()
         val suffix = when (style) {
@@ -69,14 +70,14 @@ object FontManager {
             Typeface.BOLD_ITALIC -> "-bolditalic"
             else -> "-regular"
         }
-        val safeName = family.lowercase().replace(" ", "")
+        val safeName = family.lowercase(Locale.ROOT).replace(" ", "")
         return File(cacheDir, "$safeName$suffix.ttf")
     }
 
     private fun findCachedVariant(context: Context, family: String): File? {
         val cacheDir = File(context.filesDir, CACHE_DIR)
         if (!cacheDir.exists()) return null
-        val safeName = family.lowercase().replace(" ", "")
+        val safeName = family.lowercase(Locale.ROOT).replace(" ", "")
         val variants = listOf("-regular", "-bold", "-italic", "-bolditalic")
         for (suffix in variants) {
             val file = File(cacheDir, "$safeName$suffix.ttf")

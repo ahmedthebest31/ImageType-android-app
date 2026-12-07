@@ -11,6 +11,7 @@ import com.ahmedsamy.imagetype.util.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class EditorViewModel(application: Application) : AndroidViewModel(application) {
     private val TAG = "EditorViewModel"
@@ -197,7 +198,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             bgColor = _bgColor.value.value,
             imageQuality = _imageQuality.value.value
         )
-        currentList.removeAll { it.name.trim().lowercase() == name.trim().lowercase() }
+        currentList.removeAll { it.name.trim().lowercase(Locale.ROOT) == name.trim().lowercase(Locale.ROOT) }
         currentList.add(template)
         _savedTemplates.value = currentList
         viewModelScope.launch {

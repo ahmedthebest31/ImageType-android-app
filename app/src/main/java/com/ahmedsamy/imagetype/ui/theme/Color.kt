@@ -2,24 +2,37 @@ package com.ahmedsamy.imagetype.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Blue10 = Color(0xFF001F3F)
-val Blue20 = Color(0xFF003566)
-val Blue30 = Color(0xFF074799)
-val Blue40 = Color(0xFF1565C0)
-val Blue80 = Color(0xFF90CAF9)
-val Blue90 = Color(0xFFBBDEFB)
+// Dark theme
+val DarkCanvas = Color(0xFF0E1116)
+val DarkSurface = Color(0xFF141922)
+val DarkCard = Color(0xFF171C24)
+val DarkCardBorder = Color(0xFF2A3140)
+val DarkOnSurface = Color(0xFFE6EAF2)
+val DarkOnSurfaceVariant = Color(0xFFA7B1C2)
+val DarkPrimary = Color(0xFF6EA8FF) // electric blue / indigo accent
+val DarkOnPrimary = Color(0xFF062A5C)
+val DarkPrimaryContainer = Color(0xFF1E3A66)
+val DarkOnPrimaryContainer = Color(0xFFD8E6FF)
+val DarkSecondary = Color(0xFF9AA7BD)
+val DarkSecondaryContainer = Color(0xFF232B38)
+val DarkOnSecondaryContainer = Color(0xFFDCE4F2)
 
-val Neutral10 = Color(0xFF1A1C1E)
-val Neutral20 = Color(0xFF2F3133)
-val Neutral30 = Color(0xFF454749)
-val Neutral40 = Color(0xFF5D5F62)
-val Neutral80 = Color(0xFFC4C6CA)
-val Neutral90 = Color(0xFFE0E2E6)
-val Neutral95 = Color(0xFFF0F1F4)
-val Neutral99 = Color(0xFFFCFCFE)
+// Light theme
+val LightCanvas = Color(0xFFF6F8FB)
+val LightSurface = Color(0xFFFFFFFF)
+val LightCard = Color(0xFFFFFFFF)
+val LightCardBorder = Color(0xFFD9E1EC)
+val LightOnSurface = Color(0xFF1A1F2B)
+val LightOnSurfaceVariant = Color(0xFF5A6578)
+val LightPrimary = Color(0xFF3D6FE8) // rich indigo/electric blue
+val LightOnPrimary = Color(0xFFFFFFFF)
+val LightPrimaryContainer = Color(0xFFDCE8FF)
+val LightOnPrimaryContainer = Color(0xFF0A2557)
+val LightSecondary = Color(0xFF5C6B82)
+val LightSecondaryContainer = Color(0xFFEDF2F8)
+val LightOnSecondaryContainer = Color(0xFF1A2433)
 
 val AccentTeal = Color(0xFF00897B)
-val AccentAmber = Color(0xFFFFA000)
 
 val ErrorRed = Color(0xFFD32F2F)
 val ErrorRedContainer = Color(0xFFFFDAD6)

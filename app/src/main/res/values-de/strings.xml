@@ -17,6 +17,14 @@
     <string name="color_magenta">Magenta</string>
     <string name="color_light_blue">Hellblau</string>
     <string name="color_light_green">Hellgrün</string>
+    <string name="color_emerald_green">Smaragdgrün</string>
+    <string name="color_royal_navy">Königsnavy</string>
+    <string name="color_deep_burgundy">Tiefes Burgunderrot</string>
+    <string name="color_warm_gold">Warmes Gold</string>
+    <string name="color_soft_ivory">Sanftes Elfenbein</string>
+    <string name="color_charcoal_slate">Anthrazitschiefer</string>
+    <string name="color_coral">Koralle</string>
+    <string name="color_sky_blue">Himmelblau</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">Oben links</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">Twitter-Header (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100%% (Hoch)</string>
-    <string name="qual_medium">80%% (Mittel)</string>
-    <string name="qual_low">60%% (Niedrig)</string>
+    <string name="qual_high" formatted="false">100% (Hoch)</string>
+    <string name="qual_medium" formatted="false">80% (Mittel)</string>
+    <string name="qual_low" formatted="false">60% (Niedrig)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Standard</string>
@@ -122,4 +130,15 @@
     <string name="state_checked">Aktiviert</string>
     <string name="state_unchecked">Nicht aktiviert</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Zum Ändern doppeltippen.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">Textinhalt</string>
+    <string name="section_typography_style">Typografie &amp; Stil</string>
+    <string name="section_canvas_background">Leinwand &amp; Hintergrund</string>
+    <string name="section_preferences">Einstellungen</string>
+    <string name="section_templates">Vorlagen</string>
+    <string name="section_app_info">App-Info</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">Gib deinen Text im Editor-Tab ein, um hier eine Live-Vorschau zu sehen.</string>
 </resources>

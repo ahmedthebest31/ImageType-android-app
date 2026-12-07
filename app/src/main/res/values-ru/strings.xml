@@ -17,6 +17,14 @@
     <string name="color_magenta">Пурпурный</string>
     <string name="color_light_blue">Светло-синий</string>
     <string name="color_light_green">Светло-зелёный</string>
+    <string name="color_emerald_green">Изумрудный зелёный</string>
+    <string name="color_royal_navy">Королевский тёмно-синий</string>
+    <string name="color_deep_burgundy">Глубокий бордовый</string>
+    <string name="color_warm_gold">Тёплое золото</string>
+    <string name="color_soft_ivory">Мягкая слоновая кость</string>
+    <string name="color_charcoal_slate">Угольно-серый</string>
+    <string name="color_coral">Коралловый</string>
+    <string name="color_sky_blue">Небесно-голубой</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">Сверху слева</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">Шапка Twitter (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100%% (Высокое)</string>
-    <string name="qual_medium">80%% (Среднее)</string>
-    <string name="qual_low">60%% (Низкое)</string>
+    <string name="qual_high" formatted="false">100% (Высокое)</string>
+    <string name="qual_medium" formatted="false">80% (Среднее)</string>
+    <string name="qual_low" formatted="false">60% (Низкое)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Обычный</string>
@@ -120,4 +128,15 @@
     <string name="state_checked">Выбрано</string>
     <string name="state_unchecked">Не выбрано</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Коснитесь дважды, чтобы изменить.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">Содержимое текста</string>
+    <string name="section_typography_style">Шрифт и стиль</string>
+    <string name="section_canvas_background">Холст и фон</string>
+    <string name="section_preferences">Настройки</string>
+    <string name="section_templates">Шаблоны</string>
+    <string name="section_app_info">О приложении</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">Введите текст на вкладке «Редактор», чтобы увидеть живой предпросмотр здесь.</string>
 </resources>

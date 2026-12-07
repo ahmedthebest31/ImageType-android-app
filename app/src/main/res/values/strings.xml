@@ -17,6 +17,14 @@
     <string name="color_magenta">Magenta</string>
     <string name="color_light_blue">Light Blue</string>
     <string name="color_light_green">Light Green</string>
+    <string name="color_emerald_green">Emerald Green</string>
+    <string name="color_royal_navy">Royal Navy</string>
+    <string name="color_deep_burgundy">Deep Burgundy</string>
+    <string name="color_warm_gold">Warm Gold</string>
+    <string name="color_soft_ivory">Soft Ivory</string>
+    <string name="color_charcoal_slate">Charcoal Slate</string>
+    <string name="color_coral">Coral</string>
+    <string name="color_sky_blue">Sky Blue</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">Top Left</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">Twitter Header (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100%% (High)</string>
-    <string name="qual_medium">80%% (Medium)</string>
-    <string name="qual_low">60%% (Low)</string>
+    <string name="qual_high" formatted="false">100% (High)</string>
+    <string name="qual_medium" formatted="false">80% (Medium)</string>
+    <string name="qual_low" formatted="false">60% (Low)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">Regular</string>
@@ -120,4 +128,15 @@
     <string name="state_checked">Checked</string>
     <string name="state_unchecked">Unchecked</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Double tap to change.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">Text Content</string>
+    <string name="section_typography_style">Typography &amp; Style</string>
+    <string name="section_canvas_background">Canvas &amp; Background</string>
+    <string name="section_preferences">Preferences</string>
+    <string name="section_templates">Templates</string>
+    <string name="section_app_info">App Info</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">Type your text in the Editor tab to see a live preview here.</string>
 </resources>

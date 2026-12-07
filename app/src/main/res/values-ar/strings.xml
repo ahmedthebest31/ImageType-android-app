@@ -17,6 +17,14 @@
     <string name="color_magenta">أرجواني</string>
     <string name="color_light_blue">أزرق فاتح</string>
     <string name="color_light_green">أخضر فاتح</string>
+    <string name="color_emerald_green">أخضر زمردي</string>
+    <string name="color_royal_navy">كحلي ملكي</string>
+    <string name="color_deep_burgundy">عنابي داكن</string>
+    <string name="color_warm_gold">ذهبي دافئ</string>
+    <string name="color_soft_ivory">عاجي ناعم</string>
+    <string name="color_charcoal_slate">رمادي فحمي</string>
+    <string name="color_coral">مرجاني</string>
+    <string name="color_sky_blue">أزرق سماوي</string>
 
     <!-- Text Positions -->
     <string name="pos_top_left">أعلى اليسار</string>
@@ -45,9 +53,9 @@
     <string name="dim_twitter">ترويسة تويتر (1500x500)</string>
 
     <!-- Qualities -->
-    <string name="qual_high">100%% (عالٍ)</string>
-    <string name="qual_medium">80%% (متوسط)</string>
-    <string name="qual_low">60%% (منخفض)</string>
+    <string name="qual_high" formatted="false">100% (عالية)</string>
+    <string name="qual_medium" formatted="false">80% (متوسطة)</string>
+    <string name="qual_low" formatted="false">60% (منخفضة)</string>
 
     <!-- Font Styles -->
     <string name="style_regular">عادي</string>
@@ -119,4 +127,15 @@
     <string name="state_checked">محدد</string>
     <string name="state_unchecked">غير محدد</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. اضغط مرتين للتغيير.</string>
+
+    <!-- Section Headers -->
+    <string name="section_text_content">محتوى النص</string>
+    <string name="section_typography_style">الخط والتنسيق</string>
+    <string name="section_canvas_background">الخلفية والأبعاد</string>
+    <string name="section_preferences">التفضيلات</string>
+    <string name="section_templates">القوالب</string>
+    <string name="section_app_info">معلومات التطبيق</string>
+
+    <!-- Preview -->
+    <string name="preview_empty_hint">اكتب نصك في تبويب المحرر لترى المعاينة المباشرة هنا.</string>
 </resources>

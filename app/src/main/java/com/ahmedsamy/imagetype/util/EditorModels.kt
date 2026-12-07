@@ -17,7 +17,15 @@ enum class TextColor(val value: String, val displayResId: Int) {
     Magenta("Magenta", R.string.color_magenta),
     LightBlue("Light Blue", R.string.color_light_blue),
     LightGreen("Light Green", R.string.color_light_green),
-    IslamicGreen("Islamic Green", R.string.color_islamic_green);
+    IslamicGreen("Islamic Green", R.string.color_islamic_green),
+    EmeraldGreen("Emerald Green", R.string.color_emerald_green),
+    RoyalNavy("Royal Navy", R.string.color_royal_navy),
+    DeepBurgundy("Deep Burgundy", R.string.color_deep_burgundy),
+    WarmGold("Warm Gold", R.string.color_warm_gold),
+    SoftIvory("Soft Ivory", R.string.color_soft_ivory),
+    CharcoalSlate("Charcoal Slate", R.string.color_charcoal_slate),
+    Coral("Coral", R.string.color_coral),
+    SkyBlue("Sky Blue", R.string.color_sky_blue);
 
     val hexColor: Int get() = when (this) {
         White -> 0xFFFFFFFF.toInt()
@@ -35,12 +43,32 @@ enum class TextColor(val value: String, val displayResId: Int) {
         LightBlue -> 0xFF90CAF9.toInt()
         LightGreen -> 0xFFA5D6A7.toInt()
         IslamicGreen -> 0xFF009933.toInt()
+        EmeraldGreen -> 0xFF1B8A5A.toInt()
+        RoyalNavy -> 0xFF1A3A6B.toInt()
+        DeepBurgundy -> 0xFF7A1F3D.toInt()
+        WarmGold -> 0xFFD4A017.toInt()
+        SoftIvory -> 0xFFF5F0E1.toInt()
+        CharcoalSlate -> 0xFF374151.toInt()
+        Coral -> 0xFFFF6F61.toInt()
+        SkyBlue -> 0xFF4FC3F7.toInt()
     }
 
     val isLight: Boolean get() = this in LIGHT_COLORS
 
     companion object {
-        private val LIGHT_COLORS = setOf(White, Yellow, Pink, Cyan, LightBlue, LightGreen, IslamicGreen)
+        private val LIGHT_COLORS = setOf(
+            White,
+            Yellow,
+            Pink,
+            Cyan,
+            LightBlue,
+            LightGreen,
+            IslamicGreen,
+            WarmGold,
+            SoftIvory,
+            Coral,
+            SkyBlue
+        )
         fun fromValue(value: String): TextColor = entries.find { it.value == value } ?: White
     }
 }
