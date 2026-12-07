@@ -1,7 +1,5 @@
 package com.ahmedsamy.imagetype.ui.screens
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,8 +16,11 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.StarRate
@@ -56,12 +57,17 @@ import androidx.compose.ui.unit.dp
 import com.ahmedsamy.imagetype.EditorViewModel
 import com.ahmedsamy.imagetype.R
 import com.ahmedsamy.imagetype.ui.components.ImageTypeDropdown
+import com.ahmedsamy.imagetype.util.AppLinks
 import com.ahmedsamy.imagetype.util.AppTheme
 import com.ahmedsamy.imagetype.util.stringRes
 import kotlinx.coroutines.launch
 
 @Composable
-fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: SnackbarHostState) {
+fun TabSettingsWorkspace(
+    viewModel: EditorViewModel,
+    snackbarHostState: SnackbarHostState,
+    onOpenGuide: () -> Unit
+) {
     val context = LocalContext.current
     val hapticFeedback = LocalHapticFeedback.current
     val scrollState = rememberScrollState()
@@ -178,7 +184,9 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
                         scope.launch { snackbarHostState.showSnackbar(templateNameErrorText) }
                     }
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -238,11 +246,11 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
             FilledTonalButton(
                 onClick = {
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://ahmedthebest31.github.io/ImageType/#downloads"))
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    context.startActivity(intent)
+                    AppLinks.open(context, AppLinks.DOWNLOADS_URL)
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Icon(Icons.Default.Language, contentDescription = null)
@@ -253,16 +261,11 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
             FilledTonalButton(
                 onClick = {
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                    val shareText = "https://play.google.com/store/apps/details?id=com.ahmedsamy.imagetype"
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, shareText)
-                    }
-                    val chooser = Intent.createChooser(intent, shareAppTitleText)
-                    chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    context.startActivity(chooser)
+                    AppLinks.shareApp(context, shareAppTitleText)
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Icon(Icons.Default.Share, contentDescription = null)
@@ -273,27 +276,76 @@ fun TabSettingsWorkspace(viewModel: EditorViewModel, snackbarHostState: Snackbar
             FilledTonalButton(
                 onClick = {
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                    val packageName = "com.ahmedsamy.imagetype"
-                    val marketUri = Uri.parse("market://details?id=$packageName")
-                    val webUri = Uri.parse("https://play.google.com/store/apps/details?id=$packageName")
-                    val intent = Intent(Intent.ACTION_VIEW, marketUri).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                    try {
-                        context.startActivity(intent)
-                    } catch (e: Exception) {
-                        val webIntent = Intent(Intent.ACTION_VIEW, webUri).apply {
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                        context.startActivity(webIntent)
-                    }
+                    AppLinks.openStore(context)
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Icon(Icons.Default.StarRate, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringRes(R.string.rate_app_button))
+            }
+
+            FilledTonalButton(
+                onClick = {
+                    if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onOpenGuide()
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("settings_open_guide_button"),
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            ) {
+                Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringRes(R.string.settings_app_guide_button))
+            }
+        }
+
+        SettingsSectionCard(title = stringRes(R.string.section_support)) {
+            Text(
+                text = stringRes(R.string.support_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            FilledTonalButton(
+                onClick = {
+                    if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                    AppLinks.open(context, AppLinks.PAYPAL_URL)
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("settings_paypal_button"),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(Icons.Default.Payments, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringRes(R.string.support_paypal_button))
+            }
+
+            FilledTonalButton(
+                onClick = {
+                    if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                    AppLinks.open(context, AppLinks.INSTAPAY_URL)
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("settings_instapay_button"),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(Icons.Default.Favorite, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringRes(R.string.support_instapay_button))
             }
         }
 

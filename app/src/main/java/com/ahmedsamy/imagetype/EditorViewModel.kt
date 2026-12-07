@@ -7,6 +7,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.ahmedsamy.imagetype.data.local.SmartPromptType
 import com.ahmedsamy.imagetype.util.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
@@ -22,6 +23,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val imageGenerator = container.imageGenerator
     private val imageStorageManager = container.imageStorageManager
     private val templateSerializer = container.templateSerializer
+    private val smartPromptManager = container.smartPromptManager
 
     // --- Tab 1 Editor & Actions UI States ---
     private val _inputText = MutableStateFlow("")
@@ -89,6 +91,10 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val _hapticsEnabled = MutableStateFlow(true)
     val hapticsEnabled: StateFlow<Boolean> = _hapticsEnabled.asStateFlow()
 
+    // Null until DataStore delivers the persisted value, so returning users never see a flash of onboarding.
+    private val _hasSeenWelcome = MutableStateFlow<Boolean?>(null)
+    val hasSeenWelcome: StateFlow<Boolean?> = _hasSeenWelcome.asStateFlow()
+
     private val _savedTemplates = MutableStateFlow<List<Template>>(emptyList())
     val savedTemplates: StateFlow<List<Template>> = _savedTemplates.asStateFlow()
 
@@ -101,6 +107,14 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
         viewModelScope.launch {
             preferencesManager.hapticsFlow.collect { _hapticsEnabled.value = it }
+        }
+        viewModelScope.launch {
+            preferencesManager.hasSeenWelcomeFlow.collect { _hasSeenWelcome.value = it }
+        }
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            preferencesManager.ensureFirstOpenStamped(now)
+            preferencesManager.recordActiveDay(now)
         }
         viewModelScope.launch {
             preferencesManager.templatesFlow.collect { json ->
@@ -176,6 +190,27 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     fun updateHaptics(enabled: Boolean) {
         _hapticsEnabled.value = enabled
         viewModelScope.launch { preferencesManager.saveHaptics(enabled) }
+    }
+
+    fun markWelcomeSeen() {
+        _hasSeenWelcome.value = true
+        viewModelScope.launch { preferencesManager.markWelcomeSeen() }
+    }
+
+    suspend fun evaluateSmartPrompt(): SmartPromptType? {
+        val stats = preferencesManager.currentUsageStats()
+        return smartPromptManager.evaluate(
+            totalUsage = stats.savedSharedCount,
+            streakDays = stats.streakDays
+        )
+    }
+
+    fun recordPromptDismissal(type: SmartPromptType) {
+        viewModelScope.launch { smartPromptManager.recordDismissal(type) }
+    }
+
+    fun retirePrompt(type: SmartPromptType) {
+        viewModelScope.launch { smartPromptManager.retire(type) }
     }
 
     // --- Templates custom operations ---
@@ -280,7 +315,16 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             onFinished(false)
             return
         }
-        imageStorageManager.saveToGallery(bitmap, _imageQuality.value.qualityInt, _bgType.value, viewModelScope, onFinished)
+        imageStorageManager.saveToGallery(
+            bitmap,
+            _imageQuality.value.qualityInt,
+            _bgType.value,
+            viewModelScope,
+            onFinished = { success ->
+                if (success) recordCompletedUsage()
+                onFinished(success)
+            }
+        )
     }
 
     // --- Share Image (delegates to ImageStorageManager) ---
@@ -290,6 +334,23 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             onFinished(false)
             return
         }
-        imageStorageManager.shareImage(bitmap, _imageQuality.value.qualityInt, _bgType.value, chooserTitle, viewModelScope, onFinished)
+        imageStorageManager.shareImage(
+            bitmap,
+            _imageQuality.value.qualityInt,
+            _bgType.value,
+            chooserTitle,
+            viewModelScope,
+            onFinished = { success ->
+                if (success) recordCompletedUsage()
+                onFinished(success)
+            }
+        )
+    }
+
+    private fun recordCompletedUsage() {
+        viewModelScope.launch {
+            preferencesManager.incrementSavedSharedCount()
+            preferencesManager.recordActiveDay(System.currentTimeMillis())
+        }
     }
 }

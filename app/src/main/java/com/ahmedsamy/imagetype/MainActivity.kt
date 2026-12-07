@@ -3,8 +3,10 @@ package com.ahmedsamy.imagetype
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -38,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -49,12 +52,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ahmedsamy.imagetype.data.local.SmartPromptType
+import com.ahmedsamy.imagetype.ui.components.SmartPromptDialog
 import com.ahmedsamy.imagetype.ui.screens.TabEditorWorkspace
 import com.ahmedsamy.imagetype.ui.screens.TabLivePreviewWorkspace
 import com.ahmedsamy.imagetype.ui.screens.TabSettingsWorkspace
+import com.ahmedsamy.imagetype.ui.screens.WelcomeScreen
 import com.ahmedsamy.imagetype.ui.theme.MyApplicationTheme
+import com.ahmedsamy.imagetype.util.AppLinks
 import com.ahmedsamy.imagetype.util.AppTheme
 import com.ahmedsamy.imagetype.util.LocalAppLanguage
+import com.ahmedsamy.imagetype.util.PlayReviewLauncher
+import com.ahmedsamy.imagetype.util.SmartPromptManager
+import com.ahmedsamy.imagetype.util.findActivity
 import com.ahmedsamy.imagetype.util.resolveLanguage
 import com.ahmedsamy.imagetype.util.stringRes
 
@@ -100,7 +110,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(viewModel: EditorViewModel) {
     val currentLang by viewModel.appLanguage.collectAsState()
@@ -110,103 +119,208 @@ fun MainScreen(viewModel: EditorViewModel) {
     CompositionLocalProvider(
         LocalLayoutDirection provides if (isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     ) {
-        var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
-        val snackbarHostState = remember { SnackbarHostState() }
+        val hasSeenWelcome by viewModel.hasSeenWelcome.collectAsState()
+        var showGuide by rememberSaveable { mutableStateOf(false) }
 
-        Scaffold(
-            containerColor = MaterialTheme.colorScheme.background,
-            snackbarHost = {
-                SnackbarHost(
-                    hostState = snackbarHostState,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive }
-                )
-            },
-            topBar = {
-                CenterAlignedTopAppBar(
-                    title = {
-                        Text(
-                            text = "ImageType",
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        scrolledContainerColor = MaterialTheme.colorScheme.background,
-                        titleContentColor = MaterialTheme.colorScheme.onSurface
-                    )
-                )
-            },
-            bottomBar = {
-                NavigationBar(
-                    windowInsets = WindowInsets.navigationBars,
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    tonalElevation = 0.dp
-                ) {
-                    val haptics = LocalHapticFeedback.current
-                    val isHapticsEnabled by viewModel.hapticsEnabled.collectAsState()
+        // Any guide display in this Activity suppresses growth prompts until the next launch.
+        var guideShownThisLaunch by remember { mutableStateOf(false) }
+        var pendingPrompt by remember { mutableStateOf<SmartPromptType?>(null) }
+        var promptEvaluated by remember { mutableStateOf(false) }
 
-                    NavigationBarItem(
-                        selected = selectedTabIndex == 0,
-                        onClick = {
-                            selectedTabIndex = 0
-                            if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        },
-                        icon = { Icon(Icons.Default.Edit, contentDescription = stringRes(R.string.tab_editor)) },
-                        label = {
-                            Text(
-                                text = stringRes(R.string.tab_editor),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        modifier = Modifier.testTag("nav_tab_editor")
+        val context = LocalContext.current
+        val activity = context.findActivity()
+        val reviewLauncher = remember(context) { PlayReviewLauncher(context) }
+        val shareAppTitle = stringRes(R.string.share_app_title)
+
+        LaunchedEffect(hasSeenWelcome) {
+            if (hasSeenWelcome == false) guideShownThisLaunch = true
+        }
+
+        // One evaluation point per Activity, only after onboarding and never on a guide launch.
+        LaunchedEffect(hasSeenWelcome, showGuide, guideShownThisLaunch) {
+            if (!promptEvaluated &&
+                !guideShownThisLaunch &&
+                hasSeenWelcome == true &&
+                SmartPromptManager.canEvaluatePrompts(
+                    hasSeenWelcome = true,
+                    guideVisible = showGuide
+                )
+            ) {
+                promptEvaluated = true
+                pendingPrompt = viewModel.evaluateSmartPrompt()
+            }
+        }
+
+        val openGuide = {
+            guideShownThisLaunch = true
+            showGuide = true
+        }
+
+        when (hasSeenWelcome) {
+            null -> Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+            )
+
+            false -> WelcomeScreen(
+                onGetStarted = { viewModel.markWelcomeSeen() }
+            )
+
+            true -> {
+                if (showGuide) {
+                    BackHandler { showGuide = false }
+                    WelcomeScreen(
+                        onGetStarted = { showGuide = false },
+                        onClose = { showGuide = false }
                     )
-                    NavigationBarItem(
-                        selected = selectedTabIndex == 1,
-                        onClick = {
-                            selectedTabIndex = 1
-                            if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        },
-                        icon = { Icon(Icons.Default.Image, contentDescription = stringRes(R.string.tab_preview)) },
-                        label = {
-                            Text(
-                                text = stringRes(R.string.tab_preview),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        modifier = Modifier.testTag("nav_tab_preview")
-                    )
-                    NavigationBarItem(
-                        selected = selectedTabIndex == 2,
-                        onClick = {
-                            selectedTabIndex = 2
-                            if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        },
-                        icon = { Icon(Icons.Default.Settings, contentDescription = stringRes(R.string.tab_settings)) },
-                        label = {
-                            Text(
-                                text = stringRes(R.string.tab_settings),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        modifier = Modifier.testTag("nav_tab_settings")
+                } else {
+                    MainWorkspace(
+                        viewModel = viewModel,
+                        onOpenGuide = openGuide
                     )
                 }
             }
-        ) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-            ) {
-                when (selectedTabIndex) {
-                    0 -> TabEditorWorkspace(viewModel, snackbarHostState)
-                    1 -> TabLivePreviewWorkspace(viewModel)
-                    2 -> TabSettingsWorkspace(viewModel, snackbarHostState)
+        }
+
+        pendingPrompt?.let { type ->
+            SmartPromptDialog(
+                type = type,
+                onRating = {
+                    reviewLauncher.launch(activity) { AppLinks.openStore(context) }
+                    viewModel.retirePrompt(type)
+                    pendingPrompt = null
+                },
+                onShare = {
+                    AppLinks.shareApp(context, shareAppTitle)
+                    viewModel.retirePrompt(type)
+                    pendingPrompt = null
+                },
+                onPaypal = {
+                    AppLinks.open(context, AppLinks.PAYPAL_URL)
+                    viewModel.retirePrompt(type)
+                    pendingPrompt = null
+                },
+                onInstapay = {
+                    AppLinks.open(context, AppLinks.INSTAPAY_URL)
+                    viewModel.retirePrompt(type)
+                    pendingPrompt = null
+                },
+                onNotNow = {
+                    viewModel.recordPromptDismissal(type)
+                    pendingPrompt = null
+                },
+                onDontShowAgain = {
+                    viewModel.retirePrompt(type)
+                    pendingPrompt = null
                 }
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MainWorkspace(
+    viewModel: EditorViewModel,
+    onOpenGuide: () -> Unit
+) {
+    var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = {
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive }
+            )
+        },
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = {
+                    Text(
+                        text = "ImageType",
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                    scrolledContainerColor = MaterialTheme.colorScheme.background,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                )
+            )
+        },
+        bottomBar = {
+            NavigationBar(
+                windowInsets = WindowInsets.navigationBars,
+                containerColor = MaterialTheme.colorScheme.surface,
+                tonalElevation = 0.dp
+            ) {
+                val haptics = LocalHapticFeedback.current
+                val isHapticsEnabled by viewModel.hapticsEnabled.collectAsState()
+
+                NavigationBarItem(
+                    selected = selectedTabIndex == 0,
+                    onClick = {
+                        selectedTabIndex = 0
+                        if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    },
+                    icon = { Icon(Icons.Default.Edit, contentDescription = stringRes(R.string.tab_editor)) },
+                    label = {
+                        Text(
+                            text = stringRes(R.string.tab_editor),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    modifier = Modifier.testTag("nav_tab_editor")
+                )
+                NavigationBarItem(
+                    selected = selectedTabIndex == 1,
+                    onClick = {
+                        selectedTabIndex = 1
+                        if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    },
+                    icon = { Icon(Icons.Default.Image, contentDescription = stringRes(R.string.tab_preview)) },
+                    label = {
+                        Text(
+                            text = stringRes(R.string.tab_preview),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    modifier = Modifier.testTag("nav_tab_preview")
+                )
+                NavigationBarItem(
+                    selected = selectedTabIndex == 2,
+                    onClick = {
+                        selectedTabIndex = 2
+                        if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    },
+                    icon = { Icon(Icons.Default.Settings, contentDescription = stringRes(R.string.tab_settings)) },
+                    label = {
+                        Text(
+                            text = stringRes(R.string.tab_settings),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    modifier = Modifier.testTag("nav_tab_settings")
+                )
+            }
+        }
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            when (selectedTabIndex) {
+                0 -> TabEditorWorkspace(viewModel, snackbarHostState)
+                1 -> TabLivePreviewWorkspace(viewModel)
+                2 -> TabSettingsWorkspace(viewModel, snackbarHostState, onOpenGuide)
             }
         }
     }

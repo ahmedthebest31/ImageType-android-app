@@ -40,7 +40,7 @@
     <!-- Background Types -->
     <string name="bg_solid">لون موحد</string>
     <string name="bg_transparent">شفاف</string>
-    <string name="bg_existing">صورة موجودة</string>
+    <string name="bg_existing">صورة من المعرض</string>
 
     <!-- Dimensions -->
     <string name="dim_standard">قياسي (1920x1080)</string>
@@ -82,7 +82,7 @@
     <string name="font_size_slider">حجم الخط</string>
     <string name="font_size_label">الحجم: %1$d</string>
     <string name="fit_text_checkbox">ملاءمة النص للصورة</string>
-    <string name="enable_shadow_label">ظل</string>
+    <string name="enable_shadow_label">تفعيل الظل</string>
     <string name="input_placeholder">اكتب نصك هنا…</string>
     <string name="paste_button">لصق</string>
     <string name="text_position_label">الموضع</string>
@@ -108,7 +108,7 @@
     <string name="no_preview_available">لا توجد معاينة متاحة</string>
     <string name="template_name_error">الرجاء إدخال اسم القالب</string>
     <string name="share_app_title">مشاركة ImageType</string>
-    <string name="theme_label">الطابع</string>
+    <string name="theme_label">الثيم</string>
     <string name="language_label">اللغة</string>
     <string name="haptic_toggle">الاهتزاز اللمسي</string>
     <string name="template_name_placeholder">اسم القالب…</string>
@@ -138,4 +138,41 @@
 
     <!-- Preview -->
     <string name="preview_empty_hint">اكتب نصك في تبويب المحرر لترى المعاينة المباشرة هنا.</string>
+
+    <!-- Welcome Guide -->
+    <string name="welcome_title">مرحبًا بك في ImageType</string>
+    <string name="welcome_subtitle">محرر نصوص للكتابة على الصور سريع وخفيف  ويعمل بدون إنترنت وخالٍ من الإعلانات، مصمم للمكفوفين.</string>
+    <string name="welcome_highlights_title">لماذا سيعجبك</string>
+    <string name="welcome_feature_fit_text">ملاءمة النص الذكي تضبط حجم كلماتك تلقائيًا لتملأ الصورة.</string>
+    <string name="welcome_feature_typography">دعم كامل للكتابة من اليمين إلى اليسار والعكس وللغات المتعددة، بما في ذلك العربية.</string>
+    <string name="welcome_feature_anchors">تسعة مواضع لتثبيت النص بدقة.</string>
+    <string name="welcome_feature_backgrounds">خلفيات مخصصة من معرض الصور وقوالب قابلة لإعادة الاستخدام.</string>
+    <string name="welcome_steps_title">كيف يعمل</string>
+    <string name="welcome_step_number">%1$d</string>
+    <string name="welcome_step_1">اكتب نصك أو الصقه واختر النمط في المحرر.</string>
+    <string name="welcome_step_2">راجع النتيجة في تبويب المعاينة.</string>
+    <string name="welcome_step_3">احفظها في معرض الصور أو شاركها فورًا.</string>
+    <string name="welcome_get_started">ابدأ الآن</string>
+    <string name="welcome_close">إغلاق</string>
+    <string name="settings_app_guide_button">دليل التطبيق / كيفية الاستخدام</string>
+
+    <!-- Support -->
+    <string name="section_support">الدعم</string>
+    <string name="support_body">لكي يبقى  ImageType مجانيًا وخاليًا من الإعلانات. إذا كان مفيدًا لك، يمكنك دعم تطويره بما تستطيع.</string>
+    <string name="support_paypal_button">الدعم عبر PayPal</string>
+    <string name="support_instapay_button">الدعم عبر InstaPay</string>
+
+    <!-- Growth Prompts -->
+    <string name="prompt_rating_title">هل يعجبك ImageType؟</string>
+    <string name="prompt_rating_body">إذا ساعدك ImageType، فإن تقييمًا سريعًا يساعد الآخرين في العثور عليه. لن يستغرق سوى لحظة.</string>
+    <string name="prompt_rating_primary">قيّم ImageType</string>
+    <string name="prompt_share_title">شارك ImageType؟</string>
+    <string name="prompt_share_body">إذا كان ImageType مفيدًا لك، فشاركه مع من قد يستفيد منه.</string>
+    <string name="prompt_share_primary">مشاركة ImageType</string>
+    <string name="prompt_support_title">ادعم ImageType</string>
+    <string name="prompt_support_body">إذا وجدت ImageType مفيدًا، يمكنك دعم استمراره ماديا بما تستطيع. لكي يبقى مجانيًا وخاليًا من الإعلانات للأبد.</string>
+    <string name="prompt_support_paypal">PayPal</string>
+    <string name="prompt_support_instapay">InstaPay</string>
+    <string name="prompt_not_now">ليس الآن</string>
+    <string name="prompt_dont_show_again">لا تُظهر مرة أخرى</string>
 </resources>

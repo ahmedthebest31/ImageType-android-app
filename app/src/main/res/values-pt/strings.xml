@@ -139,4 +139,41 @@
 
     <!-- Preview -->
     <string name="preview_empty_hint">Digite seu texto na aba Editor para ver uma prévia ao vivo aqui.</string>
+
+    <!-- Welcome Guide -->
+    <string name="welcome_title">Bem-vindo ao ImageType</string>
+    <string name="welcome_subtitle">Um editor de texto sobre imagens rápido, offline e sem anúncios, criado para o TalkBack e leitores de tela.</string>
+    <string name="welcome_highlights_title">Por que você vai gostar</string>
+    <string name="welcome_feature_fit_text">O Fit Text inteligente ajusta automaticamente suas palavras para preencher a imagem.</string>
+    <string name="welcome_feature_typography">Tipografia completa da direita para a esquerda e multilíngue, incluindo árabe.</string>
+    <string name="welcome_feature_anchors">Nove posições de ancoragem para posicionar o texto com precisão.</string>
+    <string name="welcome_feature_backgrounds">Fundos personalizados da galeria e modelos reutilizáveis.</string>
+    <string name="welcome_steps_title">Como funciona</string>
+    <string name="welcome_step_number">%1$d</string>
+    <string name="welcome_step_1">Digite ou cole seu texto e escolha um estilo no Editor.</string>
+    <string name="welcome_step_2">Confira o resultado na aba Visualizar.</string>
+    <string name="welcome_step_3">Salve na galeria ou compartilhe na hora.</string>
+    <string name="welcome_get_started">Começar</string>
+    <string name="welcome_close">Fechar</string>
+    <string name="settings_app_guide_button">Guia do app / Como usar</string>
+
+    <!-- Support -->
+    <string name="section_support">Apoio</string>
+    <string name="support_body">O ImageType continua gratuito e sem anúncios. Se ele ajuda você, pode apoiar o desenvolvimento com qualquer valor.</string>
+    <string name="support_paypal_button">Apoiar via PayPal</string>
+    <string name="support_instapay_button">Apoiar via InstaPay</string>
+
+    <!-- Growth Prompts -->
+    <string name="prompt_rating_title">Gostando do ImageType?</string>
+    <string name="prompt_rating_body">Se o ImageType ajudou você, uma avaliação rápida ajuda outras pessoas a encontrá-lo. Leva só um instante.</string>
+    <string name="prompt_rating_primary">Avaliar o ImageType</string>
+    <string name="prompt_share_title">Compartilhar o ImageType?</string>
+    <string name="prompt_share_body">Se o ImageType foi útil, compartilhe com alguém que possa se beneficiar.</string>
+    <string name="prompt_share_primary">Compartilhar ImageType</string>
+    <string name="prompt_support_title">Apoie o ImageType</string>
+    <string name="prompt_support_body">Se você acha o ImageType útil, pode apoiar sua continuidade com qualquer valor pequeno. Ele continua gratuito e sem anúncios.</string>
+    <string name="prompt_support_paypal">PayPal</string>
+    <string name="prompt_support_instapay">InstaPay</string>
+    <string name="prompt_not_now">Agora não</string>
+    <string name="prompt_dont_show_again">Não mostrar novamente</string>
 </resources>

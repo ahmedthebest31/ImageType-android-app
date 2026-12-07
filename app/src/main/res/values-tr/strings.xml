@@ -141,4 +141,41 @@
 
     <!-- Preview -->
     <string name="preview_empty_hint">Canlı önizlemeyi burada görmek için Düzenleyici sekmesinde metninizi yazın.</string>
+
+    <!-- Welcome Guide -->
+    <string name="welcome_title">ImageType’a hoş geldiniz</string>
+    <string name="welcome_subtitle">TalkBack ve ekran okuyucular için tasarlanmış hızlı, çevrimdışı ve reklamsız bir görsel üzerine metin düzenleyici.</string>
+    <string name="welcome_highlights_title">Neden hoşunuza gidecek</string>
+    <string name="welcome_feature_fit_text">Akıllı Fit Text, görseli doldurmak için kelimelerinizi otomatik olarak boyutlandırır.</string>
+    <string name="welcome_feature_typography">Arapça dahil tam sağdan sola ve çok dilli tipografi.</string>
+    <string name="welcome_feature_anchors">Metni hassas şekilde yerleştirmek için dokuz bağlantı konumu.</string>
+    <string name="welcome_feature_backgrounds">Galeriden özel arka planlar ve yeniden kullanılabilir şablonlar.</string>
+    <string name="welcome_steps_title">Nasıl çalışır</string>
+    <string name="welcome_step_number">%1$d</string>
+    <string name="welcome_step_1">Metninizi yazın veya yapıştırın ve Düzenleyici’de bir stil seçin.</string>
+    <string name="welcome_step_2">Sonucu Önizleme sekmesinde inceleyin.</string>
+    <string name="welcome_step_3">Galerinize kaydedin veya hemen paylaşın.</string>
+    <string name="welcome_get_started">Başla</string>
+    <string name="welcome_close">Kapat</string>
+    <string name="settings_app_guide_button">Uygulama Rehberi / Nasıl Kullanılır</string>
+
+    <!-- Support -->
+    <string name="section_support">Destek</string>
+    <string name="support_body">ImageType ücretsiz ve reklamsız kalır. Size yardımcı oluyorsa geliştirmesini herhangi bir tutarla destekleyebilirsiniz.</string>
+    <string name="support_paypal_button">PayPal ile destek ol</string>
+    <string name="support_instapay_button">InstaPay ile destek ol</string>
+
+    <!-- Growth Prompts -->
+    <string name="prompt_rating_title">ImageType’ı beğendiniz mi?</string>
+    <string name="prompt_rating_body">ImageType size yardımcı olduysa kısa bir değerlendirme başkalarının onu bulmasına yardımcı olur. Yalnızca bir dakika sürer.</string>
+    <string name="prompt_rating_primary">ImageType’ı değerlendir</string>
+    <string name="prompt_share_title">ImageType’ı paylaş?</string>
+    <string name="prompt_share_body">ImageType işinize yaradıysa faydalanabilecek biriyle paylaşın.</string>
+    <string name="prompt_share_primary">ImageType’ı paylaş</string>
+    <string name="prompt_support_title">ImageType’ı destekleyin</string>
+    <string name="prompt_support_body">ImageType’ı faydalı buluyorsanız devamlılığını küçük bir tutarla destekleyebilirsiniz. Ücretsiz ve reklamsız kalmaya devam eder.</string>
+    <string name="prompt_support_paypal">PayPal</string>
+    <string name="prompt_support_instapay">InstaPay</string>
+    <string name="prompt_not_now">Şimdi değil</string>
+    <string name="prompt_dont_show_again">Bir daha gösterme</string>
 </resources>

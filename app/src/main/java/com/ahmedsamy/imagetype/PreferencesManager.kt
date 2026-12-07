@@ -5,9 +5,17 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.util.Calendar
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "imagetype_preferences")
+
+data class UsageStats(
+    val firstOpenAtMillis: Long = 0L,
+    val savedSharedCount: Int = 0,
+    val streakDays: Int = 0
+)
 
 class PreferencesManager(private val context: Context) {
     companion object {
@@ -15,6 +23,12 @@ class PreferencesManager(private val context: Context) {
         val KEY_LANGUAGE = stringPreferencesKey("language")
         val KEY_HAPTICS = booleanPreferencesKey("haptics_enabled")
         val KEY_TEMPLATES = stringPreferencesKey("custom_templates")
+        val KEY_HAS_SEEN_WELCOME = booleanPreferencesKey("has_seen_welcome")
+        val KEY_FIRST_OPEN_AT = longPreferencesKey("first_open_at")
+        val KEY_LAST_ACTIVE_DAY = longPreferencesKey("last_active_day")
+        val KEY_STREAK_DAYS = intPreferencesKey("streak_days")
+        val KEY_SAVED_SHARED_COUNT = intPreferencesKey("saved_shared_count")
+        private const val DAY_MILLIS = 24L * 60L * 60L * 1000L
     }
 
     val themeFlow: Flow<String> = context.dataStore.data.map { preferences ->
@@ -31,6 +45,18 @@ class PreferencesManager(private val context: Context) {
 
     val templatesFlow: Flow<String> = context.dataStore.data.map { preferences ->
         preferences[KEY_TEMPLATES] ?: "[]"
+    }
+
+    val hasSeenWelcomeFlow: Flow<Boolean> = context.dataStore.data.map { preferences ->
+        preferences[KEY_HAS_SEEN_WELCOME] ?: false
+    }
+
+    val usageStatsFlow: Flow<UsageStats> = context.dataStore.data.map { preferences ->
+        UsageStats(
+            firstOpenAtMillis = preferences[KEY_FIRST_OPEN_AT] ?: 0L,
+            savedSharedCount = preferences[KEY_SAVED_SHARED_COUNT] ?: 0,
+            streakDays = preferences[KEY_STREAK_DAYS] ?: 0
+        )
     }
 
     suspend fun saveTheme(theme: String) {
@@ -55,5 +81,65 @@ class PreferencesManager(private val context: Context) {
         context.dataStore.edit { preferences ->
             preferences[KEY_TEMPLATES] = templatesJson
         }
+    }
+
+    suspend fun markWelcomeSeen() {
+        context.dataStore.edit { preferences ->
+            preferences[KEY_HAS_SEEN_WELCOME] = true
+        }
+    }
+
+    /**
+     * Stamps the first-open timestamp exactly once and never moves it.
+     * Returns the persisted value.
+     */
+    suspend fun ensureFirstOpenStamped(now: Long): Long {
+        var persisted = now
+        context.dataStore.edit { preferences ->
+            val existing = preferences[KEY_FIRST_OPEN_AT]
+            if (existing == null || existing <= 0L) {
+                preferences[KEY_FIRST_OPEN_AT] = now
+                persisted = now
+            } else {
+                persisted = existing
+            }
+        }
+        return persisted
+    }
+
+    /**
+     * Records that the user was active today and maintains the consecutive-day streak.
+     * Day boundaries are local, derived without java.time for API 24 support.
+     */
+    suspend fun recordActiveDay(now: Long) {
+        val today = localEpochDay(now)
+        context.dataStore.edit { preferences ->
+            val lastDay = preferences[KEY_LAST_ACTIVE_DAY] ?: 0L
+            val currentStreak = preferences[KEY_STREAK_DAYS] ?: 0
+            if (lastDay != today) {
+                val nextStreak = when {
+                    lastDay > 0L && lastDay == today - 1L -> currentStreak + 1
+                    else -> 1
+                }
+                preferences[KEY_LAST_ACTIVE_DAY] = today
+                preferences[KEY_STREAK_DAYS] = nextStreak
+            } else if (currentStreak <= 0) {
+                preferences[KEY_STREAK_DAYS] = 1
+            }
+        }
+    }
+
+    suspend fun incrementSavedSharedCount() {
+        context.dataStore.edit { preferences ->
+            preferences[KEY_SAVED_SHARED_COUNT] = (preferences[KEY_SAVED_SHARED_COUNT] ?: 0) + 1
+        }
+    }
+
+    suspend fun currentUsageStats(): UsageStats = usageStatsFlow.first()
+
+    private fun localEpochDay(now: Long): Long {
+        val calendar = Calendar.getInstance().apply { timeInMillis = now }
+        val offset = calendar.timeZone.getOffset(now)
+        return Math.floorDiv(now + offset, DAY_MILLIS)
     }
 }
