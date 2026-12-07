@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,7 +24,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -76,8 +76,11 @@ import com.ahmedsamy.imagetype.util.stringRes
 import kotlinx.coroutines.launch
 
 @Composable
-fun TabEditorWorkspace(viewModel: EditorViewModel, snackbarHostState: SnackbarHostState) {
-    val scrollState = rememberScrollState()
+fun TabEditorWorkspace(
+    viewModel: EditorViewModel,
+    snackbarHostState: SnackbarHostState,
+    scrollState: ScrollState
+) {
     val hapticFeedback = LocalHapticFeedback.current
     val hapticsEnabled by viewModel.hapticsEnabled.collectAsState()
     val scope = rememberCoroutineScope()

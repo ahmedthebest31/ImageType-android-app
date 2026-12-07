@@ -1,51 +1,35 @@
-Add custom text to any image with a fully accessible, privacy-first editor. ImageType was designed from the ground up for blind and sighted users alike — clean interface, zero clutter, works entirely on your device.
+Add custom text to any image with a fast, offline, and 100% accessible editor. Built from the ground up with a Blind-First philosophy and modernized with Material 3, ImageType empowers both blind and sighted users to create clean, properly aligned designs without visual clutter.
 
 PERFECT FOR
-
 * Greeting cards for holidays and special occasions.
-* Social media posts, quotes, and promotional content.
-* WhatsApp, Facebook, and Instagram stories.
+* Social media posts, quotes, and promotional graphics.
+* WhatsApp, Facebook, and Instagram stories and statuses.
 * Arabic calligraphy, Quranic verses, and poetry on custom backgrounds.
-* YouTube and Reels thumbnail text overlays.
+* YouTube thumbnails and Reels text overlays.
 
-ACCESSIBILITY
-
-* Built for TalkBack from day one — every button, slider, and menu is properly labeled.
-* Sliders announce their current value. Checkboxes read "On" and "Off."
-* Live region announcements for image generation status.
-* Available in Arabic, English, French, Italian, Spanish, German, and Turkish.
+ACCESSIBILITY & MODERN UI
+* Built for TalkBack: Every button, toggle, slider, and preview control is clearly labeled with live state announcements and descriptions.
+* Material 3 Design: Clean grouped cards, full-row accessible toggles, and an interactive welcome guide available anytime from Settings.
+* Preserved Workspace: Your scroll position in the editor and zoom/pan state in the preview stay intact as you switch tabs, complete with tap-to-reset zoom.
+* 10 App Languages: Fully localized interface in English, Arabic, French, German, Spanish, Italian, Portuguese, Russian, Indonesian, and Turkish.
 
 TEXT & FONTS
+* Multilingual & Mixed RTL/LTR: Type in any global language and mix Right-to-Left Arabic with Left-to-Right English seamlessly on the same canvas, with full emoji support.
+* Smart Font Management: Cairo and Amiri are bundled for instant offline use, alongside system fonts like Roboto. Extra fonts (Open Sans, Montserrat, Lato, Oswald, Raleway, Noto Sans Arabic) download on demand and cache locally.
+* Auto Fit Text: Automatically calculates the largest font size to fit your boundaries cleanly without splitting words mid-word.
+* Rich Styling: 9 position anchors, Bold and Italic styles, adaptive text shadow for contrast, and an expanded palette of localized text and background colors.
 
-* Type in any language — mix RTL Arabic with LTR English on a single image. Full emoji support included.
-* Cairo and Amiri bundled for instant use. System fonts like Roboto available out of the box. Additional fonts (Open Sans, Montserrat, Lato, Oswald, Raleway, Noto Sans Arabic) download on first use and cache locally.
-* Auto Fit Text calculates the largest possible font size to fill your image — one checkbox, instant result.
-* Nine position anchors, adjustable size, Bold and Italic styles, fifteen text and background colors.
+CANVAS & PRODUCTIVITY
+* Multiple Aspect Ratios: Standard HD, Square (1:1), Portrait/Reels (9:16), Ultrawide, Twitter Header, and transparent backgrounds for overlays.
+* Secure Photo Picker: Load any background image from your gallery using Android's built-in Photo Picker without broad storage permissions.
+* Templates & Quick Share: Save and reload custom typography setups, receive text directly from other apps via Share, and share your finished image without cluttering your gallery.
 
-CANVAS & BACKGROUNDS
-
-* Eight preset dimensions: Standard HD, Square, Portrait/Reels, Ultrawide, Twitter Header, and more.
-* Transparent background support for overlay graphics.
-* Pick any photo from your gallery through Android's built-in Photo Picker — no blanket storage access.
-
-PRODUCTIVITY
-
-* Save and load custom templates. Switch between designs instantly.
-* Share text from other apps via the Android Share menu, and share the final image directly without saving to your gallery.
-
-PRIVACY
-
-* No data collection. No telemetry, no analytics, no crash reports.
-* No tracking, no ads, no remote servers.
-* INTERNET permission is used only to download extra font files from Google Fonts. Fonts cache locally after the first download.
-* Fully offline for every core feature. Your images and text never leave your device.
-
-FREE & OPEN SOURCE
-
-* 100% free with no premium tier. GPLv3 licensed. Source code on GitHub:
-  https://github.com/ahmedthebest31/ImageType-android-app
+PRIVACY & OPEN SOURCE
+* Zero Data Collection: No analytics, no tracking, no ads, and no remote servers. Your text and images never leave your device.
+* Works Offline: All core editing features work completely offline; internet permission is used solely for optional one-time font downloads.
+* 100% Free & Open Source (GPLv3): Explore the source code or contribute on GitHub:
+https://github.com/ahmedthebest31/ImageType-android-app
 
 ALSO ON DESKTOP
-
-* Windows, macOS, and Linux versions available at:
-  https://ahmedthebest31.github.io/ImageType/
+* Standalone versions for Windows, macOS, and Linux are available on the official website:
+https://ahmedthebest31.github.io/ImageType/

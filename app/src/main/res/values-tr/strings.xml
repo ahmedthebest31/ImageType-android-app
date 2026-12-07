@@ -104,6 +104,7 @@
     <string name="zoom_out">Uzaklaştır</string>
     <string name="zoom_in">Yakınlaştır</string>
     <string name="zoom_level">Yakınlaştırma %1$d%%</string>
+    <string name="reset_zoom">Yakınlaştırmayı sıfırla</string>
     <string name="preview_description">Seçili arka plan üzerinde metninizin önizlemesi</string>
     <string name="no_preview_available">Önizleme mevcut değil</string>
 
@@ -120,7 +121,7 @@
     <string name="template_loaded">\"%1$s\" şablonu yüklendi</string>
     <string name="delete_template_button">Sil</string>
     <string name="template_deleted">Şablon silindi</string>
-    <string name="about_downloads_button">Hakkında ve indirmeler</string>
+    <string name="official_website_button">Resmî web sitesi</string>
     <string name="share_app_button">Uygulamayı paylaş</string>
     <string name="rate_app_button">Uygulamayı değerlendir</string>
 

@@ -1,6 +1,7 @@
 package com.ahmedsamy.imagetype.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -66,11 +67,11 @@ import kotlinx.coroutines.launch
 fun TabSettingsWorkspace(
     viewModel: EditorViewModel,
     snackbarHostState: SnackbarHostState,
-    onOpenGuide: () -> Unit
+    onOpenGuide: () -> Unit,
+    scrollState: ScrollState
 ) {
     val context = LocalContext.current
     val hapticFeedback = LocalHapticFeedback.current
-    val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
 
     val appTheme by viewModel.appTheme.collectAsState()
@@ -86,6 +87,7 @@ fun TabSettingsWorkspace(
     val templateLoadedText = stringRes(R.string.template_loaded)
     val deleteTemplateText = stringRes(R.string.delete_template_button)
     val templateDeletedText = stringRes(R.string.template_deleted)
+    val officialWebsiteText = stringRes(R.string.official_website_button)
 
     Column(
         modifier = Modifier
@@ -250,12 +252,14 @@ fun TabSettingsWorkspace(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp),
+                    .heightIn(min = 48.dp)
+                    .testTag("settings_official_website_button")
+                    .semantics { contentDescription = officialWebsiteText },
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Icon(Icons.Default.Language, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text(stringRes(R.string.about_downloads_button))
+                Text(stringRes(R.string.official_website_button))
             }
 
             FilledTonalButton(

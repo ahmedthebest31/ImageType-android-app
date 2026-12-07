@@ -104,6 +104,7 @@
     <string name="zoom_out">تصغير</string>
     <string name="zoom_in">تكبير</string>
     <string name="zoom_level">تكبير %1$d%%</string>
+    <string name="reset_zoom">إعادة ضبط التكبير</string>
     <string name="preview_description">معاينة حية للنص فوق الخلفية المختارة</string>
     <string name="no_preview_available">لا توجد معاينة متاحة</string>
     <string name="template_name_error">الرجاء إدخال اسم القالب</string>
@@ -118,7 +119,7 @@
     <string name="template_loaded">تم تحميل القالب "%1$s"</string>
     <string name="delete_template_button">حذف</string>
     <string name="template_deleted">تم حذف القالب</string>
-    <string name="about_downloads_button">عن التطبيق والتنزيلات</string>
+    <string name="official_website_button">الموقع الرسمي</string>
     <string name="share_app_button">مشاركة التطبيق</string>
     <string name="rate_app_button">تقييم التطبيق</string>
     <string name="share_chooser_title">مشاركة الصورة التي تم إنشاؤها</string>

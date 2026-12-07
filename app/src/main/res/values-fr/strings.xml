@@ -104,6 +104,7 @@
     <string name="zoom_out">Dézoomer</string>
     <string name="zoom_in">Zoomer</string>
     <string name="zoom_level">Zoom %1$d%%</string>
+    <string name="reset_zoom">Réinitialiser le zoom</string>
     <string name="preview_description">Aperçu de votre texte sur l\'arrière-plan sélectionné</string>
     <string name="no_preview_available">Aucun aperçu disponible</string>
 
@@ -120,7 +121,7 @@
     <string name="template_loaded">Modèle \"%1$s\" chargé</string>
     <string name="delete_template_button">Supprimer</string>
     <string name="template_deleted">Modèle supprimé</string>
-    <string name="about_downloads_button">À propos et téléchargements</string>
+    <string name="official_website_button">Site officiel</string>
     <string name="share_app_button">Partager l\'application</string>
     <string name="rate_app_button">Noter l\'application</string>
 

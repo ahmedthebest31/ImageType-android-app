@@ -3,6 +3,7 @@ package com.ahmedsamy.imagetype
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.ScrollState
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -132,6 +133,10 @@ fun MainScreen(viewModel: EditorViewModel) {
         val reviewLauncher = remember(context) { PlayReviewLauncher(context) }
         val shareAppTitle = stringRes(R.string.share_app_title)
 
+        // Hoisted above tab/guide switching so Editor and Settings scroll positions are never lost.
+        val editorScrollState = rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }
+        val settingsScrollState = rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }
+
         LaunchedEffect(hasSeenWelcome) {
             if (hasSeenWelcome == false) guideShownThisLaunch = true
         }
@@ -177,7 +182,9 @@ fun MainScreen(viewModel: EditorViewModel) {
                 } else {
                     MainWorkspace(
                         viewModel = viewModel,
-                        onOpenGuide = openGuide
+                        onOpenGuide = openGuide,
+                        editorScrollState = editorScrollState,
+                        settingsScrollState = settingsScrollState
                     )
                 }
             }
@@ -223,7 +230,9 @@ fun MainScreen(viewModel: EditorViewModel) {
 @Composable
 private fun MainWorkspace(
     viewModel: EditorViewModel,
-    onOpenGuide: () -> Unit
+    onOpenGuide: () -> Unit,
+    editorScrollState: ScrollState,
+    settingsScrollState: ScrollState
 ) {
     var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
     val snackbarHostState = remember { SnackbarHostState() }
@@ -318,9 +327,9 @@ private fun MainWorkspace(
                 .padding(innerPadding)
         ) {
             when (selectedTabIndex) {
-                0 -> TabEditorWorkspace(viewModel, snackbarHostState)
+                0 -> TabEditorWorkspace(viewModel, snackbarHostState, editorScrollState)
                 1 -> TabLivePreviewWorkspace(viewModel)
-                2 -> TabSettingsWorkspace(viewModel, snackbarHostState, onOpenGuide)
+                2 -> TabSettingsWorkspace(viewModel, snackbarHostState, onOpenGuide, settingsScrollState)
             }
         }
     }

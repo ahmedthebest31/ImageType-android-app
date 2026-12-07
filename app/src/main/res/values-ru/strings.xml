@@ -104,6 +104,7 @@
     <string name="zoom_out">Уменьшить</string>
     <string name="zoom_in">Увеличить</string>
     <string name="zoom_level">Масштаб %1$d%%</string>
+    <string name="reset_zoom">Сбросить масштаб</string>
     <string name="preview_description">Предпросмотр изображения с вашим текстом на выбранном фоне</string>
     <string name="no_preview_available">Предпросмотр недоступен</string>
     <string name="template_name_error">Введите название шаблона</string>
@@ -118,7 +119,7 @@
     <string name="template_loaded">Шаблон «%1$s» загружен</string>
     <string name="delete_template_button">Удалить</string>
     <string name="template_deleted">Шаблон удалён</string>
-    <string name="about_downloads_button">О приложении и загрузки</string>
+    <string name="official_website_button">Официальный сайт</string>
     <string name="share_app_button">Поделиться приложением</string>
     <string name="rate_app_button">Оценить приложение</string>
 

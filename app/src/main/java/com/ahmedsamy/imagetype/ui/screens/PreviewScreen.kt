@@ -29,9 +29,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +43,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -61,10 +59,14 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
     val isRendering by viewModel.isRendering.collectAsState()
     val bgType by viewModel.bgType.collectAsState()
     val inputText by viewModel.inputText.collectAsState()
+    val scale by viewModel.previewScale.collectAsState()
+    val offsetX by viewModel.previewOffsetX.collectAsState()
+    val offsetY by viewModel.previewOffsetY.collectAsState()
 
     val renderingLabelSem = stringRes(R.string.rendering_label)
     val zoomOutSem = stringRes(R.string.zoom_out)
     val zoomInSem = stringRes(R.string.zoom_in)
+    val resetZoomSem = stringRes(R.string.reset_zoom)
 
     Box(
         modifier = Modifier
@@ -75,12 +77,10 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
     ) {
         val bitmap = bitmapState
         if (!inputText.isBlank() && bitmap != null) {
-            var scale by remember { mutableStateOf(1f) }
-            var offset by remember { mutableStateOf(Offset.Zero) }
+            val offset = Offset(offsetX, offsetY)
             val zoomLevelSem = stringRes(R.string.zoom_level, (scale * 100).toInt())
             val transformState = rememberTransformableState { zoomChange, offsetChange, _ ->
-                scale = (scale * zoomChange).coerceIn(1f, 6f)
-                offset += offsetChange
+                viewModel.onPreviewTransform(zoomChange, offsetChange.x, offsetChange.y)
             }
 
             Surface(
@@ -140,7 +140,7 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     TextButton(
-                        onClick = { scale = (scale / 1.25f).coerceIn(1f, 6f) },
+                        onClick = { viewModel.zoomPreviewBy(1f / 1.25f) },
                         modifier = Modifier
                             .size(48.dp)
                             .semantics {
@@ -150,17 +150,25 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
                     ) {
                         Text("-", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium)
                     }
-                    Text(
-                        text = stringRes(R.string.zoom_level, (scale * 100).toInt()),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center,
+                    TextButton(
+                        onClick = { viewModel.resetPreviewTransform() },
                         modifier = Modifier
                             .widthIn(min = 56.dp)
-                            .semantics { contentDescription = zoomLevelSem }
-                    )
+                            .semantics {
+                                contentDescription = resetZoomSem
+                                stateDescription = zoomLevelSem
+                                role = Role.Button
+                            }
+                    ) {
+                        Text(
+                            text = stringRes(R.string.zoom_level, (scale * 100).toInt()),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                     TextButton(
-                        onClick = { scale = (scale * 1.25f).coerceIn(1f, 6f) },
+                        onClick = { viewModel.zoomPreviewBy(1.25f) },
                         modifier = Modifier
                             .size(48.dp)
                             .semantics {

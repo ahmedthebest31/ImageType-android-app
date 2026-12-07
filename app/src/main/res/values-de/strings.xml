@@ -104,6 +104,7 @@
     <string name="zoom_out">Verkleinern</string>
     <string name="zoom_in">Vergrößern</string>
     <string name="zoom_level">Zoom %1$d%%</string>
+    <string name="reset_zoom">Zoom zurücksetzen</string>
     <string name="preview_description">Vorschau Ihres Textes auf dem ausgewählten Hintergrund</string>
     <string name="no_preview_available">Keine Vorschau verfügbar</string>
 
@@ -120,7 +121,7 @@
     <string name="template_loaded">Template \"%1$s\" geladen</string>
     <string name="delete_template_button">Löschen</string>
     <string name="template_deleted">Template gelöscht</string>
-    <string name="about_downloads_button">Über die App &amp; Downloads</string>
+    <string name="official_website_button">Offizielle Website</string>
     <string name="share_app_button">App teilen</string>
     <string name="rate_app_button">App bewerten</string>
 

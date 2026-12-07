@@ -81,6 +81,16 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val _isRendering = MutableStateFlow(false)
     val isRendering: StateFlow<Boolean> = _isRendering.asStateFlow()
 
+    // Preview viewport (zoom/pan) is held here so switching tabs never discards it.
+    private val _previewScale = MutableStateFlow(PREVIEW_MIN_SCALE)
+    val previewScale: StateFlow<Float> = _previewScale.asStateFlow()
+
+    private val _previewOffsetX = MutableStateFlow(0f)
+    val previewOffsetX: StateFlow<Float> = _previewOffsetX.asStateFlow()
+
+    private val _previewOffsetY = MutableStateFlow(0f)
+    val previewOffsetY: StateFlow<Float> = _previewOffsetY.asStateFlow()
+
     // --- Tab 3 Settings & Metadata States ---
     private val _appTheme = MutableStateFlow(AppTheme.System)
     val appTheme: StateFlow<AppTheme> = _appTheme.asStateFlow()
@@ -175,6 +185,23 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     fun setBgColor(color: TextColor) { _bgColor.value = color }
     fun setBgImageUri(uri: Uri?) { _bgImageUri.value = uri }
     fun setImageQuality(quality: ImageQuality) { _imageQuality.value = quality }
+
+    // --- Tab 2 preview viewport (zoom/pan) ---
+    fun onPreviewTransform(zoomChange: Float, panX: Float, panY: Float) {
+        _previewScale.value = (_previewScale.value * zoomChange).coerceIn(PREVIEW_MIN_SCALE, PREVIEW_MAX_SCALE)
+        _previewOffsetX.value += panX
+        _previewOffsetY.value += panY
+    }
+
+    fun zoomPreviewBy(factor: Float) {
+        _previewScale.value = (_previewScale.value * factor).coerceIn(PREVIEW_MIN_SCALE, PREVIEW_MAX_SCALE)
+    }
+
+    fun resetPreviewTransform() {
+        _previewScale.value = PREVIEW_MIN_SCALE
+        _previewOffsetX.value = 0f
+        _previewOffsetY.value = 0f
+    }
 
     // --- Preferences modifications ---
     fun updateTheme(theme: AppTheme) {
@@ -352,5 +379,10 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             preferencesManager.incrementSavedSharedCount()
             preferencesManager.recordActiveDay(System.currentTimeMillis())
         }
+    }
+
+    companion object {
+        private const val PREVIEW_MIN_SCALE = 1f
+        private const val PREVIEW_MAX_SCALE = 6f
     }
 }
