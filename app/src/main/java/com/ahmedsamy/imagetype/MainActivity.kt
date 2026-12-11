@@ -63,9 +63,7 @@ import com.ahmedsamy.imagetype.ui.theme.MyApplicationTheme
 import com.ahmedsamy.imagetype.util.AppLinks
 import com.ahmedsamy.imagetype.util.AppTheme
 import com.ahmedsamy.imagetype.util.LocalAppLanguage
-import com.ahmedsamy.imagetype.util.PlayReviewLauncher
 import com.ahmedsamy.imagetype.util.SmartPromptManager
-import com.ahmedsamy.imagetype.util.findActivity
 import com.ahmedsamy.imagetype.util.resolveLanguage
 import com.ahmedsamy.imagetype.util.stringRes
 
@@ -129,8 +127,6 @@ fun MainScreen(viewModel: EditorViewModel) {
         var promptEvaluated by remember { mutableStateOf(false) }
 
         val context = LocalContext.current
-        val activity = context.findActivity()
-        val reviewLauncher = remember(context) { PlayReviewLauncher(context) }
         val shareAppTitle = stringRes(R.string.share_app_title)
 
         // Hoisted above tab/guide switching so Editor and Settings scroll positions are never lost.
@@ -194,7 +190,7 @@ fun MainScreen(viewModel: EditorViewModel) {
             SmartPromptDialog(
                 type = type,
                 onRating = {
-                    reviewLauncher.launch(activity) { AppLinks.openStore(context) }
+                    AppLinks.openStore(context)
                     viewModel.retirePrompt(type)
                     pendingPrompt = null
                 },
