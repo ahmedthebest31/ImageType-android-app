@@ -3,4 +3,3 @@
 - Fixed word splitting in Fit Text and mixed RTL/LTR canvas rendering.
 - Preserved scroll position in Editor/Settings and zoom state in Preview with tap-to-reset.
 - Added first-launch welcome guide, on-demand font downloads, and support links.
-- Removed Google Play In-App Review; the Rate button now opens the Play Store page.
