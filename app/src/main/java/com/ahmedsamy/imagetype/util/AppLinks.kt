@@ -19,10 +19,6 @@ object AppLinks {
     const val PAYPAL_URL = "https://www.paypal.com/paypalme/ahmedthebest31"
     const val INSTAPAY_URL = "https://ipn.eg/S/ahmedsamyelkhouly/instapay/1KWwcR"
 
-    fun isPlayStoreInstalled(context: Context): Boolean =
-        context.packageManager.getLaunchIntentForPackage("com.android.vending") != null ||
-            context.packageManager.getPackageInfoSafe("com.android.vending") != null
-
     fun open(context: Context, url: String): Boolean {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -56,7 +52,4 @@ object AppLinks {
         }
         return runCatching { context.startActivity(chooser) }.isSuccess
     }
-
-    private fun android.content.pm.PackageManager.getPackageInfoSafe(packageName: String): android.content.pm.PackageInfo? =
-        runCatching { getPackageInfo(packageName, 0) }.getOrNull()
 }
