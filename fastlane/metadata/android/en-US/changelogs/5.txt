@@ -1,5 +1,7 @@
-- Sharing text into the app now works even when it is already open.
+- Sharing text into the app works even when it is already open, and says so.
+- Saving and sharing now use the text on screen, never an older render.
+- Text position is available without turning Fit text off.
 - Deleting a saved template asks for confirmation first.
-- Saving on Android 9 and older no longer dead-ends when the storage permission is refused.
+- A refused storage permission on Android 9 and older offers sharing instead.
+- A damaged settings file no longer stops the app from starting.
 - The app version is shown in Settings.
-- Fixed a preview that could show an older render, a paste that did nothing, and a crash after a failed save.
