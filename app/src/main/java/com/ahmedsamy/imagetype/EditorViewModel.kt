@@ -142,8 +142,11 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
         viewModelScope.launch {
             val now = System.currentTimeMillis()
-            preferencesManager.ensureFirstOpenStamped(now)
-            preferencesManager.recordActiveDay(now)
+            // Writes are the other half of the corruption story: a preferences file that
+            // cannot be read fails here too, and an uncaught failure on this coroutine
+            // ends the process before the first screen is drawn.
+            writePreferences { preferencesManager.ensureFirstOpenStamped(now) }
+            writePreferences { preferencesManager.recordActiveDay(now) }
         }
         viewModelScope.launch {
             preferencesManager.templatesFlow.collect { json ->
@@ -243,38 +246,48 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     // --- Preferences modifications ---
     fun updateTheme(theme: AppTheme) {
         _appTheme.value = theme
-        viewModelScope.launch { preferencesManager.saveTheme(theme.value) }
+        viewModelScope.launch { writePreferences { preferencesManager.saveTheme(theme.value) } }
     }
 
     fun updateLanguage(lang: String) {
         _appLanguage.value = lang
-        viewModelScope.launch { preferencesManager.saveLanguage(lang) }
+        viewModelScope.launch { writePreferences { preferencesManager.saveLanguage(lang) } }
     }
 
     fun updateHaptics(enabled: Boolean) {
         _hapticsEnabled.value = enabled
-        viewModelScope.launch { preferencesManager.saveHaptics(enabled) }
+        viewModelScope.launch { writePreferences { preferencesManager.saveHaptics(enabled) } }
     }
 
     fun markWelcomeSeen() {
         _hasSeenWelcome.value = true
-        viewModelScope.launch { preferencesManager.markWelcomeSeen() }
+        viewModelScope.launch { writePreferences { preferencesManager.markWelcomeSeen() } }
     }
 
-    suspend fun evaluateSmartPrompt(): SmartPromptType? {
+    /**
+     * A prompt is a nicety: if the preferences behind it cannot be read, the answer is
+     * "no prompt this launch" rather than an exception in the composition that opened
+     * the app.
+     */
+    suspend fun evaluateSmartPrompt(): SmartPromptType? = try {
         val stats = preferencesManager.currentUsageStats()
-        return smartPromptManager.evaluate(
+        smartPromptManager.evaluate(
             totalUsage = stats.savedSharedCount,
             streakDays = stats.streakDays
         )
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.e(TAG, "Could not evaluate a growth prompt", e)
+        null
     }
 
     fun recordPromptDismissal(type: SmartPromptType) {
-        viewModelScope.launch { smartPromptManager.recordDismissal(type) }
+        viewModelScope.launch { writePreferences { smartPromptManager.recordDismissal(type) } }
     }
 
     fun retirePrompt(type: SmartPromptType) {
-        viewModelScope.launch { smartPromptManager.retire(type) }
+        viewModelScope.launch { writePreferences { smartPromptManager.retire(type) } }
     }
 
     // --- Templates custom operations ---
@@ -512,8 +525,8 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
 
     private fun recordCompletedUsage() {
         viewModelScope.launch {
-            preferencesManager.incrementSavedSharedCount()
-            preferencesManager.recordActiveDay(System.currentTimeMillis())
+            writePreferences { preferencesManager.incrementSavedSharedCount() }
+            writePreferences { preferencesManager.recordActiveDay(System.currentTimeMillis()) }
         }
     }
 

@@ -3,6 +3,7 @@ package com.ahmedsamy.imagetype
 import android.content.Context
 import android.util.Log
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -10,7 +11,18 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.util.Calendar
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "imagetype_preferences")
+/**
+ * The app's single preferences file.
+ *
+ * A file that cannot be parsed is replaced with an empty one instead of being thrown at
+ * every caller. Without a handler the corruption escapes both the reads and the writes,
+ * and it was the writes - the first-open stamp taken at startup - that still took the app
+ * down after the reads had been given a fallback.
+ */
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "imagetype_preferences",
+    corruptionHandler = PreferencesManager.corruptionHandler
+)
 
 data class UsageStats(
     val firstOpenAtMillis: Long = 0L,
@@ -21,6 +33,13 @@ data class UsageStats(
 class PreferencesManager(private val context: Context) {
     companion object {
         private const val TAG = "PreferencesManager"
+
+        /**
+         * Replaces an unreadable preferences file with an empty one. Kept here rather than
+         * written inline so a test can open a real file-backed DataStore with the exact
+         * policy the app ships.
+         */
+        val corruptionHandler = ReplaceFileCorruptionHandler<Preferences> { emptyPreferences() }
         val KEY_THEME = stringPreferencesKey("theme")
         val KEY_LANGUAGE = stringPreferencesKey("language")
         val KEY_HAPTICS = booleanPreferencesKey("haptics_enabled")

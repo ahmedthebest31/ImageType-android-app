@@ -3,10 +3,13 @@ package com.ahmedsamy.imagetype.data.local
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import com.ahmedsamy.imagetype.PreferencesManager
 import com.ahmedsamy.imagetype.dataStore
+import com.ahmedsamy.imagetype.fallBackToDefaults
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 
 /**
@@ -17,6 +20,13 @@ import kotlinx.coroutines.flow.first
 class DataStoreSmartPromptStore(private val context: Context) : SmartPromptStore {
 
     private val lastGlobalPromptAtKey = longPreferencesKey("smart_prompt_last_global_at")
+
+    /**
+     * Reads go through the same fallback as the rest of the preferences, so a damaged
+     * file shows defaults here too instead of failing the prompt evaluation that runs
+     * from the composition and taking the app down with it.
+     */
+    private val data: Flow<Preferences> = context.dataStore.data.fallBackToDefaults()
 
     override suspend fun firstOpenAtMillis(now: Long): Long {
         var persisted = now
@@ -33,12 +43,12 @@ class DataStoreSmartPromptStore(private val context: Context) : SmartPromptStore
     }
 
     override suspend fun lastGlobalPromptAtMillis(): Long {
-        val preferences = context.dataStore.data.first()
+        val preferences = data.first()
         return preferences[lastGlobalPromptAtKey] ?: 0L
     }
 
     override suspend fun record(type: SmartPromptType): SmartPromptRecord {
-        val preferences = context.dataStore.data.first()
+        val preferences = data.first()
         return SmartPromptRecord(
             dismissCount = preferences[dismissCountKey(type)] ?: 0,
             retired = preferences[retiredKey(type)] ?: false,
