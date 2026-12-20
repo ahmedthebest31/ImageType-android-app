@@ -52,12 +52,29 @@ class ImageStorageManager(private val context: Context) {
                         put(MediaStore.MediaColumns.DISPLAY_NAME, filename)
                         put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
                         put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/ImageType")
+                        // Hidden until the bytes are all there, so nothing else in the
+                        // gallery ever sees a half-written file.
+                        put(MediaStore.MediaColumns.IS_PENDING, 1)
                     }
                     val imageUri: Uri? = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
                     if (imageUri != null) {
-                        resolver.openOutputStream(imageUri).use { outStream ->
-                            if (outStream != null) {
-                                success = bitmap.compress(format, quality, outStream)
+                        try {
+                            resolver.openOutputStream(imageUri).use { outStream ->
+                                if (outStream != null) {
+                                    success = bitmap.compress(format, quality, outStream)
+                                }
+                            }
+                            if (success) {
+                                val published = ContentValues().apply {
+                                    put(MediaStore.MediaColumns.IS_PENDING, 0)
+                                }
+                                resolver.update(imageUri, published, null, null)
+                            }
+                        } finally {
+                            // A row with nothing in it used to stay behind, so a save that
+                            // failed still left a broken picture in the user's gallery.
+                            if (!success) {
+                                runCatching { resolver.delete(imageUri, null, null) }
                             }
                         }
                     }
