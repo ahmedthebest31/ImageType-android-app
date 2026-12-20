@@ -16,6 +16,9 @@ name: Reproducible release
 #   * The APK plus its sha256 and build info are uploaded as artifacts, and are
 #     attached to the GitHub release for the tag (a draft is created if there
 #     is no release yet).
+#   * A release AAB is built here as well, because Play takes the bundle and not
+#     the APK. It is built once, so it is uploaded as an artifact and recorded in
+#     BUILD-INFO, but not claimed reproducible, and not attached to the release.
 
 on:
   push:
@@ -208,6 +211,7 @@ jobs:
           echo "sha256=$h1" >> "$GITHUB_OUTPUT"
 
       - name: Verify the APK version matches the tag
+        id: version-check
         env:
           TAG: ${{ steps.ver.outputs.tag }}
           APK: ${{ steps.gate.outputs.apk }}
@@ -252,7 +256,11 @@ jobs:
             exit 1
           fi
           echo "APK versionName: $version_name"
-          echo "APK versionCode: $version_code (logged for reference only, not compared)"
+          echo "APK versionCode: $version_code"
+          if [[ ! "$version_code" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error title=Bad versionCode::The release APK reports versionCode '$version_code', which is not a positive integer."
+            exit 1
+          fi
 
           if [[ -z "${TAG:-}" ]]; then
             echo "::notice title=Untagged build::This run has no tag, so there is no tag version to compare against. An untagged run publishes nothing."
@@ -265,7 +273,67 @@ jobs:
             echo "::error title=Tag and APK version disagree::Tag $TAG says version $expected, but the release APK says versionName $version_name (versionCode $version_code). Refusing to publish this build."
             exit 1
           fi
-          echo "OK: tag $TAG matches the APK versionName $version_name."
+
+          # versionCode is a separate counter that only ever goes up, so the tag does not
+          # imply it. Each release records the code it ships with here: a forgotten bump
+          # then fails this build instead of shipping an APK that Play rejects as a code
+          # that was already used, or that quietly reuses the previous release's code.
+          case "$expected" in
+            1.2.1) expected_code=4 ;;
+            *)
+              echo "::error title=No versionCode recorded::Add the versionCode for $expected to the case table in this step before releasing it."
+              exit 1
+              ;;
+          esac
+          if [[ "$version_code" != "$expected_code" ]]; then
+            echo "::error title=versionCode mismatch::Tag $TAG ships versionName $expected, which is recorded as versionCode $expected_code, but the APK says versionCode $version_code."
+            exit 1
+          fi
+          echo "code=$version_code" >> "$GITHUB_OUTPUT"
+          echo "OK: tag $TAG matches the APK versionName $version_name and versionCode $version_code."
+
+      - name: Build the Play bundle
+        id: bundle
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          EXPECTED_CODE: ${{ steps.version-check.outputs.code }}
+        run: |
+          set -euo pipefail
+
+          # Play takes an AAB, not the APK this workflow publishes, so the bundle is built
+          # here too: the artifact uploaded to Play then comes from a runner instead of a
+          # developer machine. It is built once, so no byte-for-byte comparison is claimed.
+          ./gradlew --no-daemon --no-build-cache --stacktrace :app:bundleRelease
+
+          aab="$(ls -1 app/build/outputs/bundle/release/*.aab | head -1)"
+          if [[ -z "$aab" || ! -f "$aab" ]]; then
+            echo "::error title=Release bundle missing::bundleRelease produced no .aab under app/build/outputs/bundle/release."
+            exit 1
+          fi
+
+          # The bundle's manifest is protobuf, so the version is read from the merged
+          # manifest that produced it instead.
+          manifest="$(find app/build/intermediates -path '*merged_manifest*release*' -name AndroidManifest.xml | head -1)"
+          if [[ -z "$manifest" ]]; then
+            echo "::error title=Merged manifest not found::Could not read the release manifest to check the bundle version."
+            exit 1
+          fi
+          bundle_code="$(sed -n 's/.*android:versionCode="\([0-9]*\)".*/\1/p' "$manifest" | head -1)"
+          bundle_name="$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' "$manifest" | head -1)"
+          echo "Bundle versionName: ${bundle_name:-<none>}, versionCode: ${bundle_code:-<none>}"
+          if [[ -n "${TAG:-}" ]]; then
+            expected="${TAG#v}"
+            if [[ "$bundle_name" != "$expected" || "$bundle_code" != "${EXPECTED_CODE:-}" ]]; then
+              echo "::error title=Bundle version disagrees with the APK::The bundle says $bundle_name ($bundle_code), the APK check expected $expected (${EXPECTED_CODE:-<unset>})."
+              exit 1
+            fi
+          fi
+
+          name="ImageType-${VERSION}-release.aab"
+          cp "$aab" "out/$name"
+          ( cd out && sha256sum "$name" > "$name.sha256" )
+          echo "aab=out/$name" >> "$GITHUB_OUTPUT"
 
       - name: Write build info
         run: |
@@ -277,6 +345,7 @@ jobs:
             echo "signed: ${{ steps.signing.outputs.signed }}"
             echo "apk: $(basename "${{ steps.gate.outputs.apk }}")"
             echo "apk sha256: ${{ steps.gate.outputs.sha256 }}"
+            echo "aab: $(basename "${{ steps.bundle.outputs.aab }}") (built once here for the Play upload, not compared byte for byte)"
             echo "java: $(java -version 2>&1 | head -1)"
             echo "runner: ${{ runner.os }} ${{ runner.arch }}"
             echo "workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -302,9 +371,9 @@ jobs:
           set -euo pipefail
           tag="${{ steps.ver.outputs.tag }}"
           if gh release view "$tag" > /dev/null 2>&1; then
-            gh release upload "$tag" out/*.apk out/*.sha256 out/BUILD-INFO.txt --clobber
+            gh release upload "$tag" out/*.apk out/*-release.apk.sha256 out/BUILD-INFO.txt --clobber
           else
-            gh release create "$tag" out/*.apk out/*.sha256 out/BUILD-INFO.txt \
+            gh release create "$tag" out/*.apk out/*-release.apk.sha256 out/BUILD-INFO.txt \
               --draft \
               --title "$tag" \
               --notes "Built from tag $tag on GitHub Actions (${{ steps.ver.outputs.commit }}) and verified reproducible: two clean builds matched. APK sha256: ${{ steps.gate.outputs.sha256 }}"
