@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 /**
@@ -397,43 +398,116 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    /**
+     * Everything one save or share has to draw, captured in a single read.
+     *
+     * The preview pipeline is debounced and renders in the background, so at the moment
+     * Save or Share is pressed the preview can still be holding the image from before the
+     * last edit. A save therefore renders its own image from this snapshot instead of
+     * reusing `generatedBitmap`, and reports failure when that render fails instead of
+     * handing over an older picture that nobody can see is wrong.
+     */
+    private data class OutputSnapshot(
+        val inputText: String,
+        val fitText: Boolean,
+        val fontSize: Float,
+        val textPosition: TextPosition,
+        val textColor: TextColor,
+        val textShadow: Boolean,
+        val dimensions: ImageDimensions,
+        val bgType: BgType,
+        val bgColor: TextColor,
+        val bgImageUri: Uri?,
+        val typeface: Typeface,
+        val imageQuality: ImageQuality
+    )
+
+    private fun snapshotForOutput(): OutputSnapshot {
+        val text = _inputText.value
+        return OutputSnapshot(
+            inputText = text,
+            fitText = _fitText.value,
+            fontSize = _fontSize.value,
+            textPosition = _textPosition.value,
+            textColor = _textColor.value,
+            textShadow = _textShadow.value,
+            dimensions = _dimensions.value,
+            bgType = _bgType.value,
+            bgColor = _bgColor.value,
+            bgImageUri = _bgImageUri.value,
+            // Resolved here rather than read from the preview's cached typeface, which
+            // trails the text by one debounce window, so a save right after switching to
+            // Arabic would otherwise draw it in the previous, Latin-only font.
+            typeface = FontManager.resolveTypeface(
+                getApplication(),
+                _fontFamily.value,
+                _fontStyle.value.androidTypefaceStyle,
+                FontManager.containsArabic(text)
+            ).typeface,
+            imageQuality = _imageQuality.value
+        )
+    }
+
+    private suspend fun renderForOutput(snapshot: OutputSnapshot): Bitmap? =
+        withContext(Dispatchers.Default) {
+            imageGenerator.generate(
+                inputText = snapshot.inputText,
+                fitText = snapshot.fitText,
+                fontSize = snapshot.fontSize,
+                textPosition = snapshot.textPosition,
+                textColor = snapshot.textColor,
+                textShadow = snapshot.textShadow,
+                dimensions = snapshot.dimensions,
+                bgType = snapshot.bgType,
+                bgColor = snapshot.bgColor,
+                bgImageUri = snapshot.bgImageUri,
+                typeface = snapshot.typeface
+            )
+        }
+
     // --- Save to Gallery (delegates to ImageStorageManager) ---
     fun saveImageToGallery(onFinished: (ImageStorageManager.SaveOutcome) -> Unit) {
-        val bitmap = _generatedBitmap.value
-        if (bitmap == null) {
-            onFinished(ImageStorageManager.SaveOutcome.FAILED)
-            return
-        }
-        imageStorageManager.saveToGallery(
-            bitmap,
-            _imageQuality.value.qualityInt,
-            _bgType.value,
-            viewModelScope,
-            onFinished = { outcome ->
-                if (outcome == ImageStorageManager.SaveOutcome.SAVED) recordCompletedUsage()
-                onFinished(outcome)
+        val snapshot = snapshotForOutput()
+        viewModelScope.launch {
+            val bitmap = renderForOutput(snapshot)
+            if (bitmap == null) {
+                onFinished(ImageStorageManager.SaveOutcome.FAILED)
+                return@launch
             }
-        )
+            imageStorageManager.saveToGallery(
+                bitmap,
+                snapshot.imageQuality.qualityInt,
+                snapshot.bgType,
+                this,
+                onFinished = { outcome ->
+                    if (outcome == ImageStorageManager.SaveOutcome.SAVED) recordCompletedUsage()
+                    onFinished(outcome)
+                }
+            )
+        }
     }
 
     // --- Share Image (delegates to ImageStorageManager) ---
     fun shareGeneratedImage(chooserTitle: String, onFinished: (Boolean) -> Unit) {
-        val bitmap = _generatedBitmap.value
-        if (bitmap == null) {
-            onFinished(false)
-            return
-        }
-        imageStorageManager.shareImage(
-            bitmap,
-            _imageQuality.value.qualityInt,
-            _bgType.value,
-            chooserTitle,
-            viewModelScope,
-            onFinished = { success ->
-                if (success) recordCompletedUsage()
-                onFinished(success)
+        val snapshot = snapshotForOutput()
+        viewModelScope.launch {
+            val bitmap = renderForOutput(snapshot)
+            if (bitmap == null) {
+                onFinished(false)
+                return@launch
             }
-        )
+            imageStorageManager.shareImage(
+                bitmap,
+                snapshot.imageQuality.qualityInt,
+                snapshot.bgType,
+                chooserTitle,
+                this,
+                onFinished = { success ->
+                    if (success) recordCompletedUsage()
+                    onFinished(success)
+                }
+            )
+        }
     }
 
     private fun recordCompletedUsage() {
