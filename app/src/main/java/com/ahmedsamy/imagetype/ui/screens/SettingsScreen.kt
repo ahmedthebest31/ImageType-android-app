@@ -62,6 +62,7 @@ import com.ahmedsamy.imagetype.EditorViewModel
 import com.ahmedsamy.imagetype.R
 import com.ahmedsamy.imagetype.ui.components.ImageTypeDropdown
 import com.ahmedsamy.imagetype.util.AppLinks
+import com.ahmedsamy.imagetype.util.AppVersion
 import com.ahmedsamy.imagetype.util.AppTheme
 import com.ahmedsamy.imagetype.util.stringRes
 import kotlinx.coroutines.launch
@@ -298,6 +299,17 @@ fun TabSettingsWorkspace(
         }
 
         SettingsSectionCard(title = stringRes(R.string.section_app_info)) {
+            // The version belongs where a person looks for it, so a bug report can carry
+            // the exact build without anyone hunting through settings screens.
+            Text(
+                text = String.format(stringRes(R.string.app_version_label), AppVersion.label(context)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("settings_app_version")
+            )
+
             FilledTonalButton(
                 onClick = {
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)

@@ -151,6 +151,7 @@
     <string name="section_preferences">Tercihler</string>
     <string name="section_templates">Şablonlar</string>
     <string name="section_app_info">Uygulama Bilgisi</string>
+    <string name="app_version_label">Sürüm %1$s</string>
 
     <!-- Preview -->
     <string name="preview_empty_hint">Canlı önizlemeyi burada görmek için Düzenleyici sekmesinde metninizi yazın.</string>

@@ -149,6 +149,7 @@
     <string name="section_preferences">Настройки</string>
     <string name="section_templates">Шаблоны</string>
     <string name="section_app_info">О приложении</string>
+    <string name="app_version_label">Версия %1$s</string>
 
     <!-- Preview -->
     <string name="preview_empty_hint">Введите текст на вкладке «Редактор», чтобы увидеть живой предпросмотр здесь.</string>

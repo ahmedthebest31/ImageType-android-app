@@ -148,6 +148,7 @@
     <string name="section_preferences">التفضيلات</string>
     <string name="section_templates">القوالب</string>
     <string name="section_app_info">معلومات التطبيق</string>
+    <string name="app_version_label">الإصدار %1$s</string>
 
     <!-- Preview -->
     <string name="preview_empty_hint">اكتب نصك في تبويب المحرر لترى المعاينة المباشرة هنا.</string>

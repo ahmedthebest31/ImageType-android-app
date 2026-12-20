@@ -149,6 +149,7 @@
     <string name="section_preferences">Preferensi</string>
     <string name="section_templates">Templat</string>
     <string name="section_app_info">Info Aplikasi</string>
+    <string name="app_version_label">Versi %1$s</string>
 
     <!-- Preview -->
     <string name="preview_empty_hint">Ketik teks Anda di tab Editor untuk melihat pratinjau langsung di sini.</string>

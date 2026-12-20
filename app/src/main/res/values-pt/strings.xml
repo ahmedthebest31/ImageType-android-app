@@ -149,6 +149,7 @@
     <string name="section_preferences">Preferências</string>
     <string name="section_templates">Modelos</string>
     <string name="section_app_info">Informações do app</string>
+    <string name="app_version_label">Versão %1$s</string>
 
     <!-- Preview -->
     <string name="preview_empty_hint">Digite seu texto na aba Editor para ver uma prévia ao vivo aqui.</string>

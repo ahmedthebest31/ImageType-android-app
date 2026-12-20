@@ -151,6 +151,7 @@
     <string name="section_preferences">Preferencias</string>
     <string name="section_templates">Plantillas</string>
     <string name="section_app_info">Información de la app</string>
+    <string name="app_version_label">Versión %1$s</string>
 
     <!-- Preview -->
     <string name="preview_empty_hint">Escribe tu texto en la pestaña Editor para ver una vista previa en vivo aquí.</string>
