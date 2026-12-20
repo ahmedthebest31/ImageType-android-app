@@ -108,6 +108,7 @@
     <string name="save_gallery_button">Kaydet</string>
     <string name="share_image_button">Paylaş</string>
     <string name="rendering_label">Önizleme oluşturuluyor…</string>
+    <string name="image_ready">Görsel hazır</string>
     <string name="zoom_out">Uzaklaştır</string>
     <string name="zoom_in">Yakınlaştır</string>
     <string name="zoom_level">Yakınlaştırma %1$d%%</string>

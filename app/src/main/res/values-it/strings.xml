@@ -108,6 +108,7 @@
     <string name="save_gallery_button">Salva</string>
     <string name="share_image_button">Condividi</string>
     <string name="rendering_label">Generazione anteprima…</string>
+    <string name="image_ready">Immagine pronta</string>
     <string name="zoom_out">Riduci zoom</string>
     <string name="zoom_in">Ingrandisci</string>
     <string name="zoom_level">Zoom %1$d%%</string>

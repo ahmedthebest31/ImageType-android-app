@@ -108,6 +108,7 @@
     <string name="save_gallery_button">Speichern</string>
     <string name="share_image_button">Teilen</string>
     <string name="rendering_label">Vorschau wird generiert…</string>
+    <string name="image_ready">Bild fertig</string>
     <string name="zoom_out">Verkleinern</string>
     <string name="zoom_in">Vergrößern</string>
     <string name="zoom_level">Zoom %1$d%%</string>

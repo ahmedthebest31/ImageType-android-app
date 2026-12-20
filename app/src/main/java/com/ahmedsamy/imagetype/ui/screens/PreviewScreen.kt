@@ -27,6 +27,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -54,7 +59,10 @@ import com.ahmedsamy.imagetype.util.checkerboardBackground
 import com.ahmedsamy.imagetype.util.stringRes
 
 @Composable
-fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
+fun TabLivePreviewWorkspace(
+    viewModel: EditorViewModel,
+    snackbarHostState: SnackbarHostState
+) {
     val bitmapState by viewModel.generatedBitmap.collectAsState()
     val isRendering by viewModel.isRendering.collectAsState()
     val renderFailed by viewModel.renderFailed.collectAsState()
@@ -63,6 +71,20 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
     val scale by viewModel.previewScale.collectAsState()
     val offsetX by viewModel.previewOffsetX.collectAsState()
     val offsetY by viewModel.previewOffsetY.collectAsState()
+
+    // Said out loud when a render finishes while this tab is on screen, which is the one
+    // moment someone is waiting for it. Announcing every debounce cycle from the editor
+    // would be constant chatter, so this stays here, where the preview is being watched.
+    var wasRendering by remember { mutableStateOf(false) }
+    val imageReadyText = stringRes(R.string.image_ready)
+    LaunchedEffect(isRendering) {
+        if (isRendering) {
+            wasRendering = true
+        } else if (wasRendering) {
+            wasRendering = false
+            snackbarHostState.showSnackbar(imageReadyText)
+        }
+    }
 
     val renderingLabelSem = stringRes(R.string.rendering_label)
     val zoomOutSem = stringRes(R.string.zoom_out)
@@ -77,7 +99,11 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
         contentAlignment = Alignment.Center
     ) {
         val bitmap = bitmapState
-        if (!inputText.isBlank() && bitmap != null) {
+        // A failed render used to be hidden whenever an older bitmap was still in memory,
+        // which left the last good picture on screen with nothing said about the failure.
+        if (renderFailed) {
+            RenderFailedPanel()
+        } else if (!inputText.isBlank() && bitmap != null) {
             val offset = Offset(offsetX, offsetY)
             val zoomLevelSem = stringRes(R.string.zoom_level, (scale * 100).toInt())
             // The centroid overload: the transform now carries the point it happened at,
@@ -183,40 +209,6 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
                     }
                 }
             }
-        } else if (renderFailed) {
-            // Nothing was drawn and nothing was said before this: someone who
-            // cannot see the empty frame has to be told the render failed.
-            Surface(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .semantics { liveRegion = LiveRegionMode.Assertive },
-                shape = RoundedCornerShape(16.dp),
-                tonalElevation = 1.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
-                color = MaterialTheme.colorScheme.errorContainer
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(24.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.EditNote,
-                        contentDescription = null,
-                        modifier = Modifier.size(72.dp),
-                        tint = MaterialTheme.colorScheme.onErrorContainer
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    Text(
-                        text = stringRes(R.string.render_error),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
         } else {
             Surface(
                 modifier = Modifier.fillMaxSize(),
@@ -287,6 +279,41 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun RenderFailedPanel() {
+    Surface(
+        modifier = Modifier
+            .fillMaxSize()
+            .semantics { liveRegion = LiveRegionMode.Assertive },
+        shape = RoundedCornerShape(16.dp),
+        tonalElevation = 1.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
+        color = MaterialTheme.colorScheme.errorContainer
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.EditNote,
+                contentDescription = null,
+                modifier = Modifier.size(72.dp),
+                tint = MaterialTheme.colorScheme.onErrorContainer
+            )
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringRes(R.string.render_error),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }

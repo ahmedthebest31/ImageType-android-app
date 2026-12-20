@@ -108,6 +108,7 @@
     <string name="save_gallery_button">Simpan</string>
     <string name="share_image_button">Bagikan</string>
     <string name="rendering_label">Merender pratinjau?</string>
+    <string name="image_ready">Gambar siap</string>
     <string name="zoom_out">Perkecil</string>
     <string name="zoom_in">Perbesar</string>
     <string name="zoom_level">Zoom %1$d%%</string>

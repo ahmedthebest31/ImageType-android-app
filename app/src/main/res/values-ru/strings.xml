@@ -108,6 +108,7 @@
     <string name="save_gallery_button">Сохранить</string>
     <string name="share_image_button">Поделиться</string>
     <string name="rendering_label">Создание предпросмотра?</string>
+    <string name="image_ready">Изображение готово</string>
     <string name="zoom_out">Уменьшить</string>
     <string name="zoom_in">Увеличить</string>
     <string name="zoom_level">Масштаб %1$d%%</string>

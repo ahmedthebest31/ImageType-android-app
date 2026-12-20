@@ -358,7 +358,7 @@ private fun MainWorkspace(
         ) {
             when (selectedTabIndex) {
                 0 -> TabEditorWorkspace(viewModel, snackbarHostState, editorScrollState)
-                1 -> TabLivePreviewWorkspace(viewModel)
+                1 -> TabLivePreviewWorkspace(viewModel, snackbarHostState)
                 2 -> TabSettingsWorkspace(viewModel, snackbarHostState, onOpenGuide, settingsScrollState)
             }
         }

@@ -34,7 +34,7 @@ Looking for a fast, easy, and fully accessible way to add text to your images? *
 
 ### ♿ Accessibility
 - **Blind-First & 100% Screen-Reader Accessible** — Every element has a proper content description, role, and state. Checkboxes announce "On/Off". Sliders announce their value. Zoom controls have audible buttons. All interactive elements are accessible via TalkBack.
-- **Live Region Announcements** — Image generation status is automatically announced without navigation.
+- **Announcements** — A render that fails, and a render that finishes while you are on the Preview tab, are both announced, so nothing changes silently.
 - **Animated Tab Transitions** — Smooth scale+fade transitions with accessibility semantics.
 - **Multilingual App Interface** — Navigate comfortably in **Arabic**, **English**, **French**, **Italian**, **Spanish**, **German**, and **Turkish**.
 
