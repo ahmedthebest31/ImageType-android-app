@@ -277,9 +277,13 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     // --- Templates custom operations ---
-    fun saveAsTemplate(name: String) {
-        if (name.isBlank()) return
-        val currentList = _savedTemplates.value.toMutableList()
+    fun saveAsTemplate(name: String, onFinished: (Boolean) -> Unit = {}) {
+        if (name.isBlank()) {
+            onFinished(false)
+            return
+        }
+        val previousList = _savedTemplates.value
+        val currentList = previousList.toMutableList()
         val template = Template(
             id = System.currentTimeMillis().toString(),
             name = name,
@@ -299,9 +303,35 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         currentList.removeAll { it.name.trim().lowercase(Locale.ROOT) == name.trim().lowercase(Locale.ROOT) }
         currentList.add(template)
         _savedTemplates.value = currentList
+        persistTemplates(currentList, previousList, onFinished)
+    }
+
+    fun deleteTemplate(template: Template, onFinished: (Boolean) -> Unit = {}) {
+        val previousList = _savedTemplates.value
+        val currentList = previousList.toMutableList()
+        currentList.removeAll { it.id == template.id }
+        _savedTemplates.value = currentList
+        persistTemplates(currentList, previousList, onFinished)
+    }
+
+    /**
+     * Writes the template list and reports whether it landed. On failure the shown list
+     * goes back to what is still stored, so the screen never claims a template was saved
+     * or deleted when the stored copy says otherwise.
+     */
+    private fun persistTemplates(
+        updated: List<Template>,
+        previous: List<Template>,
+        onFinished: (Boolean) -> Unit
+    ) {
         viewModelScope.launch {
-            val json = templateSerializer.toJson(currentList)
-            preferencesManager.saveTemplates(json)
+            val json = templateSerializer.toJson(updated)
+            val saved = writePreferences { preferencesManager.saveTemplates(json) }
+            if (!saved) {
+                Log.e(TAG, "Could not write templates to preferences")
+                if (_savedTemplates.value == updated) _savedTemplates.value = previous
+            }
+            onFinished(saved)
         }
     }
 
@@ -326,16 +356,6 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
         announcedFontFallback = null
         refreshFont()
-    }
-
-    fun deleteTemplate(template: Template) {
-        val currentList = _savedTemplates.value.toMutableList()
-        currentList.removeAll { it.id == template.id }
-        _savedTemplates.value = currentList
-        viewModelScope.launch {
-            val json = templateSerializer.toJson(currentList)
-            preferencesManager.saveTemplates(json)
-        }
     }
 
     // --- Image Generation (delegates to ImageGenerator) ---

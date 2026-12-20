@@ -126,6 +126,8 @@
     <string name="template_loaded">Template "%1$s" loaded</string>
     <string name="delete_template_button">Delete</string>
     <string name="template_deleted">Template deleted</string>
+    <string name="template_save_error">Could not save the template</string>
+    <string name="template_delete_error">Could not delete the template</string>
     <string name="template_delete_title">Delete template?</string>
     <string name="template_delete_body">%1$s will be deleted. This cannot be undone.</string>
     <string name="cancel_action">Cancel</string>

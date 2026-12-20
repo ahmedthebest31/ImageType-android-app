@@ -128,6 +128,8 @@
     <string name="template_loaded">Template \"%1$s\" geladen</string>
     <string name="delete_template_button">Löschen</string>
     <string name="template_deleted">Template gelöscht</string>
+    <string name="template_save_error">Vorlage konnte nicht gespeichert werden</string>
+    <string name="template_delete_error">Vorlage konnte nicht gelöscht werden</string>
     <string name="template_delete_title">Vorlage löschen?</string>
     <string name="template_delete_body">%1$s wird gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="cancel_action">Abbrechen</string>

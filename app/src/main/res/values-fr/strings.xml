@@ -128,6 +128,8 @@
     <string name="template_loaded">Modèle \"%1$s\" chargé</string>
     <string name="delete_template_button">Supprimer</string>
     <string name="template_deleted">Modèle supprimé</string>
+    <string name="template_save_error">Impossible d\'enregistrer le modèle</string>
+    <string name="template_delete_error">Impossible de supprimer le modèle</string>
     <string name="template_delete_title">Supprimer le modèle ?</string>
     <string name="template_delete_body">Le modèle %1$s sera supprimé. Cette action est irréversible.</string>
     <string name="cancel_action">Annuler</string>

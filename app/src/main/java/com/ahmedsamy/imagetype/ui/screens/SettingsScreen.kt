@@ -93,6 +93,8 @@ fun TabSettingsWorkspace(
     val templateDeletedText = stringRes(R.string.template_deleted)
     val templateDeleteTitleText = stringRes(R.string.template_delete_title)
     val templateDeleteBodyText = stringRes(R.string.template_delete_body)
+    val templateSaveErrorText = stringRes(R.string.template_save_error)
+    val templateDeleteErrorText = stringRes(R.string.template_delete_error)
     val cancelText = stringRes(R.string.cancel_action)
     val officialWebsiteText = stringRes(R.string.official_website_button)
 
@@ -112,9 +114,15 @@ fun TabSettingsWorkspace(
                 TextButton(
                     onClick = {
                         templatePendingDelete = null
-                        selectedTemplate = null
-                        viewModel.deleteTemplate(pending)
-                        scope.launch { snackbarHostState.showSnackbar(templateDeletedText) }
+                        viewModel.deleteTemplate(pending) { deleted ->
+                            scope.launch {
+                                snackbarHostState.showSnackbar(
+                                    if (deleted) templateDeletedText else templateDeleteErrorText,
+                                    duration = SnackbarDuration.Long
+                                )
+                            }
+                            if (deleted && selectedTemplate?.id == pending.id) selectedTemplate = null
+                        }
                     },
                     modifier = Modifier.testTag("template_delete_confirm")
                 ) { Text(deleteTemplateText) }
@@ -218,9 +226,18 @@ fun TabSettingsWorkspace(
                 onClick = {
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                     if (templateInputName.isNotBlank()) {
-                        viewModel.saveAsTemplate(templateInputName)
-                        scope.launch { snackbarHostState.showSnackbar(successTemplateText) }
-                        templateInputName = ""
+                        // Announced only once the write has landed, and the typed name is
+                        // kept if it did not, so nothing is lost and nothing is claimed early.
+                        val name = templateInputName
+                        viewModel.saveAsTemplate(name) { saved ->
+                            scope.launch {
+                                snackbarHostState.showSnackbar(
+                                    if (saved) successTemplateText else templateSaveErrorText,
+                                    duration = SnackbarDuration.Long
+                                )
+                            }
+                            if (saved) templateInputName = ""
+                        }
                     } else {
                         scope.launch { snackbarHostState.showSnackbar(templateNameErrorText, duration = SnackbarDuration.Long) }
                     }
