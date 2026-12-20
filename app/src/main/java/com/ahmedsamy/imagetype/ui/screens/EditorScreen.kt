@@ -77,6 +77,7 @@ import com.ahmedsamy.imagetype.FontManager
 import com.ahmedsamy.imagetype.R
 import com.ahmedsamy.imagetype.ui.components.ImageTypeDropdown
 import com.ahmedsamy.imagetype.util.BgType
+import com.ahmedsamy.imagetype.util.ClipboardText
 import com.ahmedsamy.imagetype.util.GallerySavePermission
 import com.ahmedsamy.imagetype.util.ImageStorageManager
 import com.ahmedsamy.imagetype.util.FontStyle
@@ -267,14 +268,18 @@ fun TabEditorWorkspace(
                     onClick = {
                         if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        if (clipboard.hasPrimaryClip() && clipboard.primaryClipDescription?.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) == true) {
-                            val item = clipboard.primaryClip?.getItemAt(0)
-                            val pasteText = item?.text?.toString() ?: ""
-                            if (pasteText.isNotBlank()) {
-                                viewModel.setInputText(inputText + pasteText)
-                                scope.launch { snackbarHostState.showSnackbar(pasteSuccessText) }
-                            }
+                        val pasteText = ClipboardText.from(
+                            hasClip = clipboard.hasPrimaryClip(),
+                            isPlainText = clipboard.primaryClipDescription
+                                ?.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) == true,
+                            text = clipboard.primaryClip?.getItemAt(0)?.text?.toString()
+                        )
+                        if (pasteText != null) {
+                            viewModel.setInputText(inputText + pasteText)
+                            scope.launch { snackbarHostState.showSnackbar(pasteSuccessText) }
                         } else {
+                            // An empty clipboard, or a picture on it, used to leave the button
+                            // looking dead. Every outcome now says something.
                             scope.launch { snackbarHostState.showSnackbar(pasteErrorText, duration = SnackbarDuration.Long) }
                         }
                     },
