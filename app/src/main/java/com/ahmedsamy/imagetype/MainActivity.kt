@@ -114,8 +114,11 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // The share that launched the activity, if there was one.
-        handleSharedText(intent)
+        // The share that launched the activity, if there was one, and only on a fresh
+        // launch. A recreate (rotation, theme or locale change) keeps the same SEND intent
+        // attached to the activity, so applying it again overwrote whatever had been typed
+        // since without a word.
+        if (savedInstanceState == null) handleSharedText(intent)
     }
 
     /** A share that arrives while the activity is already running. */
