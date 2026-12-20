@@ -28,15 +28,15 @@ class ImageGenerator(private val context: Context) {
         fitText: Boolean,
         fontSize: Float,
         textPosition: TextPosition,
-        fontFamily: String,
-        fontStyle: FontStyle,
         textColor: TextColor,
         textShadow: Boolean,
         dimensions: ImageDimensions,
         bgType: BgType,
         bgColor: TextColor,
         bgImageUri: Uri?,
-        resolvedTypeface: Typeface? = null
+        // Resolved by the caller, never re-derived here: a font that could not be
+        // loaded must be reported, not quietly replaced with the system typeface.
+        typeface: Typeface
     ): Bitmap? {
         return try {
             val width = dimensions.width
@@ -49,8 +49,6 @@ class ImageGenerator(private val context: Context) {
 
             val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG)
             val isArabic = FontManager.containsArabic(inputText)
-            val typeface = resolvedTypeface
-                ?: FontManager.getTypeface(context, fontFamily, fontStyle.androidTypefaceStyle, isArabic)
             textPaint.typeface = typeface
 
             val paddingX = width * 0.08f

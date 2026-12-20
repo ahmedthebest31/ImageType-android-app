@@ -14,6 +14,16 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.util.Locale
 
+/**
+ * Why the font that is drawn is not the one that was picked, so the editor can
+ * say it out loud instead of leaving the difference invisible.
+ */
+data class FontNotice(
+    val reason: FontManager.FallbackReason,
+    val requestedFamily: String,
+    val actualFamily: String
+)
+
 class EditorViewModel(application: Application) : AndroidViewModel(application) {
     private val TAG = "EditorViewModel"
 
@@ -44,14 +54,20 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val _fontStyle = MutableStateFlow(FontStyle.Regular)
     val fontStyle: StateFlow<FontStyle> = _fontStyle.asStateFlow()
 
-    private val _resolvedTypeface = MutableStateFlow<Typeface?>(null)
-    val resolvedTypeface: StateFlow<Typeface?> = _resolvedTypeface.asStateFlow()
+    // Resolved once here and kept in step with the text, the family and the style,
+    // so what is drawn and what the UI announces never disagree.
+    private val _resolvedTypeface = MutableStateFlow(resolveFont().typeface)
+    val resolvedTypeface: StateFlow<Typeface> = _resolvedTypeface.asStateFlow()
 
-    private val _isFontLoading = MutableStateFlow(false)
-    val isFontLoading: StateFlow<Boolean> = _isFontLoading.asStateFlow()
+    /** Set when the family actually drawn is not the one that was asked for. */
+    private val _fontNotice = MutableStateFlow<FontNotice?>(null)
+    val fontNotice: StateFlow<FontNotice?> = _fontNotice.asStateFlow()
 
-    private val _loadingFontName = MutableStateFlow("")
-    val loadingFontName: StateFlow<String> = _loadingFontName.asStateFlow()
+    /** True when the last render attempt produced no image, so the preview can say so. */
+    private val _renderFailed = MutableStateFlow(false)
+    val renderFailed: StateFlow<Boolean> = _renderFailed.asStateFlow()
+
+    private var announcedFontFallback: Pair<String, String>? = null
 
     private val _textColor = MutableStateFlow(TextColor.White)
     val textColor: StateFlow<TextColor> = _textColor.asStateFlow()
@@ -136,8 +152,6 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
 
-        viewModelScope.launch { resolveCurrentTypeface() }
-
         viewModelScope.launch {
             combine(
                 _inputText, _fitText, _fontSize, _textPosition, _fontFamily,
@@ -146,6 +160,9 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             ) { args -> args }
                 .debounce(100)
                 .collect {
+                    // The Arabic fallback depends on the text as well as the family,
+                    // so it has to be re-checked on every edit, not only on a font change.
+                    refreshFont()
                     generateImage()
                 }
         }
@@ -157,26 +174,43 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     fun setFontSize(size: Float) { _fontSize.value = size }
     fun setTextPosition(position: TextPosition) { _textPosition.value = position }
     fun setFontFamily(family: String) {
-        viewModelScope.launch {
-            _isFontLoading.value = true
-            _loadingFontName.value = family
-            _fontFamily.value = family
-            resolveCurrentTypeface()
-            _isFontLoading.value = false
-        }
+        _fontFamily.value = FontManager.normalize(family)
+        // A fresh pick always gets its own announcement, even if it is the same
+        // fallback the person was told about a minute ago.
+        announcedFontFallback = null
+        refreshFont()
     }
 
     fun setFontStyle(style: FontStyle) {
         _fontStyle.value = style
-        viewModelScope.launch { resolveCurrentTypeface() }
+        refreshFont()
     }
 
-    private suspend fun resolveCurrentTypeface() {
-        val context = getApplication<Application>().applicationContext
-        val family = _fontFamily.value
-        val style = _fontStyle.value.androidTypefaceStyle
-        val isArabic = FontManager.containsArabic(_inputText.value)
-        _resolvedTypeface.value = FontManager.resolveTypeface(context, family, style, isArabic)
+    fun consumeFontNotice() {
+        _fontNotice.value = null
+    }
+
+    private fun resolveFont(): FontManager.Resolved = FontManager.resolveTypeface(
+        getApplication(),
+        _fontFamily.value,
+        _fontStyle.value.androidTypefaceStyle,
+        FontManager.containsArabic(_inputText.value)
+    )
+
+    private fun refreshFont() {
+        val resolved = resolveFont()
+        _resolvedTypeface.value = resolved.typeface
+        val fallback = if (resolved.reason == FontManager.FallbackReason.NONE) {
+            null
+        } else {
+            resolved.requestedFamily to resolved.actualFamily
+        }
+        if (fallback != announcedFontFallback) {
+            announcedFontFallback = fallback
+            _fontNotice.value = fallback?.let {
+                FontNotice(resolved.reason, resolved.requestedFamily, resolved.actualFamily)
+            }
+        }
     }
     fun setTextColor(color: TextColor) { _textColor.value = color }
     fun setTextShadow(shadow: Boolean) { _textShadow.value = shadow }
@@ -274,7 +308,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         _fitText.value = template.fitText
         _fontSize.value = template.fontSize
         _textPosition.value = TextPosition.fromValue(template.textPosition)
-        _fontFamily.value = template.fontFamily
+        _fontFamily.value = FontManager.normalize(template.fontFamily)
         _fontStyle.value = FontStyle.fromValue(template.fontStyle)
         _textColor.value = TextColor.fromValue(template.textColor)
         _textShadow.value = template.textShadow
@@ -288,12 +322,8 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             _bgType.value = BgType.fromValue(template.bgType)
             _bgImageUri.value = null
         }
-        viewModelScope.launch {
-            _isFontLoading.value = true
-            _loadingFontName.value = template.fontFamily
-            resolveCurrentTypeface()
-            _isFontLoading.value = false
-        }
+        announcedFontFallback = null
+        refreshFont()
     }
 
     fun deleteTemplate(template: Template) {
@@ -316,19 +346,19 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                     fitText = _fitText.value,
                     fontSize = _fontSize.value,
                     textPosition = _textPosition.value,
-                    fontFamily = _fontFamily.value,
-                    fontStyle = _fontStyle.value,
                     textColor = _textColor.value,
                     textShadow = _textShadow.value,
                     dimensions = _dimensions.value,
                     bgType = _bgType.value,
                     bgColor = _bgColor.value,
                     bgImageUri = _bgImageUri.value,
-                    resolvedTypeface = _resolvedTypeface.value
+                    typeface = _resolvedTypeface.value
                 )
                 _generatedBitmap.value = bitmap
+                _renderFailed.value = bitmap == null
             } catch (e: Exception) {
                 Log.e(TAG, "Exception during image generation", e)
+                _renderFailed.value = true
             } finally {
                 _isRendering.value = false
             }

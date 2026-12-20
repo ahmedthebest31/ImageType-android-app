@@ -35,7 +35,6 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +44,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -98,8 +98,7 @@ fun TabEditorWorkspace(
     val bgColor by viewModel.bgColor.collectAsState()
     val bgImageUri by viewModel.bgImageUri.collectAsState()
     val imageQuality by viewModel.imageQuality.collectAsState()
-    val isFontLoading by viewModel.isFontLoading.collectAsState()
-    val loadingFontName by viewModel.loadingFontName.collectAsState()
+    val fontNotice by viewModel.fontNotice.collectAsState()
 
     val context = LocalContext.current
 
@@ -111,6 +110,24 @@ fun TabEditorWorkspace(
     val fontSizeLabelText = stringRes(R.string.font_size_label)
     val inputPlaceholderText = stringRes(R.string.input_placeholder)
     val shareChooserTitleText = stringRes(R.string.share_chooser_title)
+    val fontArabicFallbackText = stringRes(R.string.font_notice_arabic_fallback)
+    val fontLoadFailedText = stringRes(R.string.font_notice_load_failed)
+
+    // A font that is not the one that was picked is announced once, when it changes.
+    LaunchedEffect(fontNotice) {
+        val notice = fontNotice ?: return@LaunchedEffect
+        val message = when (notice.reason) {
+            FontManager.FallbackReason.ARABIC_UNSUPPORTED ->
+                fontArabicFallbackText.format(notice.requestedFamily, notice.actualFamily)
+
+            FontManager.FallbackReason.LOAD_FAILED ->
+                fontLoadFailedText.format(notice.requestedFamily)
+
+            FontManager.FallbackReason.NONE -> return@LaunchedEffect
+        }
+        snackbarHostState.showSnackbar(message)
+        viewModel.consumeFontNotice()
+    }
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -231,31 +248,6 @@ fun TabEditorWorkspace(
                 hapticFeedback = hapticFeedback,
                 hapticsEnabled = hapticsEnabled
             )
-
-            AnimatedVisibility(
-                visible = isFontLoading,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        strokeWidth = 2.dp,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = stringRes(R.string.font_loading, loadingFontName),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
 
             ImageTypeDropdown(
                 label = stringRes(R.string.font_style_label),

@@ -13,7 +13,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 class Phase2RenderingTest {
@@ -68,18 +67,4 @@ class Phase2RenderingTest {
         assertFalse(generator.firstStrongIsRtl("ImageType تطوير") == true)
     }
 
-    @Test
-    fun fontCacheName_isTurkishLocaleSafe() {
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        val original = Locale.getDefault()
-        try {
-            Locale.setDefault(Locale.forLanguageTag("tr-TR"))
-            val file = FontManager.getCachedFile(context, "Icelandic Font", Typeface.NORMAL)
-            val name = file.name
-            assertTrue("Cache name should be lowercase-root safe", name.contains("icelandicfont"))
-            assertFalse("Cache name must not contain Turkish dotted-I artifact", name.contains("İ") || name.contains("i̇"))
-        } finally {
-            Locale.setDefault(original)
-        }
-    }
 }

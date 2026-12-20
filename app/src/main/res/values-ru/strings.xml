@@ -88,7 +88,10 @@
     <string name="text_position_label">Положение</string>
     <string name="font_family_label">Шрифт</string>
     <string name="font_style_label">Стиль</string>
-    <string name="font_loading">Загрузка %1$s?</string>
+    <string name="font_family_system">Системный шрифт</string>
+    <string name="font_notice_arabic_fallback">В %1$s нет арабских букв, поэтому для этого текста используется %2$s.</string>
+    <string name="font_notice_load_failed">Не удалось загрузить %1$s, поэтому используется системный шрифт.</string>
+    <string name="render_error">Не удалось создать изображение. Попробуйте меньшее фоновое изображение или меньше эффектов.</string>
     <string name="text_color_label">Цвет текста</string>
     <string name="dimensions_label">Размеры</string>
     <string name="bg_type_label">Фон</string>

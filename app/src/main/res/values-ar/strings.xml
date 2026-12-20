@@ -88,7 +88,10 @@
     <string name="text_position_label">الموضع</string>
     <string name="font_family_label">الخط</string>
     <string name="font_style_label">النمط</string>
-    <string name="font_loading">جارٍ تحميل %1$s…</string>
+    <string name="font_family_system">خط النظام</string>
+    <string name="font_notice_arabic_fallback">%1$s لا يحتوي على حروف عربية، لذا يُستخدم %2$s لهذا النص.</string>
+    <string name="font_notice_load_failed">تعذّر تحميل %1$s، لذا يُستخدم خط النظام بدلًا منه.</string>
+    <string name="render_error">تعذّر إنشاء الصورة. جرّب صورة خلفية أصغر أو تأثيرات أقل.</string>
     <string name="text_color_label">لون النص</string>
     <string name="dimensions_label">الأبعاد</string>
     <string name="bg_type_label">الخلفية</string>

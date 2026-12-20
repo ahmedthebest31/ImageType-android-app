@@ -57,6 +57,7 @@ import com.ahmedsamy.imagetype.util.stringRes
 fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
     val bitmapState by viewModel.generatedBitmap.collectAsState()
     val isRendering by viewModel.isRendering.collectAsState()
+    val renderFailed by viewModel.renderFailed.collectAsState()
     val bgType by viewModel.bgType.collectAsState()
     val inputText by viewModel.inputText.collectAsState()
     val scale by viewModel.previewScale.collectAsState()
@@ -178,6 +179,40 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
                     ) {
                         Text("+", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium)
                     }
+                }
+            }
+        } else if (renderFailed) {
+            // Nothing was drawn and nothing was said before this: someone who
+            // cannot see the empty frame has to be told the render failed.
+            Surface(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .semantics { liveRegion = LiveRegionMode.Assertive },
+                shape = RoundedCornerShape(16.dp),
+                tonalElevation = 1.dp,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
+                color = MaterialTheme.colorScheme.errorContainer
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.EditNote,
+                        contentDescription = null,
+                        modifier = Modifier.size(72.dp),
+                        tint = MaterialTheme.colorScheme.onErrorContainer
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    Text(
+                        text = stringRes(R.string.render_error),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
         } else {

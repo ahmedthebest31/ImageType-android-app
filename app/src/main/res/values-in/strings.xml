@@ -88,7 +88,10 @@
     <string name="text_position_label">Posisi</string>
     <string name="font_family_label">Font</string>
     <string name="font_style_label">Gaya</string>
-    <string name="font_loading">Memuat %1$s?</string>
+    <string name="font_family_system">Font sistem</string>
+    <string name="font_notice_arabic_fallback">%1$s tidak memiliki huruf Arab, jadi %2$s dipakai untuk teks ini.</string>
+    <string name="font_notice_load_failed">%1$s tidak dapat dimuat, jadi font sistem dipakai sebagai gantinya.</string>
+    <string name="render_error">Gambar tidak dapat dibuat. Coba gambar latar yang lebih kecil atau lebih sedikit efek.</string>
     <string name="text_color_label">Warna teks</string>
     <string name="dimensions_label">Dimensi</string>
     <string name="bg_type_label">Latar belakang</string>

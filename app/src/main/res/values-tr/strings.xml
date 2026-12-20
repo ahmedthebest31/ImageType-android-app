@@ -88,7 +88,10 @@
     <string name="text_position_label">Konum</string>
     <string name="font_family_label">Yazı tipi</string>
     <string name="font_style_label">Stil</string>
-    <string name="font_loading">%1$s yükleniyor…</string>
+    <string name="font_family_system">Sistem yazı tipi</string>
+    <string name="font_notice_arabic_fallback">%1$s Arapça harf içermiyor, bu metin için %2$s kullanılıyor.</string>
+    <string name="font_notice_load_failed">%1$s yüklenemedi, bu yüzden sistem yazı tipi kullanılıyor.</string>
+    <string name="render_error">Görsel oluşturulamadı. Daha küçük bir arka plan görseli veya daha az efekt deneyin.</string>
     <string name="text_color_label">Metin rengi</string>
     <string name="dimensions_label">Boyutlar</string>
     <string name="bg_type_label">Arka plan</string>

@@ -40,7 +40,7 @@ Looking for a fast, easy, and fully accessible way to add text to your images? *
 
 ### 🌍 Text & Typography
 - **Complex Multilingual Text & Emojis** — Type in any global language! Flawlessly mix complex **Right-to-Left (RTL)** languages like Arabic with English on the exact same image, plus full support for all **Emojis**.
-- **Smart Font System** — Cairo and Amiri are bundled for instant use. System fonts like Roboto are available directly. Additional fonts (Open Sans, Montserrat, Lato, Oswald, Raleway, Noto Sans Arabic) are downloaded on-demand when selected and cached locally — no re-download needed. If you select an English font but type in Arabic, the app automatically falls back to **Amiri**.
+- **Smart Font System** — Eight fonts ship inside the app: Cairo, Amiri, Noto Sans Arabic, Open Sans, Montserrat, Lato, Oswald and Raleway, plus the device's own font if you prefer it. Nothing is downloaded, so every font works with no connection. If you pick a Latin-only font and type in Arabic, the app switches that text to **Amiri** and tells you it did. Fonts are licensed under the SIL Open Font License; see `app/src/main/assets/fonts/NOTICE.md`.
 - **Auto Fit Text (Binary Search Sizing)** — Just check the **"Fit Text"** box, and our smart algorithm instantly calculates the absolute maximum font size to fit your text perfectly within the image boundaries. ⚡
 
 ### 🎨 Customization
@@ -58,9 +58,9 @@ Looking for a fast, easy, and fully accessible way to add text to your images? *
 
 ## 🔒 Privacy & Permissions
 
-- ✅ **Minimal Permissions** — ImageType only requires INTERNET permission to optionally download additional font files when you select a font not bundled with the app. These fonts are cached locally and never downloaded again. No personal data, images, or text is transmitted. The secure Android Photo Picker is used for selecting background images — no blanket storage access is granted.
+- ✅ **No permissions** — ImageType declares no Android permissions at all. Every font is bundled, so the app never needs a connection, and the secure Android Photo Picker is used for selecting background images, so no storage access is granted either.
 - ✅ **No Data Collection** — ImageType collects nothing. No telemetry, no analytics, no crash reports, no personal information — zero.
-- ✅ **Minimal Internet Usage** — The app works fully offline for all core features. Internet is only used once per additional font to download it from Google Fonts. No tracking, no ads, no remote servers. Your images and text never leave your device.
+- ✅ **Fully offline** — The app never opens a network connection. No tracking, no ads, no remote servers, and your images and text never leave your device.
 - ✅ **Zero AI** — ImageType relies entirely on deterministic computational algorithms — binary search for font sizing, coordinate math for positioning, and direct pixel manipulation for rendering. No neural networks, no cloud processing, no machine learning. Every operation is predictable, transparent, and instant.
 - ✅ **100% Free, ad-free & open-source** — Fully transparent. No hidden agendas. No premium features — everything is free and always will be.
 - ✅ **GPLv3 Licensed** — Compatible with **F-Droid** and **IzzyOnDroid** repositories. No proprietary dependencies or tracking SDKs.
