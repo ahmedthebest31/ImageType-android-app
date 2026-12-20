@@ -88,6 +88,14 @@ android {
         targetCompatibility(JavaVersion.VERSION_21)
     }
 
+    testOptions {
+        unitTests {
+            // FontManagerTest reads the bundled font files out of the APK assets,
+            // which Robolectric can only see with the merged resources on the classpath.
+            isIncludeAndroidResources = true
+        }
+    }
+
     kotlin { jvmToolchain(21) }
     buildFeatures { compose = true }
 }
