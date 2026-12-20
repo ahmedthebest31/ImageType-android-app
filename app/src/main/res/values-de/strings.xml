@@ -92,6 +92,10 @@
     <string name="font_notice_arabic_fallback">%1$s enthält keine arabischen Buchstaben, daher wird %2$s für diesen Text verwendet.</string>
     <string name="font_notice_load_failed">%1$s konnte nicht geladen werden, daher wird die Systemschrift verwendet.</string>
     <string name="render_error">Das Bild konnte nicht erstellt werden. Versuche ein kleineres Hintergrundbild oder weniger Effekte.</string>
+    <string name="storage_permission_title">Berechtigung zum Speichern nötig</string>
+    <string name="storage_permission_reason">Android 9 und älter brauchen die Speicherberechtigung, um ein Bild in der Galerie zu speichern. Sie wird nur hier abgefragt, beim Speichern, und nur auf diesen Versionen.</string>
+    <string name="storage_permission_continue">Weiter</string>
+    <string name="storage_permission_denied">Nicht gespeichert: Die Speicherberechtigung wurde abgelehnt. Du kannst das Bild stattdessen teilen.</string>
     <string name="text_color_label">Textfarbe</string>
     <string name="dimensions_label">Abmessungen</string>
     <string name="bg_type_label">Hintergrund</string>

@@ -366,10 +366,10 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     // --- Save to Gallery (delegates to ImageStorageManager) ---
-    fun saveImageToGallery(onFinished: (Boolean) -> Unit) {
+    fun saveImageToGallery(onFinished: (ImageStorageManager.SaveOutcome) -> Unit) {
         val bitmap = _generatedBitmap.value
         if (bitmap == null) {
-            onFinished(false)
+            onFinished(ImageStorageManager.SaveOutcome.FAILED)
             return
         }
         imageStorageManager.saveToGallery(
@@ -377,9 +377,9 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             _imageQuality.value.qualityInt,
             _bgType.value,
             viewModelScope,
-            onFinished = { success ->
-                if (success) recordCompletedUsage()
-                onFinished(success)
+            onFinished = { outcome ->
+                if (outcome == ImageStorageManager.SaveOutcome.SAVED) recordCompletedUsage()
+                onFinished(outcome)
             }
         )
     }

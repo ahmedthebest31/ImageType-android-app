@@ -92,6 +92,10 @@
     <string name="font_notice_arabic_fallback">%1$s has no Arabic letters, so %2$s is used for this text.</string>
     <string name="font_notice_load_failed">%1$s could not be loaded, so the system font is used instead.</string>
     <string name="render_error">The image could not be created. Try a smaller background image, or fewer effects.</string>
+    <string name="storage_permission_title">Permission needed to save</string>
+    <string name="storage_permission_reason">Android 9 and older need storage permission to save an image to your gallery. It is only asked for here, when you save, and only on those versions.</string>
+    <string name="storage_permission_continue">Continue</string>
+    <string name="storage_permission_denied">Not saved: storage permission was refused. You can share the image instead.</string>
     <string name="text_color_label">Text Color</string>
     <string name="dimensions_label">Dimensions</string>
     <string name="bg_type_label">Background</string>

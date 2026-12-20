@@ -92,6 +92,10 @@
     <string name="font_notice_arabic_fallback">%1$s non ha lettere arabe, quindi per questo testo viene usato %2$s.</string>
     <string name="font_notice_load_failed">Impossibile caricare %1$s, quindi viene usato il carattere di sistema.</string>
     <string name="render_error">Impossibile creare l\'immagine. Prova con un\'immagine di sfondo più piccola o meno effetti.</string>
+    <string name="storage_permission_title">Serve un permesso per salvare</string>
+    <string name="storage_permission_reason">Android 9 e versioni precedenti richiedono il permesso di archiviazione per salvare un\'immagine nella galleria. Viene chiesto solo qui, al momento del salvataggio, e solo su quelle versioni.</string>
+    <string name="storage_permission_continue">Continua</string>
+    <string name="storage_permission_denied">Non salvato: il permesso di archiviazione è stato negato. Puoi condividere l\'immagine.</string>
     <string name="text_color_label">Colore del testo</string>
     <string name="dimensions_label">Dimensioni</string>
     <string name="bg_type_label">Sfondo</string>

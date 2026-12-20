@@ -1,14 +1,17 @@
 package com.ahmedsamy.imagetype.util
 
+import android.Manifest
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,13 +23,21 @@ import java.io.FileOutputStream
 class ImageStorageManager(private val context: Context) {
     private val TAG = "ImageStorageManager"
 
+    enum class SaveOutcome { SAVED, FAILED, PERMISSION_DENIED }
+
     fun saveToGallery(
         bitmap: Bitmap,
         quality: Int,
         bgType: BgType,
         scope: CoroutineScope,
-        onFinished: (Boolean) -> Unit
+        onFinished: (SaveOutcome) -> Unit
     ) {
+        if (!hasLegacyStorageAccess()) {
+            // Nothing is attempted and nothing fails quietly: the caller is told the
+            // permission is missing so it can explain and offer sharing instead.
+            onFinished(SaveOutcome.PERMISSION_DENIED)
+            return
+        }
         scope.launch(Dispatchers.IO) {
             var success = false
             try {
@@ -65,8 +76,23 @@ class ImageStorageManager(private val context: Context) {
             } catch (e: Exception) {
                 Log.e(TAG, "Save to Gallery Error", e)
             }
-            withContext(Dispatchers.Main) { onFinished(success) }
+            withContext(Dispatchers.Main) {
+                onFinished(if (success) SaveOutcome.SAVED else SaveOutcome.FAILED)
+            }
         }
+    }
+
+    /**
+     * Below Android 10 the gallery write goes straight to the public Pictures
+     * folder, which needs WRITE_EXTERNAL_STORAGE. From Android 10 MediaStore
+     * handles it and no permission exists to check.
+     */
+    private fun hasLegacyStorageAccess(): Boolean {
+        if (!GallerySavePermission.isLegacySdk(Build.VERSION.SDK_INT)) return true
+        return ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE
+        ) == PackageManager.PERMISSION_GRANTED
     }
 
     fun shareImage(

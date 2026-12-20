@@ -2,7 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- No permissions: every font ships in the APK and nothing leaves the device. -->
+    <!--
+        No network permission: every font ships in the APK and nothing leaves the device.
+        Storage is declared only for Android 9 and older, where saving to the public
+        Pictures folder needs it; from Android 10 the app writes through MediaStore and
+        the permission does not exist at all.
+    -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <application
         android:name=".ImageTypeApp"

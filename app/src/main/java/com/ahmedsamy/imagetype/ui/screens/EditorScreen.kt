@@ -1,8 +1,11 @@
 package com.ahmedsamy.imagetype.ui.screens
 
+import android.Manifest
 import android.content.ClipDescription
 import android.content.ClipboardManager
+import android.content.pm.PackageManager
 import android.content.Context
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,6 +35,7 @@ import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -42,11 +46,16 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,11 +71,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.ahmedsamy.imagetype.EditorViewModel
 import com.ahmedsamy.imagetype.FontManager
 import com.ahmedsamy.imagetype.R
 import com.ahmedsamy.imagetype.ui.components.ImageTypeDropdown
 import com.ahmedsamy.imagetype.util.BgType
+import com.ahmedsamy.imagetype.util.GallerySavePermission
+import com.ahmedsamy.imagetype.util.ImageStorageManager
 import com.ahmedsamy.imagetype.util.FontStyle
 import com.ahmedsamy.imagetype.util.ImageDimensions
 import com.ahmedsamy.imagetype.util.ImageQuality
@@ -138,6 +150,77 @@ fun TabEditorWorkspace(
             }
         }
     )
+
+    // Saving to the gallery needs a storage permission on Android 9 and older only.
+    // It is asked for here, at the moment of saving, and never at startup.
+    val saveSuccessText = stringRes(R.string.success_save)
+    val storageTitleText = stringRes(R.string.storage_permission_title)
+    val storageReasonText = stringRes(R.string.storage_permission_reason)
+    val storageContinueText = stringRes(R.string.storage_permission_continue)
+    val storageDeniedText = stringRes(R.string.storage_permission_denied)
+    val notNowText = stringRes(R.string.prompt_not_now)
+    val shareActionText = stringRes(R.string.share_image_button)
+
+    var showStorageRationale by remember { mutableStateOf(false) }
+
+    val shareNow: () -> Unit = {
+        viewModel.shareGeneratedImage(shareChooserTitleText) { success ->
+            if (!success) {
+                scope.launch { snackbarHostState.showSnackbar(shareErrorText) }
+            }
+        }
+    }
+
+    // Refusing the permission is not a dead end: say what happened and offer the
+    // route that still works.
+    val announceSaveDenied: () -> Unit = {
+        scope.launch {
+            val result = snackbarHostState.showSnackbar(
+                message = storageDeniedText,
+                actionLabel = shareActionText
+            )
+            if (result == SnackbarResult.ActionPerformed) shareNow()
+        }
+    }
+
+    val saveNow: () -> Unit = {
+        viewModel.saveImageToGallery { outcome ->
+            when (outcome) {
+                ImageStorageManager.SaveOutcome.SAVED ->
+                    scope.launch { snackbarHostState.showSnackbar(saveSuccessText) }
+
+                ImageStorageManager.SaveOutcome.PERMISSION_DENIED -> announceSaveDenied()
+
+                ImageStorageManager.SaveOutcome.FAILED ->
+                    scope.launch { snackbarHostState.showSnackbar(saveErrorText) }
+            }
+        }
+    }
+
+    val storagePermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+        onResult = { granted -> if (granted) saveNow() else announceSaveDenied() }
+    )
+
+    if (showStorageRationale) {
+        AlertDialog(
+            onDismissRequest = { showStorageRationale = false },
+            title = { Text(storageTitleText, style = MaterialTheme.typography.titleLarge) },
+            text = { Text(storageReasonText, style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showStorageRationale = false
+                        storagePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                    },
+                    modifier = Modifier.testTag("storage_permission_continue")
+                ) { Text(storageContinueText) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showStorageRationale = false }) { Text(notNowText) }
+            }
+        )
+    }
 
     Column(
         modifier = Modifier
@@ -361,7 +444,6 @@ fun TabEditorWorkspace(
         }
 
         val errorText = stringRes(R.string.error_empty_text)
-        val successSaveText = stringRes(R.string.success_save)
 
         Row(
             modifier = Modifier
@@ -374,14 +456,18 @@ fun TabEditorWorkspace(
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                     if (inputText.isBlank()) {
                         scope.launch { snackbarHostState.showSnackbar(errorText) }
+                    } else if (
+                        GallerySavePermission.needsRequest(
+                            Build.VERSION.SDK_INT,
+                            ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.WRITE_EXTERNAL_STORAGE
+                            ) == PackageManager.PERMISSION_GRANTED
+                        )
+                    ) {
+                        showStorageRationale = true
                     } else {
-                        viewModel.saveImageToGallery { success ->
-                            if (success) {
-                                scope.launch { snackbarHostState.showSnackbar(successSaveText) }
-                            } else {
-                                scope.launch { snackbarHostState.showSnackbar(saveErrorText) }
-                            }
-                        }
+                        saveNow()
                     }
                 },
                 modifier = Modifier
@@ -402,12 +488,7 @@ fun TabEditorWorkspace(
                     if (inputText.isBlank()) {
                         scope.launch { snackbarHostState.showSnackbar(errorText) }
                     } else {
-                        val chooserTitle = shareChooserTitleText
-                        viewModel.shareGeneratedImage(chooserTitle) { success ->
-                            if (!success) {
-                                scope.launch { snackbarHostState.showSnackbar(shareErrorText) }
-                            }
-                        }
+                        shareNow()
                     }
                 },
                 modifier = Modifier

@@ -92,6 +92,10 @@
     <string name="font_notice_arabic_fallback">В %1$s нет арабских букв, поэтому для этого текста используется %2$s.</string>
     <string name="font_notice_load_failed">Не удалось загрузить %1$s, поэтому используется системный шрифт.</string>
     <string name="render_error">Не удалось создать изображение. Попробуйте меньшее фоновое изображение или меньше эффектов.</string>
+    <string name="storage_permission_title">Нужно разрешение на сохранение</string>
+    <string name="storage_permission_reason">В Android 9 и более ранних версиях для сохранения изображения в галерее нужно разрешение на доступ к памяти. Оно запрашивается только здесь, при сохранении, и только на этих версиях.</string>
+    <string name="storage_permission_continue">Продолжить</string>
+    <string name="storage_permission_denied">Не сохранено: в разрешении на доступ к памяти отказано. Вместо этого можно поделиться изображением.</string>
     <string name="text_color_label">Цвет текста</string>
     <string name="dimensions_label">Размеры</string>
     <string name="bg_type_label">Фон</string>

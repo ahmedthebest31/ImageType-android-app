@@ -92,6 +92,10 @@
     <string name="font_notice_arabic_fallback">%1$s não tem letras árabes, por isso %2$s é usado neste texto.</string>
     <string name="font_notice_load_failed">Não foi possível carregar %1$s, por isso a fonte do sistema é usada.</string>
     <string name="render_error">Não foi possível criar a imagem. Tente uma imagem de fundo menor ou menos efeitos.</string>
+    <string name="storage_permission_title">Permissão necessária para guardar</string>
+    <string name="storage_permission_reason">O Android 9 e anteriores precisam de permissão de armazenamento para guardar uma imagem na galeria. Só é pedida aqui, ao guardar, e apenas nessas versões.</string>
+    <string name="storage_permission_continue">Continuar</string>
+    <string name="storage_permission_denied">Não guardado: a permissão de armazenamento foi recusada. Pode partilhar a imagem em vez disso.</string>
     <string name="text_color_label">Cor do texto</string>
     <string name="dimensions_label">Dimensões</string>
     <string name="bg_type_label">Fundo</string>

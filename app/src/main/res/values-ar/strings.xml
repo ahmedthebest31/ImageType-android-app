@@ -92,6 +92,10 @@
     <string name="font_notice_arabic_fallback">%1$s لا يحتوي على حروف عربية، لذا يُستخدم %2$s لهذا النص.</string>
     <string name="font_notice_load_failed">تعذّر تحميل %1$s، لذا يُستخدم خط النظام بدلًا منه.</string>
     <string name="render_error">تعذّر إنشاء الصورة. جرّب صورة خلفية أصغر أو تأثيرات أقل.</string>
+    <string name="storage_permission_title">إذن مطلوب للحفظ</string>
+    <string name="storage_permission_reason">تحتاج أندرويد 9 وما قبله إلى إذن التخزين لحفظ الصورة في المعرض. لا يُطلب الإذن إلا هنا، عند الحفظ، وعلى تلك الإصدارات فقط.</string>
+    <string name="storage_permission_continue">متابعة</string>
+    <string name="storage_permission_denied">لم تُحفظ الصورة: تم رفض إذن التخزين. يمكنك مشاركة الصورة بدلًا من ذلك.</string>
     <string name="text_color_label">لون النص</string>
     <string name="dimensions_label">الأبعاد</string>
     <string name="bg_type_label">الخلفية</string>

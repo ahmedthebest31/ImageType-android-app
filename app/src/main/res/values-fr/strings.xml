@@ -92,6 +92,10 @@
     <string name="font_notice_arabic_fallback">%1$s n\'a pas de lettres arabes, donc %2$s est utilisé pour ce texte.</string>
     <string name="font_notice_load_failed">%1$s n\'a pas pu être chargé, la police du système est utilisée à la place.</string>
     <string name="render_error">L\'image n\'a pas pu être créée. Essayez une image de fond plus petite ou moins d\'effets.</string>
+    <string name="storage_permission_title">Autorisation requise pour enregistrer</string>
+    <string name="storage_permission_reason">Android 9 et versions antérieures ont besoin de l\'autorisation de stockage pour enregistrer une image dans la galerie. Elle n\'est demandée qu\'ici, au moment d\'enregistrer, et uniquement sur ces versions.</string>
+    <string name="storage_permission_continue">Continuer</string>
+    <string name="storage_permission_denied">Non enregistré : l\'autorisation de stockage a été refusée. Vous pouvez partager l\'image à la place.</string>
     <string name="text_color_label">Couleur du texte</string>
     <string name="dimensions_label">Dimensions</string>
     <string name="bg_type_label">Arrière-plan</string>

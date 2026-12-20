@@ -92,6 +92,10 @@
     <string name="font_notice_arabic_fallback">%1$s tidak memiliki huruf Arab, jadi %2$s dipakai untuk teks ini.</string>
     <string name="font_notice_load_failed">%1$s tidak dapat dimuat, jadi font sistem dipakai sebagai gantinya.</string>
     <string name="render_error">Gambar tidak dapat dibuat. Coba gambar latar yang lebih kecil atau lebih sedikit efek.</string>
+    <string name="storage_permission_title">Izin diperlukan untuk menyimpan</string>
+    <string name="storage_permission_reason">Android 9 dan versi lebih lama memerlukan izin penyimpanan untuk menyimpan gambar ke galeri. Izin hanya diminta di sini, saat menyimpan, dan hanya pada versi tersebut.</string>
+    <string name="storage_permission_continue">Lanjutkan</string>
+    <string name="storage_permission_denied">Tidak tersimpan: izin penyimpanan ditolak. Anda bisa membagikan gambarnya sebagai gantinya.</string>
     <string name="text_color_label">Warna teks</string>
     <string name="dimensions_label">Dimensi</string>
     <string name="bg_type_label">Latar belakang</string>
