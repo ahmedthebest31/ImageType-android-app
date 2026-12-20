@@ -332,18 +332,21 @@ fun TabEditorWorkspace(
                                 }
                         )
                     }
-
-                    ImageTypeDropdown(
-                        label = stringRes(R.string.text_position_label),
-                        options = TextPosition.entries.toList(),
-                        selectedOption = textPosition,
-                        getLabel = { it.value },
-                        onOptionSelected = { viewModel.setTextPosition(it) },
-                        hapticFeedback = hapticFeedback,
-                        hapticsEnabled = hapticsEnabled
-                    )
                 }
             }
+
+            // Outside the fit-text block on purpose: where the text sits is an anchor, not a
+            // size, so hiding it whenever Fit text was on made the nine positions the guide
+            // advertises unreachable in the default state.
+            ImageTypeDropdown(
+                label = stringRes(R.string.text_position_label),
+                options = TextPosition.entries.toList(),
+                selectedOption = textPosition,
+                getLabel = { it.value },
+                onOptionSelected = { viewModel.setTextPosition(it) },
+                hapticFeedback = hapticFeedback,
+                hapticsEnabled = hapticsEnabled
+            )
 
             val fontOptionLabels = FontManager.fontFamilies
             ImageTypeDropdown(
