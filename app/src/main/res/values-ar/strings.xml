@@ -124,6 +124,7 @@
     <string name="save_template_button">حفظ القالب</string>
     <string name="load_template_label">تحميل قالب</string>
     <string name="template_loaded">تم تحميل القالب "%1$s"</string>
+    <string name="template_loaded_no_background">تم تحميل القالب "%1$s". صورة الخلفية لم تُحفظ معه.</string>
     <string name="delete_template_button">حذف</string>
     <string name="template_deleted">تم حذف القالب</string>
     <string name="template_save_error">لم يُحفظ القالب</string>

@@ -124,6 +124,7 @@
     <string name="save_template_button">Сохранить шаблон</string>
     <string name="load_template_label">Загрузить шаблон</string>
     <string name="template_loaded">Шаблон «%1$s» загружен</string>
+    <string name="template_loaded_no_background">Шаблон "%1$s" загружен. Фоновое изображение не сохранялось вместе с ним.</string>
     <string name="delete_template_button">Удалить</string>
     <string name="template_deleted">Шаблон удалён</string>
     <string name="template_save_error">Не удалось сохранить шаблон</string>

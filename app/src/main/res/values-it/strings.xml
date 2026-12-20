@@ -126,6 +126,7 @@
     <string name="save_template_button">Salva modello</string>
     <string name="load_template_label">Carica modello</string>
     <string name="template_loaded">Modello \"%1$s\" caricato</string>
+    <string name="template_loaded_no_background">Modello "%1$s" caricato. La sua immagine di sfondo non è stata salvata.</string>
     <string name="delete_template_button">Elimina</string>
     <string name="template_deleted">Modello eliminato</string>
     <string name="template_save_error">Impossibile salvare il modello</string>

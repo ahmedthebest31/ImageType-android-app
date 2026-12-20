@@ -27,6 +27,9 @@ data class FontNotice(
     val actualFamily: String
 )
 
+/** How a saved template came back: with its background, or without one to come back to. */
+enum class TemplateLoadOutcome { LOADED, LOADED_WITHOUT_BACKGROUND }
+
 class EditorViewModel(application: Application) : AndroidViewModel(application) {
     private val TAG = "EditorViewModel"
 
@@ -370,7 +373,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun loadTemplate(template: Template) {
+    fun loadTemplate(template: Template): TemplateLoadOutcome {
         _inputText.value = template.text
         _fitText.value = template.fitText
         _fontSize.value = template.fontSize
@@ -382,15 +385,26 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         _dimensions.value = ImageDimensions.fromValue(template.dimensions)
         _bgColor.value = TextColor.fromValue(template.bgColor)
         _imageQuality.value = ImageQuality.fromValue(template.imageQuality)
-        if (BgType.fromValue(template.bgType) == BgType.ExistingImage) {
-            _bgType.value = BgType.SolidColor
-            _bgImageUri.value = null
+        val templateBgType = BgType.fromValue(template.bgType)
+        var outcome = TemplateLoadOutcome.LOADED
+        if (templateBgType == BgType.ExistingImage) {
+            // A template stores that a picture was used, never the picture: the URI is a
+            // grant that does not outlive the pick. If one is already selected the template
+            // is applied on top of it, and otherwise the caller says the background did not
+            // come back rather than announcing a clean load over a solid colour.
+            if (_bgImageUri.value == null) {
+                _bgType.value = BgType.SolidColor
+                outcome = TemplateLoadOutcome.LOADED_WITHOUT_BACKGROUND
+            } else {
+                _bgType.value = BgType.ExistingImage
+            }
         } else {
-            _bgType.value = BgType.fromValue(template.bgType)
+            _bgType.value = templateBgType
             _bgImageUri.value = null
         }
         announcedFontFallback = null
         refreshFont()
+        return outcome
     }
 
     // --- Image Generation (delegates to ImageGenerator) ---

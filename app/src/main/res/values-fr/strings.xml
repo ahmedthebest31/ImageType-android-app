@@ -126,6 +126,7 @@
     <string name="save_template_button">Enregistrer le modèle</string>
     <string name="load_template_label">Charger un modèle</string>
     <string name="template_loaded">Modèle \"%1$s\" chargé</string>
+    <string name="template_loaded_no_background">Modèle "%1$s" chargé. Son image de fond n\'a pas été enregistrée avec lui.</string>
     <string name="delete_template_button">Supprimer</string>
     <string name="template_deleted">Modèle supprimé</string>
     <string name="template_save_error">Impossible d\'enregistrer le modèle</string>

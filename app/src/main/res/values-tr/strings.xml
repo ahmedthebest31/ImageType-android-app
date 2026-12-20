@@ -126,6 +126,7 @@
     <string name="save_template_button">Şablonu kaydet</string>
     <string name="load_template_label">Şablon yükle</string>
     <string name="template_loaded">\"%1$s\" şablonu yüklendi</string>
+    <string name="template_loaded_no_background">"%1$s" şablonu yüklendi. Arka plan görseli onunla kaydedilmemişti.</string>
     <string name="delete_template_button">Sil</string>
     <string name="template_deleted">Şablon silindi</string>
     <string name="template_save_error">Şablon kaydedilemedi</string>

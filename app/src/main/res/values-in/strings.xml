@@ -124,6 +124,7 @@
     <string name="save_template_button">Simpan template</string>
     <string name="load_template_label">Muat template</string>
     <string name="template_loaded">Template "%1$s" dimuat</string>
+    <string name="template_loaded_no_background">Templat "%1$s" dimuat. Gambar latarnya tidak ikut tersimpan.</string>
     <string name="delete_template_button">Hapus</string>
     <string name="template_deleted">Template dihapus</string>
     <string name="template_save_error">Templat tidak bisa disimpan</string>

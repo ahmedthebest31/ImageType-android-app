@@ -60,6 +60,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ahmedsamy.imagetype.EditorViewModel
 import com.ahmedsamy.imagetype.R
+import com.ahmedsamy.imagetype.TemplateLoadOutcome
 import com.ahmedsamy.imagetype.ui.components.ImageTypeDropdown
 import com.ahmedsamy.imagetype.util.AppLinks
 import com.ahmedsamy.imagetype.util.AppVersion
@@ -90,6 +91,7 @@ fun TabSettingsWorkspace(
     val templateNameErrorText = stringRes(R.string.template_name_error)
     val shareAppTitleText = stringRes(R.string.share_app_title)
     val templateLoadedText = stringRes(R.string.template_loaded)
+    val templateLoadedNoBackgroundText = stringRes(R.string.template_loaded_no_background)
     val deleteTemplateText = stringRes(R.string.delete_template_button)
     val templateDeletedText = stringRes(R.string.template_deleted)
     val templateDeleteTitleText = stringRes(R.string.template_delete_title)
@@ -272,8 +274,16 @@ fun TabSettingsWorkspace(
                         getLabel = { it.name },
                         onOptionSelected = { template ->
                             selectedTemplate = template
-                            viewModel.loadTemplate(template)
-                            scope.launch { snackbarHostState.showSnackbar(String.format(templateLoadedText, template.name)) }
+                            val outcome = viewModel.loadTemplate(template)
+                            scope.launch {
+                                snackbarHostState.showSnackbar(
+                                    if (outcome == TemplateLoadOutcome.LOADED_WITHOUT_BACKGROUND) {
+                                        String.format(templateLoadedNoBackgroundText, template.name)
+                                    } else {
+                                        String.format(templateLoadedText, template.name)
+                                    }
+                                )
+                            }
                         },
                         hapticFeedback = hapticFeedback,
                         hapticsEnabled = hapticsEnabled,

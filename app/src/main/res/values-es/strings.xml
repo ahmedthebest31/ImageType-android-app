@@ -126,6 +126,7 @@
     <string name="save_template_button">Guardar plantilla</string>
     <string name="load_template_label">Cargar plantilla</string>
     <string name="template_loaded">Plantilla \"%1$s\" cargada</string>
+    <string name="template_loaded_no_background">Plantilla "%1$s" cargada. Su imagen de fondo no se guardó con ella.</string>
     <string name="delete_template_button">Eliminar</string>
     <string name="template_deleted">Plantilla eliminada</string>
     <string name="template_save_error">No se pudo guardar la plantilla</string>

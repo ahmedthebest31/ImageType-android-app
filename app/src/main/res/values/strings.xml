@@ -124,6 +124,7 @@
     <string name="save_template_button">Save Template</string>
     <string name="load_template_label">Load Template</string>
     <string name="template_loaded">Template "%1$s" loaded</string>
+    <string name="template_loaded_no_background">Template "%1$s" loaded. Its background image was not saved with it.</string>
     <string name="delete_template_button">Delete</string>
     <string name="template_deleted">Template deleted</string>
     <string name="template_save_error">Could not save the template</string>
