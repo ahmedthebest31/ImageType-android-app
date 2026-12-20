@@ -80,7 +80,9 @@ fun TabLivePreviewWorkspace(viewModel: EditorViewModel) {
         if (!inputText.isBlank() && bitmap != null) {
             val offset = Offset(offsetX, offsetY)
             val zoomLevelSem = stringRes(R.string.zoom_level, (scale * 100).toInt())
-            val transformState = rememberTransformableState { zoomChange, offsetChange, _ ->
+            // The centroid overload: the transform now carries the point it happened at,
+            // which is what the deprecated three-argument form could not express.
+            val transformState = rememberTransformableState { _, zoomChange, offsetChange, _ ->
                 viewModel.onPreviewTransform(zoomChange, offsetChange.x, offsetChange.y)
             }
 
