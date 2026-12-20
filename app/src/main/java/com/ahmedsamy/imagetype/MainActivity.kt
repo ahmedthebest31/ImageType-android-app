@@ -61,27 +61,34 @@ import com.ahmedsamy.imagetype.ui.screens.TabSettingsWorkspace
 import com.ahmedsamy.imagetype.ui.screens.WelcomeScreen
 import com.ahmedsamy.imagetype.ui.theme.MyApplicationTheme
 import com.ahmedsamy.imagetype.util.AppLinks
+import com.ahmedsamy.imagetype.util.ShareIntent
 import com.ahmedsamy.imagetype.util.AppTheme
 import com.ahmedsamy.imagetype.util.LocalAppLanguage
 import com.ahmedsamy.imagetype.util.SmartPromptManager
 import com.ahmedsamy.imagetype.util.resolveLanguage
 import com.ahmedsamy.imagetype.util.stringRes
+import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : ComponentActivity() {
+
+    /**
+     * Text another app shared into ImageType. It is a flow rather than a one-off
+     * read so a share that arrives while the app is already open is handled too:
+     * without onNewIntent the second share was silently dropped.
+     */
+    private val incomingSharedText = MutableStateFlow<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             val viewModel: EditorViewModel = viewModel()
 
-            LaunchedEffect(Unit) {
-                val intent = this@MainActivity.intent
-                if (intent != null && intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
-                    val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT)
-                    if (!sharedText.isNullOrBlank()) {
-                        viewModel.setInputText(sharedText)
-                    }
-                }
+            val sharedText by incomingSharedText.collectAsState()
+            LaunchedEffect(sharedText) {
+                val text = sharedText ?: return@LaunchedEffect
+                viewModel.setInputText(text)
+                incomingSharedText.value = null
             }
 
             val themeState by viewModel.appTheme.collectAsState()
@@ -106,6 +113,20 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+
+        // The share that launched the activity, if there was one.
+        handleSharedText(intent)
+    }
+
+    /** A share that arrives while the activity is already running. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleSharedText(intent)
+    }
+
+    private fun handleSharedText(intent: Intent?) {
+        ShareIntent.textFrom(intent)?.let { incomingSharedText.value = it }
     }
 }
 
