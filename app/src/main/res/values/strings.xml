@@ -126,6 +126,9 @@
     <string name="template_loaded">Template "%1$s" loaded</string>
     <string name="delete_template_button">Delete</string>
     <string name="template_deleted">Template deleted</string>
+    <string name="template_delete_title">Delete template?</string>
+    <string name="template_delete_body">%1$s will be deleted. This cannot be undone.</string>
+    <string name="cancel_action">Cancel</string>
     <string name="official_website_button">Official Website</string>
     <string name="share_app_button">Share App</string>
     <string name="rate_app_button">Rate the App</string>

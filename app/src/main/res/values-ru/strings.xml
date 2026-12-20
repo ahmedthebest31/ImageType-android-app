@@ -126,6 +126,9 @@
     <string name="template_loaded">Шаблон «%1$s» загружен</string>
     <string name="delete_template_button">Удалить</string>
     <string name="template_deleted">Шаблон удалён</string>
+    <string name="template_delete_title">Удалить шаблон?</string>
+    <string name="template_delete_body">Шаблон %1$s будет удалён. Отменить это нельзя.</string>
+    <string name="cancel_action">Отмена</string>
     <string name="official_website_button">Официальный сайт</string>
     <string name="share_app_button">Поделиться приложением</string>
     <string name="rate_app_button">Оценить приложение</string>

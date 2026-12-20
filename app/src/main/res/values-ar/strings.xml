@@ -126,6 +126,9 @@
     <string name="template_loaded">تم تحميل القالب "%1$s"</string>
     <string name="delete_template_button">حذف</string>
     <string name="template_deleted">تم حذف القالب</string>
+    <string name="template_delete_title">حذف القالب؟</string>
+    <string name="template_delete_body">سيُحذف القالب %1$s. لا يمكن التراجع عن الحذف.</string>
+    <string name="cancel_action">إلغاء</string>
     <string name="official_website_button">الموقع الرسمي</string>
     <string name="share_app_button">مشاركة التطبيق</string>
     <string name="rate_app_button">تقييم التطبيق</string>

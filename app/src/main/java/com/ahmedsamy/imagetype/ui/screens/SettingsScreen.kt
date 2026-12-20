@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.StarRate
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -36,6 +37,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -82,13 +84,49 @@ fun TabSettingsWorkspace(
 
     var templateInputName by remember { mutableStateOf("") }
     var selectedTemplate by remember { mutableStateOf<com.ahmedsamy.imagetype.util.Template?>(null) }
+    var templatePendingDelete by remember { mutableStateOf<com.ahmedsamy.imagetype.util.Template?>(null) }
 
     val templateNameErrorText = stringRes(R.string.template_name_error)
     val shareAppTitleText = stringRes(R.string.share_app_title)
     val templateLoadedText = stringRes(R.string.template_loaded)
     val deleteTemplateText = stringRes(R.string.delete_template_button)
     val templateDeletedText = stringRes(R.string.template_deleted)
+    val templateDeleteTitleText = stringRes(R.string.template_delete_title)
+    val templateDeleteBodyText = stringRes(R.string.template_delete_body)
+    val cancelText = stringRes(R.string.cancel_action)
     val officialWebsiteText = stringRes(R.string.official_website_button)
+
+    // Deleting a template used to happen on the first tap of the bin icon, with no
+    // way back, so it now asks first and names the template it will remove.
+    templatePendingDelete?.let { pending ->
+        AlertDialog(
+            onDismissRequest = { templatePendingDelete = null },
+            title = { Text(templateDeleteTitleText, style = MaterialTheme.typography.titleLarge) },
+            text = {
+                Text(
+                    String.format(templateDeleteBodyText, pending.name),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        templatePendingDelete = null
+                        selectedTemplate = null
+                        viewModel.deleteTemplate(pending)
+                        scope.launch { snackbarHostState.showSnackbar(templateDeletedText) }
+                    },
+                    modifier = Modifier.testTag("template_delete_confirm")
+                ) { Text(deleteTemplateText) }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { templatePendingDelete = null },
+                    modifier = Modifier.testTag("template_delete_cancel")
+                ) { Text(cancelText) }
+            }
+        )
+    }
 
     Column(
         modifier = Modifier
@@ -226,12 +264,9 @@ fun TabSettingsWorkspace(
                     IconButton(
                         onClick = {
                             if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                            selectedTemplate?.let { template ->
-                                viewModel.deleteTemplate(template)
-                                selectedTemplate = null
-                                scope.launch { snackbarHostState.showSnackbar(templateDeletedText) }
-                            }
-                        }
+                            templatePendingDelete = selectedTemplate
+                        },
+                        modifier = Modifier.testTag("template_delete_button")
                     ) {
                         Icon(
                             Icons.Default.Delete,

@@ -126,6 +126,9 @@
     <string name="template_loaded">Template "%1$s" dimuat</string>
     <string name="delete_template_button">Hapus</string>
     <string name="template_deleted">Template dihapus</string>
+    <string name="template_delete_title">Hapus templat?</string>
+    <string name="template_delete_body">%1$s akan dihapus. Tindakan ini tidak bisa dibatalkan.</string>
+    <string name="cancel_action">Batal</string>
     <string name="official_website_button">Situs web resmi</string>
     <string name="share_app_button">Bagikan aplikasi</string>
     <string name="rate_app_button">Beri nilai aplikasi</string>

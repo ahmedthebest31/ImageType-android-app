@@ -128,6 +128,9 @@
     <string name="template_loaded">Modello \"%1$s\" caricato</string>
     <string name="delete_template_button">Elimina</string>
     <string name="template_deleted">Modello eliminato</string>
+    <string name="template_delete_title">Eliminare il modello?</string>
+    <string name="template_delete_body">Il modello %1$s verrà eliminato. L\'operazione non può essere annullata.</string>
+    <string name="cancel_action">Annulla</string>
     <string name="official_website_button">Sito web ufficiale</string>
     <string name="share_app_button">Condividi l\'app</string>
     <string name="rate_app_button">Valuta l\'app</string>

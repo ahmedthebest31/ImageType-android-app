@@ -126,6 +126,9 @@
     <string name="template_loaded">Modelo "%1$s" carregado</string>
     <string name="delete_template_button">Excluir</string>
     <string name="template_deleted">Modelo excluído</string>
+    <string name="template_delete_title">Excluir o modelo?</string>
+    <string name="template_delete_body">O modelo %1$s será excluído. Não é possível desfazer.</string>
+    <string name="cancel_action">Cancelar</string>
     <string name="official_website_button">Site oficial</string>
     <string name="share_app_button">Compartilhar app</string>
     <string name="rate_app_button">Avaliar o app</string>

@@ -128,6 +128,9 @@
     <string name="template_loaded">Plantilla \"%1$s\" cargada</string>
     <string name="delete_template_button">Eliminar</string>
     <string name="template_deleted">Plantilla eliminada</string>
+    <string name="template_delete_title">¿Eliminar la plantilla?</string>
+    <string name="template_delete_body">Se eliminará %1$s. No se puede deshacer.</string>
+    <string name="cancel_action">Cancelar</string>
     <string name="official_website_button">Sitio web oficial</string>
     <string name="share_app_button">Compartir la app</string>
     <string name="rate_app_button">Calificar la app</string>

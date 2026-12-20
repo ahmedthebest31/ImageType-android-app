@@ -128,6 +128,9 @@
     <string name="template_loaded">\"%1$s\" şablonu yüklendi</string>
     <string name="delete_template_button">Sil</string>
     <string name="template_deleted">Şablon silindi</string>
+    <string name="template_delete_title">Şablon silinsin mi?</string>
+    <string name="template_delete_body">%1$s silinecek. Bu işlem geri alınamaz.</string>
+    <string name="cancel_action">İptal</string>
     <string name="official_website_button">Resmî web sitesi</string>
     <string name="share_app_button">Uygulamayı paylaş</string>
     <string name="rate_app_button">Uygulamayı değerlendir</string>

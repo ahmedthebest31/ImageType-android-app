@@ -128,6 +128,9 @@
     <string name="template_loaded">Template \"%1$s\" geladen</string>
     <string name="delete_template_button">Löschen</string>
     <string name="template_deleted">Template gelöscht</string>
+    <string name="template_delete_title">Vorlage löschen?</string>
+    <string name="template_delete_body">%1$s wird gelöscht. Das lässt sich nicht rückgängig machen.</string>
+    <string name="cancel_action">Abbrechen</string>
     <string name="official_website_button">Offizielle Website</string>
     <string name="share_app_button">App teilen</string>
     <string name="rate_app_button">App bewerten</string>
