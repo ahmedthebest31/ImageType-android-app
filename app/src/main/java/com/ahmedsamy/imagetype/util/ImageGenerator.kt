@@ -20,6 +20,12 @@ import com.ahmedsamy.imagetype.FontManager
 
 class ImageGenerator(private val context: Context) {
     private val TAG = "ImageGenerator"
+
+    companion object {
+        /** The largest side a decoded background is allowed to keep, before sampling. */
+        internal const val MAX_BOUND = 2048
+    }
+
     @Volatile private var cachedBgUri: Uri? = null
     @Volatile private var cachedBgBitmap: Bitmap? = null
 
@@ -111,6 +117,9 @@ class ImageGenerator(private val context: Context) {
             canvas.restore()
 
             bitmap
+        } catch (e: OutOfMemoryError) {
+            Log.e(TAG, "Not enough memory to render the image", e)
+            null
         } catch (e: Exception) {
             Log.e(TAG, "Exception during native image generation rendering", e)
             null
@@ -261,6 +270,25 @@ class ImageGenerator(private val context: Context) {
         }
     }
 
+    /**
+     * How much to shrink a background image while decoding it.
+     *
+     * Either dimension being over the bound is enough. The check used to require both, so
+     * a long screenshot or a panorama - narrow in one axis, enormous in the other - was
+     * never sampled and decoded at full size.
+     */
+    internal fun sampleSizeFor(width: Int, height: Int, maxBound: Int = MAX_BOUND): Int {
+        if (width <= 0 || height <= 0) return 1
+        if (width <= maxBound && height <= maxBound) return 1
+        val halfW = width / 2
+        val halfH = height / 2
+        var sampleSize = 1
+        while ((halfW / sampleSize) >= maxBound || (halfH / sampleSize) >= maxBound) {
+            sampleSize *= 2
+        }
+        return sampleSize
+    }
+
     private fun loadUriBitmap(uri: Uri): Bitmap? {
         if (uri == cachedBgUri && cachedBgBitmap != null && !cachedBgBitmap!!.isRecycled) {
             return cachedBgBitmap
@@ -272,15 +300,7 @@ class ImageGenerator(private val context: Context) {
                 BitmapFactory.decodeStream(stream, null, bounds)
             }
 
-            val maxBound = 2048
-            var sampleSize = 1
-            if (bounds.outWidth > maxBound || bounds.outHeight > maxBound) {
-                val halfW = bounds.outWidth / 2
-                val halfH = bounds.outHeight / 2
-                while ((halfW / sampleSize) >= maxBound && (halfH / sampleSize) >= maxBound) {
-                    sampleSize *= 2
-                }
-            }
+            val sampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight)
 
             val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
             val bitmap = contentResolver.openInputStream(uri)?.use { stream ->
@@ -289,8 +309,11 @@ class ImageGenerator(private val context: Context) {
             cachedBgUri = uri
             cachedBgBitmap = bitmap
             bitmap
+        } catch (e: OutOfMemoryError) {
+            Log.e(TAG, "Not enough memory to decode the background image $uri", e)
+            null
         } catch (e: Exception) {
-            Log.e(TAG, "OOM or Stream error loading background", e)
+            Log.e(TAG, "Stream error loading background", e)
             null
         }
     }
