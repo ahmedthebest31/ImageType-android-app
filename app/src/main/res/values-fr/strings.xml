@@ -140,8 +140,6 @@
     <string name="share_chooser_title">Partager l\'image générée</string>
 
     <!-- Accessibility / state -->
-    <string name="state_checked">Coché</string>
-    <string name="state_unchecked">Décoché</string>
     <string name="dropdown_selection_a11y">%1$s : %2$s. Appuyez deux fois pour modifier.</string>
 
     <!-- Section Headers -->

@@ -2,5 +2,4 @@
 <resources>
 
     <style name="Theme.ImageType" parent="android:Theme.DeviceDefault.NoActionBar" />
-    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar" />
 </resources>

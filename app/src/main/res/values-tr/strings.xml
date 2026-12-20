@@ -140,8 +140,6 @@
     <string name="share_chooser_title">Oluşturulan görseli paylaş</string>
 
     <!-- Accessibility / state -->
-    <string name="state_checked">İşaretli</string>
-    <string name="state_unchecked">İşaretli değil</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Değiştirmek için iki kez dokunun.</string>
 
     <!-- Section Headers -->

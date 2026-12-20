@@ -138,8 +138,6 @@
     <string name="share_chooser_title">Поделиться созданным изображением</string>
 
     <!-- Accessibility / state -->
-    <string name="state_checked">Выбрано</string>
-    <string name="state_unchecked">Не выбрано</string>
     <string name="dropdown_selection_a11y">%1$s: %2$s. Коснитесь дважды, чтобы изменить.</string>
 
     <!-- Section Headers -->
