@@ -1,6 +1,10 @@
 package com.ahmedsamy.imagetype
 
 import android.content.Intent
+import android.graphics.Typeface
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.StyleSpan
 import com.ahmedsamy.imagetype.util.ShareIntent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -30,6 +34,19 @@ class ShareIntentTest {
         val second = shareIntent("text/plain", "second")
         assertEquals("first", ShareIntent.textFrom(first))
         assertEquals("second", ShareIntent.textFrom(second))
+    }
+
+    @Test
+    fun formattedTextIsAcceptedToo() {
+        // getStringExtra answers null for a Spanned, and several apps share one.
+        val formatted = SpannableStringBuilder("bold hello").apply {
+            setSpan(StyleSpan(Typeface.BOLD), 0, 4, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, formatted as CharSequence)
+        }
+        assertEquals("bold hello", ShareIntent.textFrom(intent))
     }
 
     @Test

@@ -18,7 +18,10 @@ object ShareIntent {
         if (intent == null) return null
         if (intent.action != Intent.ACTION_SEND) return null
         if (intent.type != PLAIN_TEXT) return null
-        val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return null
-        return text.takeIf { it.isNotBlank() }
+        // getCharSequenceExtra, not getStringExtra: plenty of apps share a Spanned
+        // (formatted text) rather than a String, and getStringExtra answers null for
+        // those, which dropped the share without a word.
+        val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT) ?: return null
+        return text.toString().takeIf { it.isNotBlank() }
     }
 }

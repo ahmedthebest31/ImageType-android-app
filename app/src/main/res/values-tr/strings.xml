@@ -138,6 +138,7 @@
     <string name="rate_app_button">Uygulamayı değerlendir</string>
 
     <string name="share_chooser_title">Oluşturulan görseli paylaş</string>
+    <string name="shared_text_received">Metin başka bir uygulamadan alındı</string>
 
     <!-- Accessibility / state -->
     <string name="dropdown_selection_a11y">%1$s: %2$s. Değiştirmek için iki kez dokunun.</string>

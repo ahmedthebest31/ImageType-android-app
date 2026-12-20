@@ -138,6 +138,7 @@
     <string name="rate_app_button">Noter l\'application</string>
 
     <string name="share_chooser_title">Partager l\'image générée</string>
+    <string name="shared_text_received">Texte reçu d\'une autre application</string>
 
     <!-- Accessibility / state -->
     <string name="dropdown_selection_a11y">%1$s : %2$s. Appuyez deux fois pour modifier.</string>

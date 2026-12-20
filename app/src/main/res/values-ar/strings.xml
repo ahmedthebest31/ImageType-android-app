@@ -135,6 +135,7 @@
     <string name="share_app_button">مشاركة التطبيق</string>
     <string name="rate_app_button">تقييم التطبيق</string>
     <string name="share_chooser_title">مشاركة الصورة التي تم إنشاؤها</string>
+    <string name="shared_text_received">تم استلام النص من تطبيق آخر</string>
 
     <!-- Accessibility / state -->
     <string name="dropdown_selection_a11y">%1$s: %2$s. اضغط مرتين للتغيير.</string>

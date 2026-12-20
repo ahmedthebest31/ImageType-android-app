@@ -136,6 +136,7 @@
     <string name="rate_app_button">Оценить приложение</string>
 
     <string name="share_chooser_title">Поделиться созданным изображением</string>
+    <string name="shared_text_received">Текст получен из другого приложения</string>
 
     <!-- Accessibility / state -->
     <string name="dropdown_selection_a11y">%1$s: %2$s. Коснитесь дважды, чтобы изменить.</string>

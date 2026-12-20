@@ -138,6 +138,7 @@
     <string name="rate_app_button">Calificar la app</string>
 
     <string name="share_chooser_title">Compartir imagen generada</string>
+    <string name="shared_text_received">Texto recibido de otra aplicación</string>
 
     <!-- Accessibility / state -->
     <string name="dropdown_selection_a11y">%1$s: %2$s. Toca dos veces para cambiar.</string>

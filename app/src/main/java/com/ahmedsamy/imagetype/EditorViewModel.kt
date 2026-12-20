@@ -127,6 +127,13 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val _savedTemplates = MutableStateFlow<List<Template>>(emptyList())
     val savedTemplates: StateFlow<List<Template>> = _savedTemplates.asStateFlow()
 
+    private val _selectedTab = MutableStateFlow(0)
+    val selectedTab: StateFlow<Int> = _selectedTab.asStateFlow()
+
+    /** One event per text handed over by another app, so the editor can say it arrived. */
+    private val _sharedTextEvents = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val sharedTextEvents: SharedFlow<Unit> = _sharedTextEvents.asSharedFlow()
+
     init {
         viewModelScope.launch {
             preferencesManager.themeFlow.collect { _appTheme.value = AppTheme.fromValue(it) }
@@ -176,6 +183,20 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
 
     // --- Change Functions representing State mutation ---
     fun setInputText(text: String) { _inputText.value = text }
+
+    fun selectTab(index: Int) { _selectedTab.value = index }
+
+    /**
+     * Text another app shared in. It goes into the editor and brings the editor forward,
+     * because a share that arrives while Settings or Preview is open would otherwise
+     * change a screen nobody is looking at, and it is announced so the person knows the
+     * share was taken.
+     */
+    fun applySharedText(text: String) {
+        _inputText.value = text
+        _selectedTab.value = 0
+        _sharedTextEvents.tryEmit(Unit)
+    }
     fun setFitText(fit: Boolean) { _fitText.value = fit }
     fun setFontSize(size: Float) { _fontSize.value = size }
     fun setTextPosition(position: TextPosition) { _textPosition.value = position }

@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -87,7 +88,7 @@ class MainActivity : ComponentActivity() {
             val sharedText by incomingSharedText.collectAsState()
             LaunchedEffect(sharedText) {
                 val text = sharedText ?: return@LaunchedEffect
-                viewModel.setInputText(text)
+                viewModel.applySharedText(text)
                 incomingSharedText.value = null
             }
 
@@ -254,8 +255,17 @@ private fun MainWorkspace(
     editorScrollState: ScrollState,
     settingsScrollState: ScrollState
 ) {
-    var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
+    // The selected tab lives in the ViewModel so a share that arrives from another app can
+    // bring the editor forward from wherever the user was.
+    val selectedTabIndex by viewModel.selectedTab.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    val sharedTextReceivedText = stringRes(R.string.shared_text_received)
+    LaunchedEffect(Unit) {
+        viewModel.sharedTextEvents.collect {
+            snackbarHostState.showSnackbar(sharedTextReceivedText, duration = SnackbarDuration.Long)
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -293,7 +303,7 @@ private fun MainWorkspace(
                 NavigationBarItem(
                     selected = selectedTabIndex == 0,
                     onClick = {
-                        selectedTabIndex = 0
+                        viewModel.selectTab(0)
                         if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     },
                     icon = { Icon(Icons.Default.Edit, contentDescription = stringRes(R.string.tab_editor)) },
@@ -309,7 +319,7 @@ private fun MainWorkspace(
                 NavigationBarItem(
                     selected = selectedTabIndex == 1,
                     onClick = {
-                        selectedTabIndex = 1
+                        viewModel.selectTab(1)
                         if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     },
                     icon = { Icon(Icons.Default.Image, contentDescription = stringRes(R.string.tab_preview)) },
@@ -325,7 +335,7 @@ private fun MainWorkspace(
                 NavigationBarItem(
                     selected = selectedTabIndex == 2,
                     onClick = {
-                        selectedTabIndex = 2
+                        viewModel.selectTab(2)
                         if (isHapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     },
                     icon = { Icon(Icons.Default.Settings, contentDescription = stringRes(R.string.tab_settings)) },

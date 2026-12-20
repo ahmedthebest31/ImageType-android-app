@@ -138,6 +138,7 @@
     <string name="rate_app_button">Valuta l\'app</string>
 
     <string name="share_chooser_title">Condividi immagine generata</string>
+    <string name="shared_text_received">Testo ricevuto da un\'altra app</string>
 
     <!-- Accessibility / state -->
     <string name="dropdown_selection_a11y">%1$s: %2$s. Tocca due volte per modificare.</string>

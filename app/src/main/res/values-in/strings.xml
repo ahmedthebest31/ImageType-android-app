@@ -136,6 +136,7 @@
     <string name="rate_app_button">Beri nilai aplikasi</string>
 
     <string name="share_chooser_title">Bagikan gambar yang dibuat</string>
+    <string name="shared_text_received">Teks diterima dari aplikasi lain</string>
 
     <!-- Accessibility / state -->
     <string name="dropdown_selection_a11y">%1$s: %2$s. Ketuk dua kali untuk mengubah.</string>
