@@ -82,10 +82,24 @@ jobs:
             exit 1
           fi
           version="${tag:-dry-run-${commit:0:7}}"
+          # versionCode is a separate counter the tag does not imply, so each release
+          # records the code it ships with here. Resolving it now means a forgotten bump
+          # fails in seconds instead of after two full builds of the same commit.
+          expected_code=""
+          if [[ -n "$tag" ]]; then
+            case "${tag#v}" in
+              1.2.1) expected_code=4 ;;
+              *)
+                echo "::error title=No versionCode recorded::Add the versionCode for ${tag#v} to the table in this step before releasing it."
+                exit 1
+                ;;
+            esac
+          fi
           {
             echo "tag=$tag"
             echo "commit=$commit"
             echo "version=$version"
+            echo "expected_code=$expected_code"
           } >> "$GITHUB_OUTPUT"
           echo "Building $version from $commit"
 
@@ -134,6 +148,23 @@ jobs:
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           "$sdkmanager" --install "platforms;android-36" "build-tools;36.0.0" > /dev/null
           "$sdkmanager" --licenses > /dev/null || true
+
+      - name: Run the unit tests and lint
+        run: |
+          set -euo pipefail
+          # A tag must not publish a build that nothing tested. Android CI only runs on
+          # pushes and pull requests to main, so a tag would otherwise skip the suite.
+          # The unit tests run on the debug variant because the release one is minified
+          # and this build has no release unit-test task; lint runs on release itself.
+          ./gradlew --no-daemon --no-build-cache --stacktrace :app:testDebugUnitTest :app:lintRelease
+
+      - name: Upload the release lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-release
+          path: app/build/reports/lint-results-release.html
+          if-no-files-found: warn
 
       - name: Configure signing
         id: signing
@@ -274,17 +305,9 @@ jobs:
             exit 1
           fi
 
-          # versionCode is a separate counter that only ever goes up, so the tag does not
-          # imply it. Each release records the code it ships with here: a forgotten bump
-          # then fails this build instead of shipping an APK that Play rejects as a code
-          # that was already used, or that quietly reuses the previous release's code.
-          case "$expected" in
-            1.2.1) expected_code=4 ;;
-            *)
-              echo "::error title=No versionCode recorded::Add the versionCode for $expected to the case table in this step before releasing it."
-              exit 1
-              ;;
-          esac
+          # The expected code was resolved before the builds started; this only compares
+          # it with what the APK actually says.
+          expected_code="${{ steps.ver.outputs.expected_code }}"
           if [[ "$version_code" != "$expected_code" ]]; then
             echo "::error title=versionCode mismatch::Tag $TAG ships versionName $expected, which is recorded as versionCode $expected_code, but the APK says versionCode $version_code."
             exit 1
