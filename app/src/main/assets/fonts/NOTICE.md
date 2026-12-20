@@ -7,7 +7,7 @@ All of them are licensed under the SIL Open Font License, Version 1.1, reproduce
 | File | Family | Copyright | Source |
 | --- | --- | --- | --- |
 | `amiri-regular.ttf` | Amiri | Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri). | bundled before this change; upstream https://github.com/aliftype/amiri |
-| `cairo-regular.ttf` | Cairo | Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo) | bundled before this change; upstream https://github.com/Gue3bara/Cairo |
+| `cairo-regular.ttf` | Cairo | Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo) | https://github.com/google/fonts/blob/main/ofl/cairo/Cairo%5Bslnt,wght%5D.ttf (Cairo 3.130, made into a static regular, see below) |
 | `lato-regular.ttf` | Lato | Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato" | https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wWw.ttf |
 | `montserrat-regular.ttf` | Montserrat | Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git) | https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Hw5aX8.ttf |
 | `notosansarabic-regular.ttf` | Noto Sans Arabic | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic) | https://fonts.gstatic.com/s/notosansarabic/v33/nwpxtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlhQ5l3sQWIHPqzCfyGyfuXqF.ttf |
@@ -17,7 +17,13 @@ All of them are licensed under the SIL Open Font License, Version 1.1, reproduce
 
 The six files added in this change (Lato, Montserrat, Noto Sans Arabic, Open Sans, Oswald, Raleway) are the static 400-weight TrueType files Google Fonts serves for those families, fetched from the URLs above. They are the subsets Google serves by default: the five Latin families carry Latin, punctuation and the usual symbols, and Noto Sans Arabic carries Arabic and Latin. Characters outside those ranges are drawn with the device's own fallback font, as before.
 
-Amiri and Cairo were already in the repository; their copyright lines are recorded here for completeness.
+Amiri was already in the repository; its copyright line is recorded here for completeness.
+
+Cairo was already offered, but the file behind it was not a font: it was a GitHub "page not found" web page saved under a .ttf name, so Cairo never loaded and the default family drew as the system font.
+
+The Cairo file here comes from the Google Fonts repository, which publishes Cairo only as a variable font. Google's font API serves a Latin-only subset for Cairo when no text is requested, and that subset has no Arabic glyphs, so it is not used here. Instead the variable font was instanced at weight 400 and slant 0 with fonttools 4.65.0 (`fontTools.varLib.instancer`), then subset to Latin, Latin-1, general punctuation, currency, and the Arabic blocks (`fontTools.subset`), keeping all layout features so Arabic still shapes. Result: a static TrueType file, 74,888 bytes, family "Cairo", weight 400. The Cairo licence declares no Reserved Font Name, so the family name is kept.
+
+Every font in this folder is now checked by FontAssetIntegrityTest, which reads the bytes and requires a real font carrying the family name it is offered under, with the tables a renderer needs and a glyph for the scripts the family claims.
 
 ## SIL Open Font License, Version 1.1
 
