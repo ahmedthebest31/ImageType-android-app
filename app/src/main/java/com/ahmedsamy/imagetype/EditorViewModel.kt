@@ -9,7 +9,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.ahmedsamy.imagetype.data.local.SmartPromptType
 import com.ahmedsamy.imagetype.util.*
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -337,8 +339,15 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     // --- Image Generation (delegates to ImageGenerator) ---
+    private val renderSequence = RenderSequence()
+    private var renderJob: Job? = null
+
     fun generateImage() {
-        viewModelScope.launch(Dispatchers.Default) {
+        // A burst of edits starts one render per debounce window; the previous one is
+        // cancelled and its result is ignored if it still finishes.
+        val token = renderSequence.begin()
+        renderJob?.cancel()
+        renderJob = viewModelScope.launch(Dispatchers.Default) {
             _isRendering.value = true
             try {
                 val bitmap = imageGenerator.generate(
@@ -354,13 +363,16 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                     bgImageUri = _bgImageUri.value,
                     typeface = _resolvedTypeface.value
                 )
+                if (!renderSequence.isCurrent(token)) return@launch
                 _generatedBitmap.value = bitmap
                 _renderFailed.value = bitmap == null
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Exception during image generation", e)
-                _renderFailed.value = true
+                if (renderSequence.isCurrent(token)) _renderFailed.value = true
             } finally {
-                _isRendering.value = false
+                if (renderSequence.isCurrent(token)) _isRendering.value = false
             }
         }
     }
