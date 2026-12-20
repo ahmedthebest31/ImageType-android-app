@@ -33,6 +33,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -183,7 +184,7 @@ fun TabSettingsWorkspace(
                         scope.launch { snackbarHostState.showSnackbar(successTemplateText) }
                         templateInputName = ""
                     } else {
-                        scope.launch { snackbarHostState.showSnackbar(templateNameErrorText) }
+                        scope.launch { snackbarHostState.showSnackbar(templateNameErrorText, duration = SnackbarDuration.Long) }
                     }
                 },
                 modifier = Modifier

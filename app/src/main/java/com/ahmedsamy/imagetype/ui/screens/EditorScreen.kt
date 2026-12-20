@@ -45,8 +45,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -162,26 +162,21 @@ fun TabEditorWorkspace(
     val shareActionText = stringRes(R.string.share_image_button)
 
     var showStorageRationale by remember { mutableStateOf(false) }
+    var showSaveDenied by remember { mutableStateOf(false) }
 
     val shareNow: () -> Unit = {
         viewModel.shareGeneratedImage(shareChooserTitleText) { success ->
             if (!success) {
-                scope.launch { snackbarHostState.showSnackbar(shareErrorText) }
+                scope.launch { snackbarHostState.showSnackbar(shareErrorText, duration = SnackbarDuration.Long) }
             }
         }
     }
 
     // Refusing the permission is not a dead end: say what happened and offer the
-    // route that still works.
-    val announceSaveDenied: () -> Unit = {
-        scope.launch {
-            val result = snackbarHostState.showSnackbar(
-                message = storageDeniedText,
-                actionLabel = shareActionText
-            )
-            if (result == SnackbarResult.ActionPerformed) shareNow()
-        }
-    }
+    // route that still works. A dialog rather than a snackbar, because a snackbar
+    // with an action stays until it is acted on and is easy to miss with a screen
+    // reader, while a dialog takes focus, reads out and can be dismissed.
+    val announceSaveDenied: () -> Unit = { showSaveDenied = true }
 
     val saveNow: () -> Unit = {
         viewModel.saveImageToGallery { outcome ->
@@ -192,7 +187,7 @@ fun TabEditorWorkspace(
                 ImageStorageManager.SaveOutcome.PERMISSION_DENIED -> announceSaveDenied()
 
                 ImageStorageManager.SaveOutcome.FAILED ->
-                    scope.launch { snackbarHostState.showSnackbar(saveErrorText) }
+                    scope.launch { snackbarHostState.showSnackbar(saveErrorText, duration = SnackbarDuration.Long) }
             }
         }
     }
@@ -218,6 +213,29 @@ fun TabEditorWorkspace(
             },
             dismissButton = {
                 TextButton(onClick = { showStorageRationale = false }) { Text(notNowText) }
+            }
+        )
+    }
+
+    if (showSaveDenied) {
+        AlertDialog(
+            onDismissRequest = { showSaveDenied = false },
+            title = { Text(storageDeniedText, style = MaterialTheme.typography.titleLarge) },
+            text = { Text(storageReasonText, style = MaterialTheme.typography.bodyMedium) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showSaveDenied = false
+                        shareNow()
+                    },
+                    modifier = Modifier.testTag("storage_denied_share")
+                ) { Text(shareActionText) }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showSaveDenied = false },
+                    modifier = Modifier.testTag("storage_denied_dismiss")
+                ) { Text(notNowText) }
             }
         )
     }
@@ -257,7 +275,7 @@ fun TabEditorWorkspace(
                                 scope.launch { snackbarHostState.showSnackbar(pasteSuccessText) }
                             }
                         } else {
-                            scope.launch { snackbarHostState.showSnackbar(pasteErrorText) }
+                            scope.launch { snackbarHostState.showSnackbar(pasteErrorText, duration = SnackbarDuration.Long) }
                         }
                     },
                     shape = RoundedCornerShape(12.dp)
@@ -455,7 +473,7 @@ fun TabEditorWorkspace(
                 onClick = {
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                     if (inputText.isBlank()) {
-                        scope.launch { snackbarHostState.showSnackbar(errorText) }
+                        scope.launch { snackbarHostState.showSnackbar(errorText, duration = SnackbarDuration.Long) }
                     } else if (
                         GallerySavePermission.needsRequest(
                             Build.VERSION.SDK_INT,
@@ -486,7 +504,7 @@ fun TabEditorWorkspace(
                 onClick = {
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                     if (inputText.isBlank()) {
-                        scope.launch { snackbarHostState.showSnackbar(errorText) }
+                        scope.launch { snackbarHostState.showSnackbar(errorText, duration = SnackbarDuration.Long) }
                     } else {
                         shareNow()
                     }
