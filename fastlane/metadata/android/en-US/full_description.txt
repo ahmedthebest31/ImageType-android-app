@@ -15,7 +15,7 @@ ACCESSIBILITY & MODERN UI
 
 TEXT & FONTS
 * Multilingual & Mixed RTL/LTR: Type in any global language and mix Right-to-Left Arabic with Left-to-Right English seamlessly on the same canvas, with full emoji support.
-* Smart Font Management: Cairo and Amiri are bundled for instant offline use, alongside system fonts like Roboto. Extra fonts (Open Sans, Montserrat, Lato, Oswald, Raleway, Noto Sans Arabic) download on demand and cache locally.
+* Smart Font Management: Eight fonts are built in - Cairo, Amiri, Noto Sans Arabic, Open Sans, Montserrat, Lato, Oswald and Raleway - plus your device's own font if you prefer it. Nothing is downloaded, so every font works without a connection.
 * Auto Fit Text: Automatically calculates the largest font size to fit your boundaries cleanly without splitting words mid-word.
 * Rich Styling: 9 position anchors, Bold and Italic styles, adaptive text shadow for contrast, and an expanded palette of localized text and background colors.
 
@@ -26,7 +26,7 @@ CANVAS & PRODUCTIVITY
 
 PRIVACY & OPEN SOURCE
 * Zero Data Collection: No analytics, no tracking, no ads, and no remote servers. Your text and images never leave your device.
-* Works Offline: All core editing features work completely offline; internet permission is used solely for optional one-time font downloads.
+* Works Offline: The app never connects to the internet, and on Android 10 and newer it asks for no permissions at all. On Android 7 to 9 it asks for storage permission only when you save an image to your gallery, and at no other time.
 * 100% Free & Open Source (GPLv3): Explore the source code or contribute on GitHub:
 https://github.com/ahmedthebest31/ImageType-android-app
 

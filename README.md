@@ -58,7 +58,7 @@ Looking for a fast, easy, and fully accessible way to add text to your images? *
 
 ## 🔒 Privacy & Permissions
 
-- ✅ **No permissions** — ImageType declares no Android permissions at all. Every font is bundled, so the app never needs a connection, and the secure Android Photo Picker is used for selecting background images, so no storage access is granted either.
+- ✅ **No network, and no permissions on modern Android** — the app has no internet permission and never connects; every font is bundled, and background images come from the secure Android Photo Picker. On Android 10 and newer it asks for no permissions at all. On Android 7 to 9 it asks for storage permission only when you save an image to the gallery, explains why first, and offers to share the image if you refuse.
 - ✅ **No Data Collection** — ImageType collects nothing. No telemetry, no analytics, no crash reports, no personal information — zero.
 - ✅ **Fully offline** — The app never opens a network connection. No tracking, no ads, no remote servers, and your images and text never leave your device.
 - ✅ **Zero AI** — ImageType relies entirely on deterministic computational algorithms — binary search for font sizing, coordinate math for positioning, and direct pixel manipulation for rendering. No neural networks, no cloud processing, no machine learning. Every operation is predictable, transparent, and instant.
