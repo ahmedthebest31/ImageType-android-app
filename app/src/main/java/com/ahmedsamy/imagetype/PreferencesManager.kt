@@ -1,6 +1,7 @@
 package com.ahmedsamy.imagetype
 
 import android.content.Context
+import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
@@ -19,6 +20,7 @@ data class UsageStats(
 
 class PreferencesManager(private val context: Context) {
     companion object {
+        private const val TAG = "PreferencesManager"
         val KEY_THEME = stringPreferencesKey("theme")
         val KEY_LANGUAGE = stringPreferencesKey("language")
         val KEY_HAPTICS = booleanPreferencesKey("haptics_enabled")
@@ -31,27 +33,35 @@ class PreferencesManager(private val context: Context) {
         private const val DAY_MILLIS = 24L * 60L * 60L * 1000L
     }
 
-    val themeFlow: Flow<String> = context.dataStore.data.map { preferences ->
+    /**
+     * Every read below goes through this, so a corrupt or unreadable preferences file
+     * shows defaults instead of crashing the screen that collects it.
+     */
+    private val data: Flow<Preferences> = context.dataStore.data.fallBackToDefaults { error ->
+        Log.e(TAG, "Preferences could not be read, using defaults", error)
+    }
+
+    val themeFlow: Flow<String> = data.map { preferences ->
         preferences[KEY_THEME] ?: "System Default"
     }
 
-    val languageFlow: Flow<String> = context.dataStore.data.map { preferences ->
+    val languageFlow: Flow<String> = data.map { preferences ->
         preferences[KEY_LANGUAGE] ?: "system"
     }
 
-    val hapticsFlow: Flow<Boolean> = context.dataStore.data.map { preferences ->
+    val hapticsFlow: Flow<Boolean> = data.map { preferences ->
         preferences[KEY_HAPTICS] ?: true
     }
 
-    val templatesFlow: Flow<String> = context.dataStore.data.map { preferences ->
+    val templatesFlow: Flow<String> = data.map { preferences ->
         preferences[KEY_TEMPLATES] ?: "[]"
     }
 
-    val hasSeenWelcomeFlow: Flow<Boolean> = context.dataStore.data.map { preferences ->
+    val hasSeenWelcomeFlow: Flow<Boolean> = data.map { preferences ->
         preferences[KEY_HAS_SEEN_WELCOME] ?: false
     }
 
-    val usageStatsFlow: Flow<UsageStats> = context.dataStore.data.map { preferences ->
+    val usageStatsFlow: Flow<UsageStats> = data.map { preferences ->
         UsageStats(
             firstOpenAtMillis = preferences[KEY_FIRST_OPEN_AT] ?: 0L,
             savedSharedCount = preferences[KEY_SAVED_SHARED_COUNT] ?: 0,
