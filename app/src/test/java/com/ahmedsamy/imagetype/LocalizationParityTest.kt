@@ -8,19 +8,24 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * Guards the STRICT LOCALIZATION RULE: every supported locale must expose the
- * exact same string keys as the default English resources, with no missing keys.
+ * Guards the STRICT LOCALIZATION RULE: every supported locale must expose exactly the same
+ * string, plural and array keys as the default English resources, with the same placeholders
+ * and with the text actually translated.
+ *
+ * Missing translations have been this app's most reported problem, so this fails the build
+ * rather than leaving a gap to be noticed on a phone in a language nobody on the project
+ * reads. The locales are discovered from the resource directory, so a new values-xx folder
+ * is covered the moment it exists.
  */
 class LocalizationParityTest {
 
-    private val locales = listOf("ar", "de", "es", "fr", "in", "it", "pt", "ru", "tr")
-
     @Test
-    fun allLocales_haveExactlyTheSameStringKeysAsEnglish() {
+    fun everyLocaleHasExactlyTheSameKeysAsEnglish() {
         val resDir = resolveResDir()
         val base = stringKeys(File(resDir, "values/strings.xml"))
+        assertTrue("English resources have no strings", base.isNotEmpty())
 
-        for (locale in locales) {
+        for (locale in locales(resDir)) {
             val file = File(resDir, "values-$locale/strings.xml")
             assertTrue("Missing locale file: ${file.path}", file.isFile)
             val localeKeys = stringKeys(file)
@@ -38,34 +43,76 @@ class LocalizationParityTest {
     }
 
     @Test
-    fun brandName_isUntranslatedInEveryLocale() {
+    fun pluralsAndArraysMatchEnglishInEveryLocale() {
         val resDir = resolveResDir()
-        val files = listOf(File(resDir, "values/strings.xml")) +
-            locales.map { File(resDir, "values-$it/strings.xml") }
+        val base = resourceKeys(File(resDir, "values/strings.xml"))
 
-        for (file in files) {
-            assertEquals("app_name must stay ImageType in ${file.path}", "ImageType", valueOf(file, "app_name"))
+        for (locale in locales(resDir)) {
+            val file = File(resDir, "values-$locale/strings.xml")
+            val localeKeys = resourceKeys(file)
+            assertEquals(
+                "Missing plurals/arrays in $locale: ${(base - localeKeys).sorted()}",
+                emptySet<String>(),
+                base - localeKeys
+            )
+            assertEquals(
+                "Extra plurals/arrays in $locale: ${(localeKeys - base).sorted()}",
+                emptySet<String>(),
+                localeKeys - base
+            )
         }
     }
 
     @Test
-    fun newPhase3Strings_existInEveryLocale() {
+    fun placeholdersSurviveTranslation() {
         val resDir = resolveResDir()
-        val required = setOf(
-            "welcome_title", "welcome_subtitle", "welcome_get_started", "welcome_close",
-            "settings_app_guide_button", "section_support", "support_body",
-            "support_paypal_button", "support_instapay_button",
-            "prompt_rating_title", "prompt_rating_body", "prompt_rating_primary",
-            "prompt_share_title", "prompt_share_body", "prompt_share_primary",
-            "prompt_support_title", "prompt_support_body", "prompt_support_paypal",
-            "prompt_support_instapay", "prompt_not_now", "prompt_dont_show_again"
-        )
+        val base = values(File(resDir, "values/strings.xml"))
+
+        for (locale in locales(resDir)) {
+            val translated = values(File(resDir, "values-$locale/strings.xml"))
+            for ((key, english) in base) {
+                val localized = translated[key] ?: continue
+                assertEquals(
+                    "Placeholders changed in $locale for $key: \"$localized\"",
+                    placeholders(english),
+                    placeholders(localized)
+                )
+            }
+        }
+    }
+
+    /**
+     * A value identical to the English one is almost always a translation that was never
+     * done. The allowlist holds the ones that are the same word in that language, or are
+     * brand names, or carry no words at all.
+     */
+    @Test
+    fun noLocaleIsLeftInEnglish() {
+        val resDir = resolveResDir()
+        val base = values(File(resDir, "values/strings.xml"))
+
+        for (locale in locales(resDir)) {
+            val translated = values(File(resDir, "values-$locale/strings.xml"))
+            val leftInEnglish = base
+                .filter { (key, english) -> key !in SAME_IN_ANY_LANGUAGE && translated[key]?.trim() == english.trim() }
+                .keys
+                .sorted()
+            assertEquals(
+                "Untranslated in $locale: $leftInEnglish",
+                emptyList<String>(),
+                leftInEnglish
+            )
+        }
+    }
+
+    @Test
+    fun brandName_isUntranslatedInEveryLocale() {
+        val resDir = resolveResDir()
         val files = listOf(File(resDir, "values/strings.xml")) +
-            locales.map { File(resDir, "values-$it/strings.xml") }
+            locales(resDir).map { File(resDir, "values-$it/strings.xml") }
 
         for (file in files) {
-            val missing = required - stringKeys(file)
-            assertEquals("Missing Phase 3 keys in ${file.path}: ${missing.sorted()}", emptySet<String>(), missing)
+            assertEquals("app_name must stay ImageType in ${file.path}", "ImageType", valueOf(file, "app_name"))
         }
     }
 
@@ -75,24 +122,70 @@ class LocalizationParityTest {
             ?: error("Could not locate res directory from ${File(".").absolutePath}")
     }
 
+    /** Locale folders that carry a strings.xml, discovered rather than listed. */
+    private fun locales(resDir: File): List<String> =
+        resDir.listFiles()
+            ?.filter { it.isDirectory && it.name.startsWith("values-") && File(it, "strings.xml").isFile }
+            ?.map { it.name.removePrefix("values-") }
+            ?.sorted()
+            ?: emptyList()
+
+    private fun parse(file: File) =
+        DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
+
     private fun stringKeys(file: File): Set<String> {
-        val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
-        val nodes = document.getElementsByTagName("string")
+        val nodes = parse(file).getElementsByTagName("string")
         val keys = mutableSetOf<String>()
         for (index in 0 until nodes.length) {
-            val element = nodes.item(index) as Element
-            keys += element.getAttribute("name")
+            keys += (nodes.item(index) as Element).getAttribute("name")
         }
         return keys
     }
 
-    private fun valueOf(file: File, key: String): String {
-        val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
-        val nodes = document.getElementsByTagName("string")
+    private fun resourceKeys(file: File): Set<String> {
+        val document = parse(file)
+        val keys = mutableSetOf<String>()
+        for (tag in listOf("plurals", "string-array")) {
+            val nodes = document.getElementsByTagName(tag)
+            for (index in 0 until nodes.length) {
+                keys += "${tag}:${(nodes.item(index) as Element).getAttribute("name")}"
+            }
+        }
+        return keys
+    }
+
+    private fun values(file: File): Map<String, String> {
+        val nodes = parse(file).getElementsByTagName("string")
+        val out = mutableMapOf<String, String>()
         for (index in 0 until nodes.length) {
             val element = nodes.item(index) as Element
-            if (element.getAttribute("name") == key) return element.textContent.trim()
+            out[element.getAttribute("name")] = element.textContent.trim()
         }
-        return ""
+        return out
+    }
+
+    private fun valueOf(file: File, key: String): String = values(file)[key] ?: ""
+
+    private fun placeholders(value: String): List<String> =
+        PLACEHOLDER.findAll(value).map { it.value }.sorted().toList()
+
+    private companion object {
+        val PLACEHOLDER = Regex("""%(?:\d+\$)?[a-zA-Z]""")
+
+        /**
+         * Keys that may legitimately read the same as English: the brand, the two support
+         * brands, a bare number format, sizes whose only words are digits and ratios, colour
+         * names that are the same word in that language, and UI words that several of these
+         * languages spell exactly as English does.
+         */
+        val SAME_IN_ANY_LANGUAGE = setOf(
+            "app_name", "prompt_support_paypal", "prompt_support_instapay", "welcome_step_number",
+            "dim_3_4", "dim_4_3", "dim_youtube_shorts",
+            "color_cyan", "color_magenta", "color_orange", "color_coral",
+            "bg_transparent",
+            "dim_standard", "dim_hd", "dim_portrait", "dim_ultrawide",
+            "tab_editor", "text_position_label", "zoom_level", "app_version_label",
+            "dimensions_label", "font_style_label", "font_family_label", "style_regular"
+        )
     }
 }

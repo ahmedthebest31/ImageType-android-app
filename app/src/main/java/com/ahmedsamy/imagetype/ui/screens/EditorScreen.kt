@@ -295,7 +295,6 @@ fun TabEditorWorkspace(
         SectionCard(title = stringRes(R.string.section_typography_style)) {
             AccessibleToggleRow(
                 label = stringRes(R.string.fit_text_checkbox),
-                hint = stringRes(R.string.fit_text_hint),
                 checked = fitText,
                 onCheckedChange = {
                     viewModel.setFitText(it)
@@ -379,7 +378,6 @@ fun TabEditorWorkspace(
             // be seen by the person turning it on.
             AccessibleToggleRow(
                 label = stringRes(R.string.enable_outline_label),
-                hint = stringRes(R.string.enable_outline_hint),
                 checked = textOutline,
                 onCheckedChange = {
                     viewModel.setTextOutline(it)
@@ -390,7 +388,6 @@ fun TabEditorWorkspace(
 
             AccessibleToggleRow(
                 label = stringRes(R.string.enable_shadow_label),
-                hint = stringRes(R.string.enable_shadow_hint),
                 checked = textShadow,
                 onCheckedChange = {
                     viewModel.setTextShadow(it)

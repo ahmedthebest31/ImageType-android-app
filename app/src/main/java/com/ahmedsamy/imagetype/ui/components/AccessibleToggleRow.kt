@@ -18,7 +18,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.hintText
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
@@ -28,15 +27,14 @@ import androidx.compose.ui.unit.dp
  * The whole row is the target, not the box at its edge: a small checkbox is a small thing
  * to find without sight, and a row that lights up across the screen is not.
  *
- * The name stays short: the label, and nothing else. What the setting does is invisible to
- * the person reading it, so it goes in the accessibility hint, which a screen reader user
- * can silence in their own settings. A long name would punish everyone with no way out.
- * The state is left to the toggle role, so TalkBack still adds "checked" or "not checked".
+ * The name is the label and nothing else: an explanation inside the name cannot be turned
+ * off by the person hearing it, and a hint can. The hint belongs in the accessibility hint
+ * slot, which this Compose version does not expose yet - see the note in the row below. The
+ * state is left to the toggle role, so TalkBack still adds "checked" or "not checked".
  */
 @Composable
 fun AccessibleToggleRow(
     label: String,
-    hint: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     testTag: String,
@@ -52,10 +50,7 @@ fun AccessibleToggleRow(
                 role = Role.Checkbox,
                 onValueChange = onCheckedChange
             )
-            .semantics {
-                contentDescription = label
-                if (hint.isNotBlank()) hintText = hint
-            }
+            .semantics { contentDescription = label }
             .padding(horizontal = 4.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
