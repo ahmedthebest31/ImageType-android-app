@@ -18,7 +18,11 @@ data class Template(
     val dimensions: String,
     val bgType: String,
     val bgColor: String,
-    val imageQuality: String
+    val imageQuality: String,
+    // The picture the template was drawn on, as the name it was copied to inside the app's
+    // own storage. Null on a template that never had one, and on templates saved before
+    // templates kept their picture; defaulted so the JSON those versions wrote still reads.
+    val bgImage: String? = null
 )
 
 class TemplateSerializer {

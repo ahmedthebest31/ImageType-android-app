@@ -39,6 +39,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val imageGenerator = container.imageGenerator
     private val imageStorageManager = container.imageStorageManager
     private val templateSerializer = container.templateSerializer
+    private val templateImageStore = container.templateImageStore
     private val smartPromptManager = container.smartPromptManager
 
     // --- Tab 1 Editor & Actions UI States ---
@@ -320,10 +321,14 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             onFinished(false)
             return
         }
+        // Every setting is read here, at the moment the button was pressed, so an edit made
+        // while the picture is being copied cannot land in a template nobody asked for.
+        val id = System.currentTimeMillis().toString()
         val previousList = _savedTemplates.value
-        val currentList = previousList.toMutableList()
+        val savedBgType = _bgType.value
+        val pickedImage = _bgImageUri.value
         val template = Template(
-            id = System.currentTimeMillis().toString(),
+            id = id,
             name = name,
             text = _inputText.value,
             fitText = _fitText.value,
@@ -334,14 +339,32 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             textColor = _textColor.value.value,
             textShadow = _textShadow.value,
             dimensions = _dimensions.value.value,
-            bgType = _bgType.value.value,
+            bgType = savedBgType.value,
             bgColor = _bgColor.value.value,
             imageQuality = _imageQuality.value.value
         )
-        currentList.removeAll { it.name.trim().lowercase(Locale.ROOT) == name.trim().lowercase(Locale.ROOT) }
-        currentList.add(template)
-        _savedTemplates.value = currentList
-        persistTemplates(currentList, previousList, onFinished)
+        viewModelScope.launch {
+            // The picture is copied in before the template is written. The URI the picker
+            // handed back is readable only while this process lives, so a template that kept
+            // just the URI came back with nothing to draw after the next launch.
+            val storedImage = if (savedBgType == BgType.ExistingImage && pickedImage != null) {
+                withContext(Dispatchers.IO) { templateImageStore.save(id, pickedImage) }
+            } else {
+                null
+            }
+            val currentList = previousList.toMutableList()
+            val replaced = currentList.filter {
+                it.name.trim().lowercase(Locale.ROOT) == name.trim().lowercase(Locale.ROOT)
+            }
+            currentList.removeAll(replaced)
+            currentList.add(template.copy(bgImage = storedImage))
+            _savedTemplates.value = currentList
+            persistTemplates(currentList, previousList, onFinished) {
+                // A template replaced by name takes its picture with it, so nothing is left
+                // behind that no template points at.
+                withContext(Dispatchers.IO) { replaced.forEach { templateImageStore.delete(it.bgImage) } }
+            }
+        }
     }
 
     fun deleteTemplate(template: Template, onFinished: (Boolean) -> Unit = {}) {
@@ -349,7 +372,11 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         val currentList = previousList.toMutableList()
         currentList.removeAll { it.id == template.id }
         _savedTemplates.value = currentList
-        persistTemplates(currentList, previousList, onFinished)
+        persistTemplates(currentList, previousList, onFinished) {
+            // Only once the list without it is stored, so a failed write never leaves a
+            // template in the list with its picture already gone.
+            withContext(Dispatchers.IO) { templateImageStore.delete(template.bgImage) }
+        }
     }
 
     /**
@@ -360,7 +387,8 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private fun persistTemplates(
         updated: List<Template>,
         previous: List<Template>,
-        onFinished: (Boolean) -> Unit
+        onFinished: (Boolean) -> Unit,
+        afterPersisted: suspend () -> Unit = {}
     ) {
         viewModelScope.launch {
             val json = templateSerializer.toJson(updated)
@@ -368,6 +396,8 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             if (!saved) {
                 Log.e(TAG, "Could not write templates to preferences")
                 if (_savedTemplates.value == updated) _savedTemplates.value = previous
+            } else {
+                afterPersisted()
             }
             onFinished(saved)
         }
@@ -388,15 +418,25 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         val templateBgType = BgType.fromValue(template.bgType)
         var outcome = TemplateLoadOutcome.LOADED
         if (templateBgType == BgType.ExistingImage) {
-            // A template stores that a picture was used, never the picture: the URI is a
-            // grant that does not outlive the pick. If one is already selected the template
-            // is applied on top of it, and otherwise the caller says the background did not
+            // The template's own picture, copied into the app when it was saved, is the one
+            // it was made with and the one that survives a restart, so it wins. A template
+            // saved before templates kept their picture has none and is applied on top of a
+            // picture already selected; with neither, the caller says the background did not
             // come back rather than announcing a clean load over a solid colour.
-            if (_bgImageUri.value == null) {
-                _bgType.value = BgType.SolidColor
-                outcome = TemplateLoadOutcome.LOADED_WITHOUT_BACKGROUND
-            } else {
-                _bgType.value = BgType.ExistingImage
+            val storedImage = template.bgImage?.let { templateImageStore.uriFor(it) }
+            when {
+                storedImage != null -> {
+                    _bgImageUri.value = storedImage
+                    _bgType.value = BgType.ExistingImage
+                }
+                template.bgImage == null && _bgImageUri.value != null -> {
+                    _bgType.value = BgType.ExistingImage
+                }
+                else -> {
+                    _bgImageUri.value = null
+                    _bgType.value = BgType.SolidColor
+                    outcome = TemplateLoadOutcome.LOADED_WITHOUT_BACKGROUND
+                }
             }
         } else {
             _bgType.value = templateBgType
