@@ -16,7 +16,7 @@
   <a href="https://github.com/ahmedthebest31/ImageType-android-app/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ahmedthebest31/ImageType-android-app?label=licence" alt="Licence: GPL-3.0"></a>
 </p>
 
-> **Blind-First** image editing: put your own words on a picture, with a screen reader, on a phone, with no connection.
+> Add text to any photo, with full screen-reader support: equally usable by blind and sighted people.
 
 <p align="center">
   <a href="https://ahmedthebest31.github.io/ImageType/">🌐 Official Website</a>
@@ -30,7 +30,7 @@
 
 ## 📖 What ImageType is
 
-ImageType takes a sentence you type and turns it into a finished picture: your text, drawn in the font and colour you chose, over a solid colour, a transparent canvas, or a photo from your gallery. It was built for blind and low-vision people first, which means every control has a name a screen reader can read, every change is announced, and nothing depends on seeing where something is on the screen. It also suits anyone who wants a quick text-on-image without a heavy editor.
+ImageType takes a sentence you type and turns it into a finished picture: your text, drawn in the font and colour you chose, over a solid colour, a transparent canvas, or a photo from your gallery. It has full screen-reader support, so a blind or low-vision person can do everything with TalkBack, and the same interface suits sighted users just as well: every control has a name a screen reader can read, every change is announced, and nothing depends on seeing where something is on the screen.
 
 It is fully offline. It has no internet permission at all, so it cannot send anything anywhere even if it wanted to. There is no account, no analytics, no advertising, and no AI: the layout and the font sizing are arithmetic, not guesswork.
 
@@ -46,7 +46,7 @@ Three tabs, one screen each. Nothing is hidden behind a menu you have to hunt fo
 
 ## ✨ What it does
 
-### ♿ Built for screen readers first
+### ♿ Full screen-reader support
 
 - Every control has a proper name, role and state. Switches say on or off, sliders say their value, dropdowns say what they hold and that a double tap changes them.
 - Each switch is a whole row you can tap, not a small box at the edge, so you do not have to find a target the size of a pea.
