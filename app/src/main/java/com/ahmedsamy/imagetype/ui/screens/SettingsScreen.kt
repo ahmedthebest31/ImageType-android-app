@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -27,7 +26,6 @@ import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,12 +45,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -65,6 +61,7 @@ import com.ahmedsamy.imagetype.ui.components.ImageTypeDropdown
 import com.ahmedsamy.imagetype.util.AppLinks
 import com.ahmedsamy.imagetype.util.AppVersion
 import com.ahmedsamy.imagetype.util.AppTheme
+import com.ahmedsamy.imagetype.ui.components.AccessibleToggleRow
 import com.ahmedsamy.imagetype.util.stringRes
 import kotlinx.coroutines.launch
 
@@ -182,34 +179,16 @@ fun TabSettingsWorkspace(
                 hapticsEnabled = hapticsEnabled
             )
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .toggleable(
-                        value = hapticsEnabled,
-                        role = Role.Checkbox,
-                        onValueChange = {
-                            viewModel.updateHaptics(it)
-                            if (it) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                        }
-                    )
-                    .padding(horizontal = 4.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Checkbox(
-                    checked = hapticsEnabled,
-                    onCheckedChange = null,
-                    modifier = Modifier.testTag("switch_haptic_feedback")
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = stringRes(R.string.haptic_toggle),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
+            AccessibleToggleRow(
+                label = stringRes(R.string.haptic_toggle),
+                hint = stringRes(R.string.haptic_toggle_hint),
+                checked = hapticsEnabled,
+                onCheckedChange = {
+                    viewModel.updateHaptics(it)
+                    if (it) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                },
+                testTag = "switch_haptic_feedback"
+            )
         }
 
         SettingsSectionCard(title = stringRes(R.string.section_templates)) {

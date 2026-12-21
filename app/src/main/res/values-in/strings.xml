@@ -90,7 +90,11 @@
     <string name="font_size_slider">Ukuran font</string>
     <string name="font_size_label">Ukuran: %1$d</string>
     <string name="fit_text_checkbox">Sesuaikan teks dengan gambar</string>
+    <string name="fit_text_hint">Mengecilkan teks sampai seluruh kalimat muat di dalam gambar.</string>
     <string name="enable_shadow_label">Bayangan</string>
+    <string name="enable_outline_label">Garis luar</string>
+    <string name="enable_outline_hint">Menggambar bingkai tipis di sekeliling setiap huruf. Pakai ini bila teks harus tetap terbaca di atas gambar yang ramai. Bingkai mengikuti bentuk huruf.</string>
+    <string name="enable_shadow_hint">Menggambar bayangan lembut di belakang huruf, sedikit ke bawah dan ke kanan. Memberi kedalaman tanpa mengubah bentuk huruf, jadi lebih halus daripada garis luar.</string>
     <string name="input_placeholder">Ketik teks Anda di sini?</string>
     <string name="paste_button">Tempel</string>
     <string name="text_position_label">Posisi</string>
@@ -128,6 +132,7 @@
     <string name="theme_label">Tema</string>
     <string name="language_label">Bahasa</string>
     <string name="haptic_toggle">Umpan balik haptik</string>
+    <string name="haptic_toggle_hint">Getaran singkat saat pengaturan diubah.</string>
     <string name="template_name_placeholder">Nama template?</string>
     <string name="success_template">Template disimpan</string>
     <string name="save_template_button">Simpan template</string>

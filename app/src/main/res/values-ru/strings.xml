@@ -90,7 +90,11 @@
     <string name="font_size_slider">Размер шрифта</string>
     <string name="font_size_label">Размер: %1$d</string>
     <string name="fit_text_checkbox">Подогнать текст под изображение</string>
+    <string name="fit_text_hint">Уменьшает текст, пока вся фраза не поместится в изображение.</string>
     <string name="enable_shadow_label">Тень</string>
+    <string name="enable_outline_label">Контур</string>
+    <string name="enable_outline_hint">Рисует тонкую рамку вокруг каждой буквы. Нужен, когда текст должен оставаться читаемым на пёстром изображении. Рамка повторяет форму букв.</string>
+    <string name="enable_shadow_hint">Рисует мягкую тень за буквами, чуть ниже и правее. Добавляет объём, не меняя форму букв, поэтому она мягче контура.</string>
     <string name="input_placeholder">Введите текст здесь?</string>
     <string name="paste_button">Вставить</string>
     <string name="text_position_label">Положение</string>
@@ -128,6 +132,7 @@
     <string name="theme_label">Тема</string>
     <string name="language_label">Язык</string>
     <string name="haptic_toggle">Виброотклик</string>
+    <string name="haptic_toggle_hint">Короткая вибрация при изменении настройки.</string>
     <string name="template_name_placeholder">Название шаблона?</string>
     <string name="success_template">Шаблон сохранён</string>
     <string name="save_template_button">Сохранить шаблон</string>

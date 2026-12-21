@@ -90,7 +90,11 @@
     <string name="font_size_slider">Taille de police</string>
     <string name="font_size_label">Taille : %1$d</string>
     <string name="fit_text_checkbox">Ajuster le texte à l\'image</string>
+    <string name="fit_text_hint">Réduit le texte jusqu\'à ce que la phrase entière tienne dans l\'image.</string>
     <string name="enable_shadow_label">Ombre</string>
+    <string name="enable_outline_label">Contour</string>
+    <string name="enable_outline_hint">Dessine un fin cadre autour de chaque lettre. À utiliser quand le texte doit rester lisible sur une image chargée. Le cadre suit la forme des lettres.</string>
+    <string name="enable_shadow_hint">Dessine une ombre douce derrière les lettres, un peu plus bas et à droite. Elle ajoute du relief sans changer la forme des lettres, donc plus discrète que le contour.</string>
     <string name="input_placeholder">Saisissez votre texte ici…</string>
     <string name="paste_button">Coller</string>
     <string name="text_position_label">Position</string>
@@ -130,6 +134,7 @@
     <string name="theme_label">Thème</string>
     <string name="language_label">Langue</string>
     <string name="haptic_toggle">Retour haptique</string>
+    <string name="haptic_toggle_hint">Une courte vibration quand un réglage change.</string>
     <string name="template_name_placeholder">Nom du modèle…</string>
     <string name="success_template">Modèle enregistré</string>
     <string name="save_template_button">Enregistrer le modèle</string>

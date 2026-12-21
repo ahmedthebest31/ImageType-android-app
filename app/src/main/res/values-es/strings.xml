@@ -90,7 +90,11 @@
     <string name="font_size_slider">Tamaño de fuente</string>
     <string name="font_size_label">Tamaño: %1$d</string>
     <string name="fit_text_checkbox">Ajustar texto a la imagen</string>
+    <string name="fit_text_hint">Reduce el texto hasta que la frase completa quepa en la imagen.</string>
     <string name="enable_shadow_label">Sombra</string>
+    <string name="enable_outline_label">Contorno</string>
+    <string name="enable_outline_hint">Dibuja un marco fino alrededor de cada letra. Úsalo cuando el texto deba seguir siendo legible sobre una imagen con mucho detalle. El marco sigue la forma de las letras.</string>
+    <string name="enable_shadow_hint">Dibuja una sombra suave detrás de las letras, un poco más abajo y a la derecha. Añade profundidad sin cambiar la forma de las letras, así que es más sutil que el contorno.</string>
     <string name="input_placeholder">Escribe tu texto aquí…</string>
     <string name="paste_button">Pegar</string>
     <string name="text_position_label">Posición</string>
@@ -130,6 +134,7 @@
     <string name="theme_label">Tema</string>
     <string name="language_label">Idioma</string>
     <string name="haptic_toggle">Respuesta háptica</string>
+    <string name="haptic_toggle_hint">Una vibración breve al cambiar un ajuste.</string>
     <string name="template_name_placeholder">Nombre de la plantilla…</string>
     <string name="success_template">Plantilla guardada</string>
     <string name="save_template_button">Guardar plantilla</string>

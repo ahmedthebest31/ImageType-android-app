@@ -29,14 +29,36 @@ class TemplateSerializerTest {
     @Test
     fun roundTripPreservesMultipleTemplates() {
         val original = listOf(
-            Template("1", "First", "Text1", true, 60f, "Center", "Amiri", "Regular",
-                "White", true, "Square (1080x1080)", "Solid Color", "Black", "100% (High)"),
-            Template("2", "Second", "Text2", false, 40f, "Top Left", "Roboto", "Bold",
-                "Red", false, "HD (1280x720)", "Transparent", "N/A", "80% (Medium)")
+            Template(
+                id = "1", name = "First", text = "Text1", fitText = true, fontSize = 60f,
+                textPosition = "Center", fontFamily = "Amiri", fontStyle = "Regular",
+                textColor = "White", textShadow = true, dimensions = "Square (1080x1080)",
+                bgType = "Solid Color", bgColor = "Black", imageQuality = "100% (High)",
+                textOutline = false
+            ),
+            Template(
+                id = "2", name = "Second", text = "Text2", fitText = false, fontSize = 40f,
+                textPosition = "Top Left", fontFamily = "Roboto", fontStyle = "Bold",
+                textColor = "Red", textShadow = false, dimensions = "HD (1280x720)",
+                bgType = "Transparent", bgColor = "N/A", imageQuality = "80% (Medium)",
+                textOutline = true
+            )
         )
         val json = serializer.toJson(original)
         val restored = serializer.fromJson(json)
         assertEquals(original, restored)
+    }
+
+    /**
+     * Outline and shadow were one setting. A template written then has no outline field, and
+     * null is what tells the editor to follow the shadow, which is what that one flag drew.
+     */
+    @Test
+    fun aTemplateSavedBeforeTheEffectsWereSplitHasNoOutlineOfItsOwn() {
+        val older = """[{"id":"1","name":"Old","text":"Hi","fitText":true,"fontSize":60.0,"textPosition":"Center","fontFamily":"Cairo","fontStyle":"Regular","textColor":"White","textShadow":true,"dimensions":"Square (1080x1080)","bgType":"Solid Color","bgColor":"Black","imageQuality":"100% (High)"}]"""
+        val restored = serializer.fromJson(older).single()
+        assertNull(restored.textOutline)
+        assertTrue(restored.textShadow)
     }
 
     @Test

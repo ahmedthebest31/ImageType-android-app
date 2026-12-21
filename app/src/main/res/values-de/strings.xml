@@ -90,7 +90,11 @@
     <string name="font_size_slider">Schriftgröße</string>
     <string name="font_size_label">Größe: %1$d</string>
     <string name="fit_text_checkbox">Text an Bild anpassen</string>
+    <string name="fit_text_hint">Verkleinert den Text, bis der ganze Satz ins Bild passt.</string>
     <string name="enable_shadow_label">Schatten</string>
+    <string name="enable_outline_label">Kontur</string>
+    <string name="enable_outline_hint">Zeichnet einen dünnen Rahmen um jeden Buchstaben. Sinnvoll, wenn der Text auf einem unruhigen Bild lesbar bleiben muss. Der Rahmen folgt der Form der Buchstaben.</string>
+    <string name="enable_shadow_hint">Zeichnet einen weichen Schatten hinter die Buchstaben, etwas tiefer und rechts. Er gibt Tiefe, ohne die Form der Buchstaben zu verändern, und ist damit sanfter als die Kontur.</string>
     <string name="input_placeholder">Geben Sie hier Ihren Text ein…</string>
     <string name="paste_button">Einfügen</string>
     <string name="text_position_label">Position</string>
@@ -130,6 +134,7 @@
     <string name="theme_label">Thema</string>
     <string name="language_label">Sprache</string>
     <string name="haptic_toggle">Haptisches Feedback</string>
+    <string name="haptic_toggle_hint">Kurzes Vibrieren, wenn eine Einstellung geändert wird.</string>
     <string name="template_name_placeholder">Template-Name…</string>
     <string name="success_template">Template gespeichert</string>
     <string name="save_template_button">Template speichern</string>

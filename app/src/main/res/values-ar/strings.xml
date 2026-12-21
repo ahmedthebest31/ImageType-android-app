@@ -90,7 +90,11 @@
     <string name="font_size_slider">حجم الخط</string>
     <string name="font_size_label">الحجم: %1$d</string>
     <string name="fit_text_checkbox">ملاءمة النص للصورة</string>
-    <string name="enable_shadow_label">تفعيل الظل</string>
+    <string name="fit_text_hint">يصغّر النص حتى تدخل الجملة كاملة داخل الصورة.</string>
+    <string name="enable_shadow_label">ظل النص</string>
+    <string name="enable_outline_label">حدود النص</string>
+    <string name="enable_outline_hint">يرسم إطارًا رفيعًا حول كل حرف. استخدمه عندما يجب أن يبقى النص مقروءًا فوق صورة مزدحمة. الإطار يتبع شكل الحروف.</string>
+    <string name="enable_shadow_hint">يرسم ظلًا ناعمًا خلف الحروف، أسفلها وإلى اليمين قليلًا. يضيف عمقًا من غير أن يغيّر شكل الحروف، فهو أهدأ من حدود النص.</string>
     <string name="input_placeholder">اكتب نصك هنا…</string>
     <string name="paste_button">لصق</string>
     <string name="text_position_label">الموضع</string>
@@ -128,6 +132,7 @@
     <string name="theme_label">الثيم</string>
     <string name="language_label">اللغة</string>
     <string name="haptic_toggle">الاهتزاز اللمسي</string>
+    <string name="haptic_toggle_hint">اهتزاز قصير عند تغيير أي إعداد.</string>
     <string name="template_name_placeholder">اسم القالب…</string>
     <string name="success_template">تم حفظ القالب</string>
     <string name="save_template_button">حفظ القالب</string>

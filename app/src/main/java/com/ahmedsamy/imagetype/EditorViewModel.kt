@@ -79,6 +79,9 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val _textColor = MutableStateFlow(TextColor.White)
     val textColor: StateFlow<TextColor> = _textColor.asStateFlow()
 
+    private val _textOutline = MutableStateFlow(true)
+    val textOutline: StateFlow<Boolean> = _textOutline.asStateFlow()
+
     private val _textShadow = MutableStateFlow(true)
     val textShadow: StateFlow<Boolean> = _textShadow.asStateFlow()
 
@@ -172,7 +175,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             combine(
                 _inputText, _fitText, _fontSize, _textPosition, _fontFamily,
-                _fontStyle, _textColor, _textShadow, _dimensions, _bgType,
+                _fontStyle, _textColor, _textOutline, _textShadow, _dimensions, _bgType,
                 _bgColor, _bgImageUri
             ) { args -> args }
                 .debounce(100)
@@ -244,6 +247,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
     fun setTextColor(color: TextColor) { _textColor.value = color }
+    fun setTextOutline(outline: Boolean) { _textOutline.value = outline }
     fun setTextShadow(shadow: Boolean) { _textShadow.value = shadow }
     fun setDimensions(dim: ImageDimensions) { _dimensions.value = dim }
     fun setBgType(type: BgType) { _bgType.value = type }
@@ -337,6 +341,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             fontFamily = _fontFamily.value,
             fontStyle = _fontStyle.value.value,
             textColor = _textColor.value.value,
+            textOutline = _textOutline.value,
             textShadow = _textShadow.value,
             dimensions = _dimensions.value.value,
             bgType = savedBgType.value,
@@ -412,6 +417,9 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         _fontStyle.value = FontStyle.fromValue(template.fontStyle)
         _textColor.value = TextColor.fromValue(template.textColor)
         _textShadow.value = template.textShadow
+        // Templates saved before the effects were two settings had one flag that drew both,
+        // so the outline follows it for those rather than silently disappearing.
+        _textOutline.value = template.textOutline ?: template.textShadow
         _dimensions.value = ImageDimensions.fromValue(template.dimensions)
         _bgColor.value = TextColor.fromValue(template.bgColor)
         _imageQuality.value = ImageQuality.fromValue(template.imageQuality)
@@ -465,6 +473,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                     fontSize = _fontSize.value,
                     textPosition = _textPosition.value,
                     textColor = _textColor.value,
+                    textOutline = _textOutline.value,
                     textShadow = _textShadow.value,
                     dimensions = _dimensions.value,
                     bgType = _bgType.value,
@@ -501,6 +510,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         val fontSize: Float,
         val textPosition: TextPosition,
         val textColor: TextColor,
+        val textOutline: Boolean,
         val textShadow: Boolean,
         val dimensions: ImageDimensions,
         val bgType: BgType,
@@ -518,6 +528,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             fontSize = _fontSize.value,
             textPosition = _textPosition.value,
             textColor = _textColor.value,
+            textOutline = _textOutline.value,
             textShadow = _textShadow.value,
             dimensions = _dimensions.value,
             bgType = _bgType.value,
@@ -544,6 +555,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                 fontSize = snapshot.fontSize,
                 textPosition = snapshot.textPosition,
                 textColor = snapshot.textColor,
+                textOutline = snapshot.textOutline,
                 textShadow = snapshot.textShadow,
                 dimensions = snapshot.dimensions,
                 bgType = snapshot.bgType,

@@ -90,7 +90,11 @@
     <string name="font_size_slider">Dimensione carattere</string>
     <string name="font_size_label">Dimensione: %1$d</string>
     <string name="fit_text_checkbox">Adatta il testo all\'immagine</string>
+    <string name="fit_text_hint">Riduce il testo finché l\'intera frase entra nell\'immagine.</string>
     <string name="enable_shadow_label">Ombra</string>
+    <string name="enable_outline_label">Contorno</string>
+    <string name="enable_outline_hint">Disegna una cornice sottile attorno a ogni lettera. Serve quando il testo deve restare leggibile su un\'immagine piena di dettagli. La cornice segue la forma delle lettere.</string>
+    <string name="enable_shadow_hint">Disegna un\'ombra morbida dietro le lettere, leggermente più in basso e a destra. Aggiunge profondità senza cambiare la forma delle lettere, quindi è più delicata del contorno.</string>
     <string name="input_placeholder">Scrivi il tuo testo qui…</string>
     <string name="paste_button">Incolla</string>
     <string name="text_position_label">Posizione</string>
@@ -130,6 +134,7 @@
     <string name="theme_label">Tema</string>
     <string name="language_label">Lingua</string>
     <string name="haptic_toggle">Feedback aptico</string>
+    <string name="haptic_toggle_hint">Una breve vibrazione quando cambi un\'impostazione.</string>
     <string name="template_name_placeholder">Nome del modello…</string>
     <string name="success_template">Modello salvato</string>
     <string name="save_template_button">Salva modello</string>

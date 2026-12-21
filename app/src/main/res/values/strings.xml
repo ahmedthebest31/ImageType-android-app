@@ -90,7 +90,11 @@
     <string name="font_size_slider">Font size</string>
     <string name="font_size_label">Size: %1$d</string>
     <string name="fit_text_checkbox">Fit text to image</string>
+    <string name="fit_text_hint">Shrinks the text until the whole sentence fits inside the image.</string>
     <string name="enable_shadow_label">Shadow</string>
+    <string name="enable_outline_label">Outline</string>
+    <string name="enable_outline_hint">Draws a thin frame around every letter. Use it when the text has to stay readable over a busy picture. The frame follows the shape of the letters.</string>
+    <string name="enable_shadow_hint">Draws a soft shadow behind the letters, slightly below and to the right. It adds depth without changing the shape of the letters, so it is gentler than the outline.</string>
     <string name="input_placeholder">Type your text here…</string>
     <string name="paste_button">Paste</string>
     <string name="text_position_label">Position</string>
@@ -128,6 +132,7 @@
     <string name="theme_label">Theme</string>
     <string name="language_label">Language</string>
     <string name="haptic_toggle">Haptic Feedback</string>
+    <string name="haptic_toggle_hint">A short vibration when a setting changes.</string>
     <string name="template_name_placeholder">Template name…</string>
     <string name="success_template">Template saved</string>
     <string name="save_template_button">Save Template</string>

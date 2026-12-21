@@ -35,6 +35,16 @@ jobs:
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest
 
+      # The text-effect samples are rendered pictures, not assertions: they are uploaded so
+      # the outline and the shadow can be looked at instead of being taken on trust.
+      - name: Upload text effect samples
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: text-effect-samples
+          path: app/build/reports/text-effects/
+          if-no-files-found: warn
+
       - name: Lint
         run: ./gradlew lintDebug
 

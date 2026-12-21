@@ -24,6 +24,21 @@ class ImageGenerator(private val context: Context) {
     companion object {
         /** The largest side a decoded background is allowed to keep, before sampling. */
         internal const val MAX_BOUND = 2048
+
+        /** Outline thickness as a fraction of the font size. The stroke straddles the glyph
+         *  edge, so half of it shows outside the letter. */
+        internal const val OUTLINE_STROKE_RATIO = 0.08f
+
+        /** The drop shadow, as fractions of the font size, so it stays proportional from a
+         *  small caption to a poster headline. */
+        internal const val SHADOW_BLUR_RATIO = 0.08f
+        internal const val SHADOW_DX_RATIO = 0.02f
+        internal const val SHADOW_DY_RATIO = 0.04f
+
+        /** 65% black (0xA6000000). Black rather than the opposite tone: what a shadow has to
+         *  do is separate the text from whatever is behind it, and that works on light, dark
+         *  and photographic backgrounds alike. */
+        internal const val SHADOW_COLOR = -1509949440
     }
 
     @Volatile private var cachedBgUri: Uri? = null
@@ -35,6 +50,7 @@ class ImageGenerator(private val context: Context) {
         fontSize: Float,
         textPosition: TextPosition,
         textColor: TextColor,
+        textOutline: Boolean,
         textShadow: Boolean,
         dimensions: ImageDimensions,
         bgType: BgType,
@@ -89,9 +105,13 @@ class ImageGenerator(private val context: Context) {
             val tx = translationXY.first
             val ty = translationXY.second
 
-            if (textShadow) {
+            if (textOutline) {
+                // The outline is a second pass over the same layout: a stroke around the
+                // glyphs in the tone opposite to the text, so the letters separate from
+                // whatever is behind them. It follows the shape of the letters, which is
+                // what makes it a different effect from the shadow below.
                 textPaint.style = Paint.Style.STROKE
-                textPaint.strokeWidth = finalFontSize * 0.08f
+                textPaint.strokeWidth = finalFontSize * OUTLINE_STROKE_RATIO
                 textPaint.strokeJoin = Paint.Join.ROUND
                 textPaint.color = if (textColor.isLight) Color.BLACK else Color.WHITE
 
@@ -105,8 +125,16 @@ class ImageGenerator(private val context: Context) {
             textPaint.strokeWidth = 0f
             textPaint.color = textColor.hexColor
             if (textShadow) {
-                val shadowColor = if (textColor.isLight) 0x80000000.toInt() else 0x80FFFFFF.toInt()
-                textPaint.setShadowLayer(8f, 3f, 3f, shadowColor)
+                // A real drop shadow: blurred, offset down and to the right, and sized from
+                // the font rather than fixed in pixels, so it looks the same on a 28px
+                // caption and a 200px headline. The blur stays under twice the offset so the
+                // shadow reads as a shadow rather than a fog around the letters.
+                textPaint.setShadowLayer(
+                    finalFontSize * SHADOW_BLUR_RATIO,
+                    finalFontSize * SHADOW_DX_RATIO,
+                    finalFontSize * SHADOW_DY_RATIO,
+                    SHADOW_COLOR
+                )
             } else {
                 textPaint.clearShadowLayer()
             }

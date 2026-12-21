@@ -15,6 +15,9 @@ data class Template(
     val fontStyle: String,
     val textColor: String,
     val textShadow: Boolean,
+    // The two effects used to be one flag. Null means the template predates the split, and
+    // it is then read as the shadow's value, which is what that one flag drew.
+    val textOutline: Boolean? = null,
     val dimensions: String,
     val bgType: String,
     val bgColor: String,

@@ -90,7 +90,11 @@
     <string name="font_size_slider">Yazı tipi boyutu</string>
     <string name="font_size_label">Boyut: %1$d</string>
     <string name="fit_text_checkbox">Metni görsele sığdır</string>
+    <string name="fit_text_hint">Metni, cümlenin tamamı görsele sığana kadar küçültür.</string>
     <string name="enable_shadow_label">Gölge</string>
+    <string name="enable_outline_label">Dış çizgi</string>
+    <string name="enable_outline_hint">Her harfin çevresine ince bir çerçeve çizer. Metnin yoğun bir görselin üzerinde okunur kalması gerektiğinde kullanın. Çerçeve harflerin biçimini izler.</string>
+    <string name="enable_shadow_hint">Harflerin arkasına, biraz aşağı ve sağa doğru yumuşak bir gölge çizer. Harf biçimini değiştirmeden derinlik katar, bu yüzden dış çizgiden daha yumuşaktır.</string>
     <string name="input_placeholder">Metninizi buraya yazın…</string>
     <string name="paste_button">Yapıştır</string>
     <string name="text_position_label">Konum</string>
@@ -130,6 +134,7 @@
     <string name="theme_label">Tema</string>
     <string name="language_label">Dil</string>
     <string name="haptic_toggle">Dokunsal geri bildirim</string>
+    <string name="haptic_toggle_hint">Bir ayar değiştiğinde kısa bir titreşim.</string>
     <string name="template_name_placeholder">Şablon adı…</string>
     <string name="success_template">Şablon kaydedildi</string>
     <string name="save_template_button">Şablonu kaydet</string>
