@@ -11,8 +11,6 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/ahmedthebest31/ImageType-android-app/releases"><img src="https://img.shields.io/github/downloads/ahmedthebest31/ImageType-android-app/total?label=APK%20downloads" alt="APK downloads"></a>
-  &nbsp;
   <a href="https://github.com/ahmedthebest31/ImageType-android-app/releases/latest"><img src="https://img.shields.io/github/v/release/ahmedthebest31/ImageType-android-app?label=latest%20release" alt="Latest release"></a>
 </p>
 
