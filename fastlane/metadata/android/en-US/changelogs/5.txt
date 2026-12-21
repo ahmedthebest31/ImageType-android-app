@@ -1,7 +1,8 @@
-- Sharing text into the app works even when it is already open, and says so.
-- Saving and sharing now use the text on screen, never an older render.
-- Text position is available without turning Fit text off.
-- Deleting a saved template asks for confirmation first.
-- A refused storage permission on Android 9 and older offers sharing instead.
-- A damaged settings file no longer stops the app from starting.
-- The app version is shown in Settings.
+New:
+• Outline and shadow are now two separate settings.
+• New Arabic fonts: Reem Kufi, Aref Ruqaa and Lemonada, plus real bold for Cairo and Amiri.
+• Eight ready-made sizes for social media.
+• A template keeps its background picture after the app closes.
+• A warning before replacing a template with the same name.
+• Save messages are announced by the screen reader, and a template name survives rotation.
+• Fixes and translations across all languages.
