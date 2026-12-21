@@ -107,7 +107,18 @@ enum class ImageDimensions(val value: String, val displayResId: Int, val width: 
     FourByThree("4:3 (1024x768)", R.string.dim_4_3, 1024, 768),
     ThreeByFour("3:4 (768x1024)", R.string.dim_3_4, 768, 1024),
     Ultrawide("Ultrawide (2560x1080)", R.string.dim_ultrawide, 2560, 1080),
-    TwitterHeader("Twitter Header (1500x500)", R.string.dim_twitter, 1500, 500);
+    TwitterHeader("Twitter Header (1500x500)", R.string.dim_twitter, 1500, 500),
+
+    // The sizes people actually upload, named after the place they upload them to:
+    // several platforms share a pixel size, and the name is how the size gets found.
+    FacebookPost("Facebook Post (1200x630)", R.string.dim_facebook_post, 1200, 630),
+    FacebookStory("Facebook Story (1080x1920)", R.string.dim_facebook_story, 1080, 1920),
+    InstagramPost("Instagram Post (1080x1080)", R.string.dim_instagram_post, 1080, 1080),
+    InstagramStory("Instagram Story/Reels (1080x1920)", R.string.dim_instagram_story, 1080, 1920),
+    YoutubeThumbnail("YouTube Thumbnail (1280x720)", R.string.dim_youtube_thumb, 1280, 720),
+    YoutubeShorts("YouTube Shorts (1080x1920)", R.string.dim_youtube_shorts, 1080, 1920),
+    XPost("X Post (1600x900)", R.string.dim_x_post, 1600, 900),
+    LinkedInPost("LinkedIn Post (1200x627)", R.string.dim_linkedin_post, 1200, 627);
 
     companion object {
         fun fromValue(value: String): ImageDimensions = entries.find { it.value == value } ?: Square

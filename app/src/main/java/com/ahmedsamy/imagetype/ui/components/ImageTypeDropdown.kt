@@ -160,6 +160,14 @@ fun getDropdownItemStringResId(option: String): Int {
         "3:4 (768x1024)" -> R.string.dim_3_4
         "Ultrawide (2560x1080)" -> R.string.dim_ultrawide
         "Twitter Header (1500x500)" -> R.string.dim_twitter
+        "Facebook Post (1200x630)" -> R.string.dim_facebook_post
+        "Facebook Story (1080x1920)" -> R.string.dim_facebook_story
+        "Instagram Post (1080x1080)" -> R.string.dim_instagram_post
+        "Instagram Story/Reels (1080x1920)" -> R.string.dim_instagram_story
+        "YouTube Thumbnail (1280x720)" -> R.string.dim_youtube_thumb
+        "YouTube Shorts (1080x1920)" -> R.string.dim_youtube_shorts
+        "X Post (1600x900)" -> R.string.dim_x_post
+        "LinkedIn Post (1200x627)" -> R.string.dim_linkedin_post
         "100% (High)" -> R.string.qual_high
         "80% (Medium)" -> R.string.qual_medium
         "60% (Low)" -> R.string.qual_low

@@ -51,6 +51,14 @@
     <string name="dim_3_4">3:4 (768x1024)</string>
     <string name="dim_ultrawide">Ultrawide (2560x1080)</string>
     <string name="dim_twitter">Cabeçalho do Twitter (1500x500)</string>
+    <string name="dim_facebook_post">Publicação do Facebook (1200x630)</string>
+    <string name="dim_facebook_story">Story do Facebook (1080x1920)</string>
+    <string name="dim_instagram_post">Publicação do Instagram (1080x1080)</string>
+    <string name="dim_instagram_story">Story/Reels do Instagram (1080x1920)</string>
+    <string name="dim_youtube_thumb">Miniatura do YouTube (1280x720)</string>
+    <string name="dim_youtube_shorts">YouTube Shorts (1080x1920)</string>
+    <string name="dim_x_post">Publicação do X (1600x900)</string>
+    <string name="dim_linkedin_post">Publicação do LinkedIn (1200x627)</string>
 
     <!-- Qualities -->
     <string name="qual_high" formatted="false">100% (Alta)</string>
