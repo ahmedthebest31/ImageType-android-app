@@ -147,10 +147,15 @@ jobs:
         run: |
           set -euo pipefail
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          # android-37 is the compileSdk: without it the build only works when the runner
-          # image happens to ship the platform already.
-          "$sdkmanager" --install "platforms;android-36" "platforms;android-37" "build-tools;36.0.0" > /dev/null
+          # API 37 is the compileSdk, and from API 36 on the platforms are published with a
+          # minor version, so the package id is "android-37.0": there is no "android-37" in
+          # the SDK index and asking for it fails the whole step.
+          "$sdkmanager" --install "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
           "$sdkmanager" --licenses > /dev/null || true
+          if [[ ! -d "$ANDROID_HOME/platforms/android-37.0" ]]; then
+            echo "::error title=API 37 platform missing::sdkmanager did not install platforms/android-37.0, and compileSdk 37 cannot build without it."
+            exit 1
+          fi
 
       - name: Run the unit tests and lint
         run: |
