@@ -89,6 +89,7 @@ jobs:
           if [[ -n "$tag" ]]; then
             case "${tag#v}" in
               1.2.1) expected_code=4 ;;
+              1.3.0) expected_code=5 ;;
               *)
                 echo "::error title=No versionCode recorded::Add the versionCode for ${tag#v} to the table in this step before releasing it."
                 exit 1
@@ -146,7 +147,9 @@ jobs:
         run: |
           set -euo pipefail
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          "$sdkmanager" --install "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          # android-37 is the compileSdk: without it the build only works when the runner
+          # image happens to ship the platform already.
+          "$sdkmanager" --install "platforms;android-36" "platforms;android-37" "build-tools;36.0.0" > /dev/null
           "$sdkmanager" --licenses > /dev/null || true
 
       - name: Run the unit tests and lint
