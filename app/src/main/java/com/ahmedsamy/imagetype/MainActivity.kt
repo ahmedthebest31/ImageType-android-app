@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ahmedsamy.imagetype.data.local.SmartPromptType
+import com.ahmedsamy.imagetype.ui.components.AppSnackbarHost
 import com.ahmedsamy.imagetype.ui.components.SmartPromptDialog
 import com.ahmedsamy.imagetype.ui.screens.TabEditorWorkspace
 import com.ahmedsamy.imagetype.ui.screens.TabLivePreviewWorkspace
