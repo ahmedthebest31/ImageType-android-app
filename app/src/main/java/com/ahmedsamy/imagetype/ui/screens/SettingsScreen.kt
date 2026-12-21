@@ -181,6 +181,7 @@ fun TabSettingsWorkspace(
 
             AccessibleToggleRow(
                 label = stringRes(R.string.haptic_toggle),
+                hint = stringRes(R.string.haptic_toggle_hint),
                 checked = hapticsEnabled,
                 onCheckedChange = {
                     viewModel.updateHaptics(it)
