@@ -12,6 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/ahmedthebest31/ImageType-android-app/releases/latest"><img src="https://img.shields.io/github/v/release/ahmedthebest31/ImageType-android-app?label=latest%20release" alt="Latest release"></a>
+  &nbsp;
+  <a href="https://github.com/ahmedthebest31/ImageType-android-app/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ahmedthebest31/ImageType-android-app?label=licence" alt="Licence: GPL-3.0"></a>
 </p>
 
 > **Blind-First** image editing: put your own words on a picture, with a screen reader, on a phone, with no connection.
