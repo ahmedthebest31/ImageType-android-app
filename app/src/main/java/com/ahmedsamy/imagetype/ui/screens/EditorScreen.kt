@@ -121,6 +121,7 @@ fun TabEditorWorkspace(
     val shareChooserTitleText = stringRes(R.string.share_chooser_title)
     val fontArabicFallbackText = stringRes(R.string.font_notice_arabic_fallback)
     val fontLoadFailedText = stringRes(R.string.font_notice_load_failed)
+    val fontRemovedText = stringRes(R.string.font_notice_removed)
 
     // A font that is not the one that was picked is announced once, when it changes.
     LaunchedEffect(fontNotice) {
@@ -131,6 +132,9 @@ fun TabEditorWorkspace(
 
             FontManager.FallbackReason.LOAD_FAILED ->
                 fontLoadFailedText.format(notice.requestedFamily)
+
+            FontManager.FallbackReason.REMOVED ->
+                fontRemovedText.format(notice.requestedFamily, notice.actualFamily)
 
             FontManager.FallbackReason.NONE -> return@LaunchedEffect
         }
@@ -346,10 +350,13 @@ fun TabEditorWorkspace(
             )
 
             val fontOptionLabels = FontManager.fontFamilies
+            val arabicGroup = stringRes(R.string.font_group_arabic)
+            val latinGroup = stringRes(R.string.font_group_latin)
             ImageTypeDropdown(
                 label = stringRes(R.string.font_family_label),
                 options = fontOptionLabels,
                 selectedOption = fontFamily,
+                groupOf = { if (FontManager.isArabicCapable(it)) arabicGroup else latinGroup },
                 onOptionSelected = { viewModel.setFontFamily(it) },
                 hapticFeedback = hapticFeedback,
                 hapticsEnabled = hapticsEnabled

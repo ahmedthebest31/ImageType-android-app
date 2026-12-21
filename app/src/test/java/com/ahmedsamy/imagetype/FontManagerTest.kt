@@ -5,6 +5,7 @@ import android.graphics.Typeface
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -73,7 +74,7 @@ class FontManagerTest {
 
     @Test
     fun arabicTextInALatinOnlyFamilyIsReportedAsAmiri() {
-        for (family in listOf("Oswald", "Open Sans", "Lato", "Montserrat", "Raleway")) {
+        for (family in listOf("Oswald", "Open Sans", "Montserrat")) {
             val resolved = FontManager.resolveTypeface(context, family, Typeface.NORMAL, isArabic = true)
             assertEquals(
                 "$family cannot draw Arabic and must say so",
@@ -87,11 +88,31 @@ class FontManagerTest {
 
     @Test
     fun arabicCapableFamiliesKeepArabicText() {
-        for (family in listOf("Cairo", "Amiri", "Noto Sans Arabic")) {
+        for (family in listOf("Cairo", "Amiri", "Noto Sans Arabic", "Reem Kufi", "Aref Ruqaa", "Lemonada")) {
             val resolved = FontManager.resolveTypeface(context, family, Typeface.NORMAL, isArabic = true)
             assertEquals(FontManager.FallbackReason.NONE, resolved.reason)
             assertEquals(family, resolved.actualFamily)
         }
+    }
+
+    @Test
+    fun aTemplateSavedWithARemovedFamilyFallsBackAndSaysSo() {
+        for (removed in listOf("Lato", "Raleway")) {
+            val resolved = FontManager.resolveTypeface(context, removed, Typeface.NORMAL, isArabic = false)
+            assertEquals("$removed is gone and must not be silent", FontManager.FallbackReason.REMOVED, resolved.reason)
+            assertEquals(FontManager.DEFAULT_FONT, resolved.actualFamily)
+            assertEquals(removed, resolved.requestedFamily)
+        }
+    }
+
+    @Test
+    fun boldIsDrawnFromARealFileWhereOneExists() {
+        assertTrue(FontManager.hasRealBold("Cairo"))
+        assertTrue(FontManager.hasRealBold("Amiri"))
+        assertFalse(FontManager.hasRealBold("Montserrat"))
+        val bold = FontManager.resolveTypeface(context, "Cairo", Typeface.BOLD, isArabic = false)
+        val regular = FontManager.resolveTypeface(context, "Cairo", Typeface.NORMAL, isArabic = false)
+        assertNotSame("bold has to be its own file, not the regular one", regular.typeface, bold.typeface)
     }
 
     @Test

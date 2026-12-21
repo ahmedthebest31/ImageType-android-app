@@ -1,17 +1,17 @@
 [versions]
 agp = "9.1.1"
-coreKtx = "1.18.0"
+coreKtx = "1.20.0"
 junit = "4.13.2"
 androidxTestCore = "1.7.0"
-lifecycleViewmodelCompose = "2.10.0"
-activityCompose = "1.12.4"
+lifecycleViewmodelCompose = "2.11.1"
+activityCompose = "1.13.1"
 kotlin = "2.2.10"
 composeBom = "2026.12.00"
-kotlinxCoroutinesAndroid = "1.10.2"
-kotlinxCoroutinesCore = "1.10.2"
+kotlinxCoroutinesAndroid = "1.11.0"
+kotlinxCoroutinesCore = "1.11.0"
 moshiKotlin = "1.15.2"
 datastorePreferences = "1.1.7"
-robolectric = "4.16.1"
+robolectric = "4.18.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

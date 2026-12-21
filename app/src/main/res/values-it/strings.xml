@@ -100,6 +100,9 @@
     <string name="text_position_label">Posizione</string>
     <string name="font_family_label">Carattere</string>
     <string name="font_style_label">Stile</string>
+    <string name="font_notice_removed">Il carattere %1$s non è più incluso, quindi viene usato %2$s.</string>
+    <string name="font_group_arabic">Caratteri arabi</string>
+    <string name="font_group_latin">Caratteri latini</string>
     <string name="font_family_system">Carattere di sistema</string>
     <string name="font_notice_arabic_fallback">%1$s non ha lettere arabe, quindi per questo testo viene usato %2$s.</string>
     <string name="font_notice_load_failed">Impossibile caricare %1$s, quindi viene usato il carattere di sistema.</string>

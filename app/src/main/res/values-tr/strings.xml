@@ -100,6 +100,9 @@
     <string name="text_position_label">Konum</string>
     <string name="font_family_label">Yazı tipi</string>
     <string name="font_style_label">Stil</string>
+    <string name="font_notice_removed">%1$s yazı tipi artık uygulamada yok, bunun yerine %2$s kullanılıyor.</string>
+    <string name="font_group_arabic">Arapça yazı tipleri</string>
+    <string name="font_group_latin">Latin yazı tipleri</string>
     <string name="font_family_system">Sistem yazı tipi</string>
     <string name="font_notice_arabic_fallback">%1$s Arapça harf içermiyor, bu metin için %2$s kullanılıyor.</string>
     <string name="font_notice_load_failed">%1$s yüklenemedi, bu yüzden sistem yazı tipi kullanılıyor.</string>

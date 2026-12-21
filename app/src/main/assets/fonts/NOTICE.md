@@ -8,20 +8,34 @@ All of them are licensed under the SIL Open Font License, Version 1.1, reproduce
 | --- | --- | --- | --- |
 | `amiri-regular.ttf` | Amiri | Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri). | bundled before this change; upstream https://github.com/aliftype/amiri |
 | `cairo-regular.ttf` | Cairo | Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo) | https://github.com/google/fonts/blob/main/ofl/cairo/Cairo%5Bslnt,wght%5D.ttf (Cairo 3.130, made into a static regular, see below) |
-| `lato-regular.ttf` | Lato | Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato" | https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wWw.ttf |
+| `cairo-bold.ttf` | Cairo | Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo) | https://github.com/google/fonts/blob/main/ofl/cairo/Cairo%5Bslnt,wght%5D.ttf (Cairo 3.130, instanced at weight 700, see below) |
+| `amiri-bold.ttf` | Amiri | Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri). | https://github.com/google/fonts/blob/main/ofl/amiri/Amiri-Bold.ttf |
+| `reemkufi-regular.ttf` | Reem Kufi | Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi), with Reserved Font Name "Josefin Sans". | https://github.com/google/fonts/blob/main/ofl/reemkufi/ReemKufi%5Bwght%5D.ttf (instanced at weight 400) |
+| `arefruqaa-regular.ttf` | Aref Ruqaa | Copyright 2015-2020 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10. | https://github.com/google/fonts/blob/main/ofl/arefruqaa/ArefRuqaa-Regular.ttf |
+| `lemonada-regular.ttf` | Lemonada | Copyright 2011 The Lemonada Project Authors (https://github.com/Gue3bara/Lemonada) | https://github.com/google/fonts/blob/main/ofl/lemonada/Lemonada%5Bwght%5D.ttf (instanced at weight 400) |
 | `montserrat-regular.ttf` | Montserrat | Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git) | https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Hw5aX8.ttf |
 | `notosansarabic-regular.ttf` | Noto Sans Arabic | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic) | https://fonts.gstatic.com/s/notosansarabic/v33/nwpxtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlhQ5l3sQWIHPqzCfyGyfuXqF.ttf |
 | `opensans-regular.ttf` | Open Sans | Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans) | https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVc.ttf |
 | `oswald-regular.ttf` | Oswald | Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont) | https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1_FvsUZiYA.ttf |
-| `raleway-regular.ttf` | Raleway | Copyright 2010 The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name "Raleway". | https://fonts.gstatic.com/s/raleway/v37/1Ptxg8zYS_SKggPN4iEgvnHyvveLxVvaorCIPrQ.ttf |
 
-The six files added in this change (Lato, Montserrat, Noto Sans Arabic, Open Sans, Oswald, Raleway) are the static 400-weight TrueType files Google Fonts serves for those families, fetched from the URLs above. They are the subsets Google serves by default: the five Latin families carry Latin, punctuation and the usual symbols, and Noto Sans Arabic carries Arabic and Latin. Characters outside those ranges are drawn with the device's own fallback font, as before.
+The files added in that change (Montserrat, Noto Sans Arabic, Open Sans, Oswald) are the static 400-weight TrueType files Google Fonts serves for those families, fetched from the URLs above.
+
+Lato and Raleway were removed: they were near-duplicates of Open Sans and Montserrat, and the space went to Arabic faces and to real bold weights, which the app did not have at all. They are the subsets Google serves by default: the five Latin families carry Latin, punctuation and the usual symbols, and Noto Sans Arabic carries Arabic and Latin. Characters outside those ranges are drawn with the device's own fallback font, as before.
 
 Amiri was already in the repository; its copyright line is recorded here for completeness.
 
 Cairo was already offered, but the file behind it was not a font: it was a GitHub "page not found" web page saved under a .ttf name, so Cairo never loaded and the default family drew as the system font.
 
 The Cairo file here comes from the Google Fonts repository, which publishes Cairo only as a variable font. Google's font API serves a Latin-only subset for Cairo when no text is requested, and that subset has no Arabic glyphs, so it is not used here. Instead the variable font was instanced at weight 400 and slant 0 with fonttools 4.65.0 (`fontTools.varLib.instancer`), then subset to Latin, Latin-1, general punctuation, currency, and the Arabic blocks (`fontTools.subset`), keeping all layout features so Arabic still shapes. Result: a static TrueType file, 74,888 bytes, family "Cairo", weight 400. The Cairo licence declares no Reserved Font Name, so the family name is kept.
+
+## The second set of changes
+
+- `cairo-bold.ttf` is the Cairo variable font instanced at weight 700 and slant 0, then subset to the same ranges as the regular file. Cairo declares no Reserved Font Name, so the family name is kept.
+- `amiri-bold.ttf` is Amiri's own Bold file, subset to the same ranges as the rest. Amiri declares no Reserved Font Name, so it is kept as Amiri.
+- `amiri-regular.ttf` is now the same file subset to those ranges rather than the full font, which is what paid for the bold cut without growing the app.
+- `reemkufi-regular.ttf` and `lemonada-regular.ttf` are their variable fonts instanced at weight 400 and subset. Reem Kufi reserves the name "Josefin Sans" and Lemonada reserves none, so neither name needed changing.
+- `arefruqaa-regular.ttf` is the static regular, subset. Aref Ruqaa reserves the name EURM10, not its own.
+- Subsetting keeps the same Unicode ranges as the rest of the folder and all layout features, so Arabic still shapes and the presentation forms are still there for text pasted from older documents.
 
 Every font in this folder is now checked by FontAssetIntegrityTest, which reads the bytes and requires a real font carrying the family name it is offered under, with the tables a renderer needs and a glyph for the scripts the family claims.
 

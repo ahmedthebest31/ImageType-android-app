@@ -100,6 +100,9 @@
     <string name="text_position_label">Posição</string>
     <string name="font_family_label">Fonte</string>
     <string name="font_style_label">Estilo</string>
+    <string name="font_notice_removed">O tipo de letra %1$s já não está incluído, por isso é usado %2$s.</string>
+    <string name="font_group_arabic">Tipos árabes</string>
+    <string name="font_group_latin">Tipos latinos</string>
     <string name="font_family_system">Fonte do sistema</string>
     <string name="font_notice_arabic_fallback">%1$s não tem letras árabes, por isso %2$s é usado neste texto.</string>
     <string name="font_notice_load_failed">Não foi possível carregar %1$s, por isso a fonte do sistema é usada.</string>

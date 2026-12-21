@@ -24,22 +24,45 @@ object FontManager {
     /** The device's own typeface, offered as an explicit choice. */
     const val SYSTEM_FONT = "System font"
 
+    /**
+     * The Arabic families come first, then the Latin ones, because that is the order the
+     * picker shows and the order this app's audience looks for them in.
+     */
     private val bundledFonts: Map<String, String> = linkedMapOf(
         "Cairo" to "fonts/cairo-regular.ttf",
         "Amiri" to "fonts/amiri-regular.ttf",
         "Noto Sans Arabic" to "fonts/notosansarabic-regular.ttf",
+        "Reem Kufi" to "fonts/reemkufi-regular.ttf",
+        "Aref Ruqaa" to "fonts/arefruqaa-regular.ttf",
+        "Lemonada" to "fonts/lemonada-regular.ttf",
         "Open Sans" to "fonts/opensans-regular.ttf",
         "Montserrat" to "fonts/montserrat-regular.ttf",
-        "Lato" to "fonts/lato-regular.ttf",
-        "Oswald" to "fonts/oswald-regular.ttf",
-        "Raleway" to "fonts/raleway-regular.ttf"
+        "Oswald" to "fonts/oswald-regular.ttf"
+    )
+
+    /**
+     * The families that ship a real 700. Bold is drawn from these files; for anything else
+     * the renderer synthesises it, which is why the list is short and explicit.
+     */
+    private val boldFonts: Map<String, String> = mapOf(
+        "Cairo" to "fonts/cairo-bold.ttf",
+        "Amiri" to "fonts/amiri-bold.ttf"
     )
 
     /** Families that carry Arabic glyphs, so Arabic text can stay in them. */
-    private val arabicFamilies: Set<String> = setOf("Cairo", "Amiri", "Noto Sans Arabic")
+    private val arabicFamilies: Set<String> = setOf(
+        "Cairo", "Amiri", "Noto Sans Arabic", "Reem Kufi", "Aref Ruqaa", "Lemonada"
+    )
 
     /** Names earlier versions offered as separate "system" fonts. Saved templates may still carry them. */
     private val legacySystemNames: Set<String> = setOf("Roboto", "Noto Sans", "Droid Sans")
+
+    /**
+     * Families this version stopped shipping. A template saved with one still has to open:
+     * it falls back to the default family, and the editor says so rather than leaving the
+     * person to wonder why their template looks different.
+     */
+    private val removedFamilies: Set<String> = setOf("Lato", "Raleway")
 
     private val typefaceCache = ConcurrentHashMap<String, Typeface>()
 
@@ -55,6 +78,12 @@ object FontManager {
     /** True when this family can draw Arabic without falling back. */
     fun isArabicCapable(family: String): Boolean = family in arabicFamilies
 
+    /** True when this family ships a real 700 rather than having bold synthesised. */
+    fun hasRealBold(family: String): Boolean = boldFonts.containsKey(family)
+
+    /** The default family a template falls back to when the one it names is gone. */
+    const val DEFAULT_FONT = "Cairo"
+
     /** Maps names from saved templates onto the choices this version actually offers. */
     fun normalize(family: String): String = when {
         bundledFonts.containsKey(family) -> family
@@ -68,6 +97,9 @@ object FontManager {
 
         /** The text is Arabic and the requested family has no Arabic glyphs. */
         ARABIC_UNSUPPORTED,
+
+        /** The family is no longer shipped, so the default family is drawn instead. */
+        REMOVED,
 
         /** The requested family is not in the APK or its file could not be read. */
         LOAD_FAILED
@@ -107,6 +139,15 @@ object FontManager {
             return Resolved(systemTypeface(style), requested, SYSTEM_FONT)
         }
 
+        if (requested in removedFamilies) {
+            return Resolved(
+                loadBundled(context, DEFAULT_FONT, style),
+                requested,
+                DEFAULT_FONT,
+                FallbackReason.REMOVED
+            )
+        }
+
         val selected = if (isArabic && !isArabicCapable(requested)) "Amiri" else requested
         val assetPath = bundledFonts[selected]
         if (assetPath == null) {
@@ -120,10 +161,7 @@ object FontManager {
         }
 
         return try {
-            val typeface = typefaceCache.getOrPut("$selected|$style") {
-                val base = Typeface.createFromAsset(context.assets, assetPath)
-                if (style != Typeface.NORMAL) Typeface.create(base, style) else base
-            }
+            val typeface = loadBundled(context, selected, style)
             val reason = if (selected != requested) {
                 FallbackReason.ARABIC_UNSUPPORTED
             } else {
@@ -140,6 +178,25 @@ object FontManager {
             )
         }
     }
+
+    /**
+     * A bundled family at the requested style. A real bold file is used when the family has
+     * one, so bold is a drawn weight rather than a thickened regular; italic is still
+     * synthesised, because no family ships an italic cut.
+     */
+    private fun loadBundled(context: Context, family: String, style: Int): Typeface =
+        typefaceCache.getOrPut("$family|$style") {
+            val regular = Typeface.createFromAsset(context.assets, bundledFonts.getValue(family))
+            val boldPath = boldFonts[family]
+            when {
+                boldPath != null && style and Typeface.BOLD != 0 -> {
+                    val bold = Typeface.createFromAsset(context.assets, boldPath)
+                    if (style and Typeface.ITALIC != 0) Typeface.create(bold, Typeface.ITALIC) else bold
+                }
+                style != Typeface.NORMAL -> Typeface.create(regular, style)
+                else -> regular
+            }
+        }
 
     private fun systemTypeface(style: Int): Typeface = Typeface.create("sans-serif", style)
 }

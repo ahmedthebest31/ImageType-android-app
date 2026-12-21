@@ -100,6 +100,9 @@
     <string name="text_position_label">Position</string>
     <string name="font_family_label">Police</string>
     <string name="font_style_label">Style</string>
+    <string name="font_notice_removed">La police %1$s n’est plus incluse, c’est donc %2$s qui est utilisée.</string>
+    <string name="font_group_arabic">Polices arabes</string>
+    <string name="font_group_latin">Polices latines</string>
     <string name="font_family_system">Police du système</string>
     <string name="font_notice_arabic_fallback">%1$s n\'a pas de lettres arabes, donc %2$s est utilisé pour ce texte.</string>
     <string name="font_notice_load_failed">%1$s n\'a pas pu être chargé, la police du système est utilisée à la place.</string>

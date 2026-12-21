@@ -100,6 +100,9 @@
     <string name="text_position_label">الموضع</string>
     <string name="font_family_label">الخط</string>
     <string name="font_style_label">النمط</string>
+    <string name="font_notice_removed">الخط %1$s لم يعد مضمّنًا في التطبيق، لذا يُستخدم %2$s بدلًا منه.</string>
+    <string name="font_group_arabic">خطوط عربية</string>
+    <string name="font_group_latin">خطوط لاتينية</string>
     <string name="font_family_system">خط النظام</string>
     <string name="font_notice_arabic_fallback">%1$s لا يحتوي على حروف عربية، لذا يُستخدم %2$s لهذا النص.</string>
     <string name="font_notice_load_failed">تعذّر تحميل %1$s، لذا يُستخدم خط النظام بدلًا منه.</string>

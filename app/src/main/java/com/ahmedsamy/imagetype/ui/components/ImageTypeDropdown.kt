@@ -25,6 +25,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.ahmedsamy.imagetype.R
 import com.ahmedsamy.imagetype.util.LocalAppLanguage
@@ -40,6 +42,9 @@ fun <T> ImageTypeDropdown(
     selectedOption: T,
     onOptionSelected: (T) -> Unit,
     getLabel: (T) -> String = { it.toString() },
+    // A non-null group name is shown as a heading above the first option of that group, so a
+    // long list can be read as sections instead of one run of names.
+    groupOf: (T) -> String? = { null },
     modifier: Modifier = Modifier,
     hapticFeedback: HapticFeedback? = null,
     hapticsEnabled: Boolean = true
@@ -101,7 +106,24 @@ fun <T> ImageTypeDropdown(
             onDismissRequest = { expanded = false },
             modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)
         ) {
+            var shownGroup: String? = null
             options.forEach { option ->
+                val group = groupOf(option)
+                if (group != null && group != shownGroup) {
+                    shownGroup = group
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = group,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.semantics { heading() }
+                            )
+                        },
+                        onClick = {},
+                        enabled = false
+                    )
+                }
                 DropdownMenuItem(
                     text = { Text(localizedGetLabel(option), style = MaterialTheme.typography.bodyLarge) },
                     onClick = {

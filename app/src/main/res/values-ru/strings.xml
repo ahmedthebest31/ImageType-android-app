@@ -100,6 +100,9 @@
     <string name="text_position_label">Положение</string>
     <string name="font_family_label">Шрифт</string>
     <string name="font_style_label">Стиль</string>
+    <string name="font_notice_removed">Шрифт %1$s больше не входит в приложение, поэтому используется %2$s.</string>
+    <string name="font_group_arabic">Арабские шрифты</string>
+    <string name="font_group_latin">Латинские шрифты</string>
     <string name="font_family_system">Системный шрифт</string>
     <string name="font_notice_arabic_fallback">В %1$s нет арабских букв, поэтому для этого текста используется %2$s.</string>
     <string name="font_notice_load_failed">Не удалось загрузить %1$s, поэтому используется системный шрифт.</string>

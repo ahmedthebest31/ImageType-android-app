@@ -100,6 +100,9 @@
     <string name="text_position_label">Posisi</string>
     <string name="font_family_label">Font</string>
     <string name="font_style_label">Gaya</string>
+    <string name="font_notice_removed">Font %1$s tidak lagi disertakan, jadi %2$s yang dipakai.</string>
+    <string name="font_group_arabic">Font Arab</string>
+    <string name="font_group_latin">Font Latin</string>
     <string name="font_family_system">Font sistem</string>
     <string name="font_notice_arabic_fallback">%1$s tidak memiliki huruf Arab, jadi %2$s dipakai untuk teks ini.</string>
     <string name="font_notice_load_failed">%1$s tidak dapat dimuat, jadi font sistem dipakai sebagai gantinya.</string>
