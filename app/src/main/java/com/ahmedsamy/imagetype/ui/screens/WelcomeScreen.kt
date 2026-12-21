@@ -34,11 +34,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -54,8 +59,17 @@ fun WelcomeScreen(
     onGetStarted: () -> Unit,
     onClose: (() -> Unit)? = null
 ) {
+    // The guide replaces the workspace rather than opening over it, so without this a screen
+    // reader stays wherever it was and never learns that the screen changed. Naming the pane
+    // and moving focus into it makes the change announced the moment it happens.
+    val focusRequester = remember { FocusRequester() }
+    val title = stringRes(R.string.welcome_title)
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
     Surface(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .focusRequester(focusRequester)
+            .semantics { paneTitle = title },
         color = MaterialTheme.colorScheme.background
     ) {
         Column(
@@ -87,7 +101,7 @@ fun WelcomeScreen(
             }
 
             Text(
-                text = stringRes(R.string.welcome_title),
+                text = title,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,

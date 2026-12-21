@@ -173,7 +173,7 @@
 
     <!-- Welcome Guide -->
     <string name="welcome_title">مرحبًا بك في ImageType</string>
-    <string name="welcome_subtitle">محرر نصوص للكتابة على الصور سريع وخفيف  ويعمل بدون إنترنت وخالٍ من الإعلانات، مصمم للمكفوفين.</string>
+    <string name="welcome_subtitle">محرر نصوص للكتابة على الصور سريع وخفيف، ويعمل بدون إنترنت وخالٍ من الإعلانات، مصمم لـ TalkBack وقارئات الشاشة.</string>
     <string name="welcome_highlights_title">لماذا سيعجبك</string>
     <string name="welcome_feature_fit_text">ملاءمة النص الذكي تضبط حجم كلماتك تلقائيًا لتملأ الصورة.</string>
     <string name="welcome_feature_typography">دعم كامل للكتابة من اليمين إلى اليسار والعكس وللغات المتعددة، بما في ذلك العربية.</string>
