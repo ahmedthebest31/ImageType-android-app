@@ -107,7 +107,6 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     // The screen-reader contract is checked in the semantics tree, not by eye.
     testImplementation(libs.androidx.compose.ui.test.junit4)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)

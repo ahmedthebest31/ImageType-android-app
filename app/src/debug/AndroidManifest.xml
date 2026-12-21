@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The Compose UI test rule needs an activity to host the content it renders. Compose's own
+    ui-test-manifest artifact adds one, but pulling it in makes AGP's navigation-resource task
+    fail to serialise under the configuration cache, so the activity is declared here instead.
+    This manifest only exists in the debug build, which is the only place the test runs.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <activity
+            android:name="androidx.activity.ComponentActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>
