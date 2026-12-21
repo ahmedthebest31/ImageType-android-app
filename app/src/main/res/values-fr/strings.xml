@@ -145,6 +145,10 @@
     <string name="template_deleted">Modèle supprimé</string>
     <string name="template_save_error">Impossible d\'enregistrer le modèle</string>
     <string name="template_delete_error">Impossible de supprimer le modèle</string>
+    <string name="template_exists_title">Ce nom est déjà pris</string>
+    <string name="template_exists_body">Une modèle nommée \"%1$s\" existe déjà. Remplacez-la, ou gardez-la et enregistrez celle-ci sous un autre nom.</string>
+    <string name="template_replace_action">Remplacer</string>
+    <string name="template_rename_action">Changer le nom</string>
     <string name="template_delete_title">Supprimer le modèle ?</string>
     <string name="template_delete_body">Le modèle %1$s sera supprimé. Cette action est irréversible.</string>
     <string name="cancel_action">Annuler</string>

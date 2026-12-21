@@ -51,6 +51,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -84,6 +85,9 @@ fun TabSettingsWorkspace(
     var templateInputName by remember { mutableStateOf("") }
     var selectedTemplate by remember { mutableStateOf<com.ahmedsamy.imagetype.util.Template?>(null) }
     var templatePendingDelete by remember { mutableStateOf<com.ahmedsamy.imagetype.util.Template?>(null) }
+    // A save that would replace a template of the same name waits here: nothing is written
+    // until the person says which of the two they meant.
+    var templatePendingReplace by remember { mutableStateOf<String?>(null) }
 
     val templateNameErrorText = stringRes(R.string.template_name_error)
     val shareAppTitleText = stringRes(R.string.share_app_title)
@@ -94,12 +98,60 @@ fun TabSettingsWorkspace(
     val templateDeleteTitleText = stringRes(R.string.template_delete_title)
     val templateDeleteBodyText = stringRes(R.string.template_delete_body)
     val templateSaveErrorText = stringRes(R.string.template_save_error)
+    val templateExistsTitleText = stringRes(R.string.template_exists_title)
+    val templateExistsBodyText = stringRes(R.string.template_exists_body)
+    val templateReplaceActionText = stringRes(R.string.template_replace_action)
+    val templateRenameActionText = stringRes(R.string.template_rename_action)
+    val successTemplateText = stringRes(R.string.success_template)
+    // Defined here rather than next to the button: the replace prompt above can reach it too,
+    // and a save must not be reachable from only one of the two places that can start one.
+    val saveTemplate: (String) -> Unit = { name ->
+        // Announced only once the write has landed, and the typed name is kept if it did not,
+        // so nothing is lost and nothing is claimed early.
+        viewModel.saveAsTemplate(name) { saved ->
+            scope.launch {
+                snackbarHostState.showSnackbar(
+                    if (saved) successTemplateText else templateSaveErrorText,
+                    duration = SnackbarDuration.Long
+                )
+            }
+            if (saved) templateInputName = ""
+        }
+    }
     val templateDeleteErrorText = stringRes(R.string.template_delete_error)
     val cancelText = stringRes(R.string.cancel_action)
     val officialWebsiteText = stringRes(R.string.official_website_button)
 
     // Deleting a template used to happen on the first tap of the bin icon, with no
     // way back, so it now asks first and names the template it will remove.
+    templatePendingReplace?.let { pendingName ->
+        AlertDialog(
+            onDismissRequest = { templatePendingReplace = null },
+            modifier = Modifier.semantics { paneTitle = templateExistsTitleText },
+            title = { Text(templateExistsTitleText) },
+            text = { Text(String.format(templateExistsBodyText, pendingName)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        templatePendingReplace = null
+                        saveTemplate(pendingName)
+                    },
+                    modifier = Modifier.testTag("template_replace_confirm")
+                ) {
+                    Text(templateReplaceActionText)
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { templatePendingReplace = null },
+                    modifier = Modifier.testTag("template_rename_confirm")
+                ) {
+                    Text(templateRenameActionText)
+                }
+            }
+        )
+    }
+
     templatePendingDelete?.let { pending ->
         AlertDialog(
             onDismissRequest = { templatePendingDelete = null },
@@ -203,25 +255,18 @@ fun TabSettingsWorkspace(
                 shape = RoundedCornerShape(12.dp)
             )
 
-            val successTemplateText = stringRes(R.string.success_template)
             FilledTonalButton(
                 onClick = {
                     if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                    if (templateInputName.isNotBlank()) {
-                        // Announced only once the write has landed, and the typed name is
-                        // kept if it did not, so nothing is lost and nothing is claimed early.
-                        val name = templateInputName
-                        viewModel.saveAsTemplate(name) { saved ->
-                            scope.launch {
-                                snackbarHostState.showSnackbar(
-                                    if (saved) successTemplateText else templateSaveErrorText,
-                                    duration = SnackbarDuration.Long
-                                )
-                            }
-                            if (saved) templateInputName = ""
-                        }
-                    } else {
+                    val name = templateInputName.trim()
+                    if (name.isBlank()) {
                         scope.launch { snackbarHostState.showSnackbar(templateNameErrorText, duration = SnackbarDuration.Long) }
+                    } else if (savedTemplates.any { it.name.trim().equals(name, ignoreCase = true) }) {
+                        // Replacing a template silently would let someone who cannot see the
+                        // screen lose a working one without ever knowing it happened.
+                        templatePendingReplace = name
+                    } else {
+                        saveTemplate(name)
                     }
                 },
                 modifier = Modifier

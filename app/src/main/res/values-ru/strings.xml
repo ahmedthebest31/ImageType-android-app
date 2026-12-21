@@ -143,6 +143,10 @@
     <string name="template_deleted">Шаблон удалён</string>
     <string name="template_save_error">Не удалось сохранить шаблон</string>
     <string name="template_delete_error">Не удалось удалить шаблон</string>
+    <string name="template_exists_title">Это имя уже занято</string>
+    <string name="template_exists_body">Шаблон с именем «%1$s» уже есть. Замените его или сохраните этот под другим именем.</string>
+    <string name="template_replace_action">Заменить</string>
+    <string name="template_rename_action">Изменить имя</string>
     <string name="template_delete_title">Удалить шаблон?</string>
     <string name="template_delete_body">Шаблон %1$s будет удалён. Отменить это нельзя.</string>
     <string name="cancel_action">Отмена</string>

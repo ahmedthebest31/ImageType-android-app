@@ -145,6 +145,10 @@
     <string name="template_deleted">Şablon silindi</string>
     <string name="template_save_error">Şablon kaydedilemedi</string>
     <string name="template_delete_error">Şablon silinemedi</string>
+    <string name="template_exists_title">Bu ad zaten kullanılıyor</string>
+    <string name="template_exists_body">\"%1$s\" adında bir şablon zaten var. Onu değiştirin, ya da bırakıp bunu başka bir adla kaydedin.</string>
+    <string name="template_replace_action">Değiştir</string>
+    <string name="template_rename_action">Adı değiştir</string>
     <string name="template_delete_title">Şablon silinsin mi?</string>
     <string name="template_delete_body">%1$s silinecek. Bu işlem geri alınamaz.</string>
     <string name="cancel_action">İptal</string>

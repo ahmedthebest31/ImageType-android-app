@@ -145,6 +145,10 @@
     <string name="template_deleted">Modello eliminato</string>
     <string name="template_save_error">Impossibile salvare il modello</string>
     <string name="template_delete_error">Impossibile eliminare il modello</string>
+    <string name="template_exists_title">Quel nome è già in uso</string>
+    <string name="template_exists_body">Esiste già un modello chiamato \"%1$s\". Puoi sostituirlo, oppure tenerlo e salvare questo con un altro nome.</string>
+    <string name="template_replace_action">Sostituisci</string>
+    <string name="template_rename_action">Cambia il nome</string>
     <string name="template_delete_title">Eliminare il modello?</string>
     <string name="template_delete_body">Il modello %1$s verrà eliminato. L\'operazione non può essere annullata.</string>
     <string name="cancel_action">Annulla</string>

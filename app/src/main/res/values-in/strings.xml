@@ -143,6 +143,10 @@
     <string name="template_deleted">Template dihapus</string>
     <string name="template_save_error">Templat tidak bisa disimpan</string>
     <string name="template_delete_error">Templat tidak bisa dihapus</string>
+    <string name="template_exists_title">Nama itu sudah dipakai</string>
+    <string name="template_exists_body">Template bernama \"%1$s\" sudah ada. Ganti template itu, atau biarkan dan simpan yang ini dengan nama lain.</string>
+    <string name="template_replace_action">Ganti</string>
+    <string name="template_rename_action">Ubah nama</string>
     <string name="template_delete_title">Hapus templat?</string>
     <string name="template_delete_body">%1$s akan dihapus. Tindakan ini tidak bisa dibatalkan.</string>
     <string name="cancel_action">Batal</string>

@@ -145,6 +145,10 @@
     <string name="template_deleted">Template gelöscht</string>
     <string name="template_save_error">Vorlage konnte nicht gespeichert werden</string>
     <string name="template_delete_error">Vorlage konnte nicht gelöscht werden</string>
+    <string name="template_exists_title">Dieser Name ist schon vergeben</string>
+    <string name="template_exists_body">Eine Vorlage namens \"%1$s\" gibt es bereits. Ersetzen Sie sie, oder behalten Sie sie und speichern diese unter einem anderen Namen.</string>
+    <string name="template_replace_action">Ersetzen</string>
+    <string name="template_rename_action">Namen ändern</string>
     <string name="template_delete_title">Vorlage löschen?</string>
     <string name="template_delete_body">%1$s wird gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="cancel_action">Abbrechen</string>

@@ -143,6 +143,10 @@
     <string name="template_deleted">Template deleted</string>
     <string name="template_save_error">Could not save the template</string>
     <string name="template_delete_error">Could not delete the template</string>
+    <string name="template_exists_title">That name is taken</string>
+    <string name="template_exists_body">A template called \"%1$s\" already exists. Replace it, or keep it and save this one under another name.</string>
+    <string name="template_replace_action">Replace</string>
+    <string name="template_rename_action">Change the name</string>
     <string name="template_delete_title">Delete template?</string>
     <string name="template_delete_body">%1$s will be deleted. This cannot be undone.</string>
     <string name="cancel_action">Cancel</string>

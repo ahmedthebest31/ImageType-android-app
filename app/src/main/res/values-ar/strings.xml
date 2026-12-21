@@ -143,6 +143,10 @@
     <string name="template_deleted">تم حذف القالب</string>
     <string name="template_save_error">لم يُحفظ القالب</string>
     <string name="template_delete_error">لم يُحذف القالب</string>
+    <string name="template_exists_title">الاسم مستخدم بالفعل</string>
+    <string name="template_exists_body">يوجد قالب باسم \"%1$s\" بالفعل. يمكنك استبداله، أو الاحتفاظ به وحفظ هذا القالب باسم آخر.</string>
+    <string name="template_replace_action">استبدال</string>
+    <string name="template_rename_action">تغيير الاسم</string>
     <string name="template_delete_title">حذف القالب؟</string>
     <string name="template_delete_body">سيُحذف القالب %1$s. لا يمكن التراجع عن الحذف.</string>
     <string name="cancel_action">إلغاء</string>
