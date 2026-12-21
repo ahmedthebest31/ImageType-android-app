@@ -37,11 +37,13 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,12 +84,16 @@ fun TabSettingsWorkspace(
     val hapticsEnabled by viewModel.hapticsEnabled.collectAsState()
     val savedTemplates by viewModel.savedTemplates.collectAsState()
 
-    var templateInputName by remember { mutableStateOf("") }
+    // rememberSaveable, not remember: a rotation mid-typing used to wipe the name, and a
+    // rotation with a prompt open used to close it and lose the decision.
+    var templateInputName by rememberSaveable { mutableStateOf("") }
     var selectedTemplate by remember { mutableStateOf<com.ahmedsamy.imagetype.util.Template?>(null) }
-    var templatePendingDelete by remember { mutableStateOf<com.ahmedsamy.imagetype.util.Template?>(null) }
+    // The id, not the template: it is the part that survives rotation, and the template is
+    // looked up from the list when the prompt is drawn.
+    var templatePendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
     // A save that would replace a template of the same name waits here: nothing is written
     // until the person says which of the two they meant.
-    var templatePendingReplace by remember { mutableStateOf<String?>(null) }
+    var templatePendingReplace by rememberSaveable { mutableStateOf<String?>(null) }
 
     val templateNameErrorText = stringRes(R.string.template_name_error)
     val shareAppTitleText = stringRes(R.string.share_app_title)
@@ -98,6 +104,20 @@ fun TabSettingsWorkspace(
     val templateDeleteTitleText = stringRes(R.string.template_delete_title)
     val templateDeleteBodyText = stringRes(R.string.template_delete_body)
     val templateSaveErrorText = stringRes(R.string.template_save_error)
+    val templateUnreadableText = stringRes(R.string.template_unreadable)
+    val unreadableTemplates by viewModel.unreadableTemplates.collectAsState()
+    LaunchedEffect(unreadableTemplates) {
+        val count = unreadableTemplates
+        if (count > 0) {
+            // Said once, and only when there is something to say: the templates that did
+            // read are on screen, so this is the missing half of the story.
+            snackbarHostState.showSnackbar(
+                String.format(templateUnreadableText, count),
+                duration = SnackbarDuration.Long
+            )
+            viewModel.consumeUnreadableTemplatesNotice()
+        }
+    }
     val templateExistsTitleText = stringRes(R.string.template_exists_title)
     val templateExistsBodyText = stringRes(R.string.template_exists_body)
     val templateReplaceActionText = stringRes(R.string.template_replace_action)
@@ -152,9 +172,12 @@ fun TabSettingsWorkspace(
         )
     }
 
+    val templatePendingDelete = templatePendingDeleteId?.let { id ->
+        savedTemplates.firstOrNull { it.id == id }
+    }
     templatePendingDelete?.let { pending ->
         AlertDialog(
-            onDismissRequest = { templatePendingDelete = null },
+            onDismissRequest = { templatePendingDeleteId = null },
             title = { Text(templateDeleteTitleText, style = MaterialTheme.typography.titleLarge) },
             text = {
                 Text(
@@ -165,7 +188,7 @@ fun TabSettingsWorkspace(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        templatePendingDelete = null
+                        templatePendingDeleteId = null
                         viewModel.deleteTemplate(pending) { deleted ->
                             scope.launch {
                                 snackbarHostState.showSnackbar(
@@ -181,7 +204,7 @@ fun TabSettingsWorkspace(
             },
             dismissButton = {
                 TextButton(
-                    onClick = { templatePendingDelete = null },
+                    onClick = { templatePendingDeleteId = null },
                     modifier = Modifier.testTag("template_delete_cancel")
                 ) { Text(cancelText) }
             }
@@ -316,7 +339,7 @@ fun TabSettingsWorkspace(
                     IconButton(
                         onClick = {
                             if (hapticsEnabled) hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                            templatePendingDelete = selectedTemplate
+                            templatePendingDeleteId = selectedTemplate?.id
                         },
                         modifier = Modifier.testTag("template_delete_button")
                     ) {

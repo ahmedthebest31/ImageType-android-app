@@ -145,6 +145,7 @@
     <string name="delete_template_button">Удалить</string>
     <string name="template_deleted">Шаблон удалён</string>
     <string name="template_save_error">Не удалось сохранить шаблон</string>
+    <string name="template_unreadable">Не удалось прочитать сохранённые шаблоны: %1$d. Остальные загружены нормально.</string>
     <string name="template_delete_error">Не удалось удалить шаблон</string>
     <string name="template_exists_title">Это имя уже занято</string>
     <string name="template_exists_body">Шаблон с именем «%1$s» уже есть. Замените его или сохраните этот под другим именем.</string>

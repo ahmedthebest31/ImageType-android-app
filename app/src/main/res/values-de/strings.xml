@@ -147,6 +147,7 @@
     <string name="delete_template_button">Löschen</string>
     <string name="template_deleted">Template gelöscht</string>
     <string name="template_save_error">Vorlage konnte nicht gespeichert werden</string>
+    <string name="template_unreadable">%1$d gespeicherte Vorlage(n) konnten nicht gelesen werden. Der Rest wurde normal geladen.</string>
     <string name="template_delete_error">Vorlage konnte nicht gelöscht werden</string>
     <string name="template_exists_title">Dieser Name ist schon vergeben</string>
     <string name="template_exists_body">Eine Vorlage namens \"%1$s\" gibt es bereits. Ersetzen Sie sie, oder behalten Sie sie und speichern diese unter einem anderen Namen.</string>

@@ -147,6 +147,7 @@
     <string name="delete_template_button">Eliminar</string>
     <string name="template_deleted">Plantilla eliminada</string>
     <string name="template_save_error">No se pudo guardar la plantilla</string>
+    <string name="template_unreadable">No se pudieron leer %1$d plantilla(s) guardada(s). El resto se cargó con normalidad.</string>
     <string name="template_delete_error">No se pudo eliminar la plantilla</string>
     <string name="template_exists_title">Ese nombre ya está en uso</string>
     <string name="template_exists_body">Ya existe una plantilla llamada \"%1$s\". Puedes reemplazarla, o conservarla y guardar esta con otro nombre.</string>

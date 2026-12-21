@@ -145,6 +145,7 @@
     <string name="delete_template_button">Hapus</string>
     <string name="template_deleted">Template dihapus</string>
     <string name="template_save_error">Templat tidak bisa disimpan</string>
+    <string name="template_unreadable">%1$d template tersimpan tidak dapat dibaca. Sisanya dimuat dengan normal.</string>
     <string name="template_delete_error">Templat tidak bisa dihapus</string>
     <string name="template_exists_title">Nama itu sudah dipakai</string>
     <string name="template_exists_body">Template bernama \"%1$s\" sudah ada. Ganti template itu, atau biarkan dan simpan yang ini dengan nama lain.</string>

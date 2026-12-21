@@ -145,6 +145,7 @@
     <string name="delete_template_button">Delete</string>
     <string name="template_deleted">Template deleted</string>
     <string name="template_save_error">Could not save the template</string>
+    <string name="template_unreadable">Could not read %1$d saved template(s). The rest loaded normally.</string>
     <string name="template_delete_error">Could not delete the template</string>
     <string name="template_exists_title">That name is taken</string>
     <string name="template_exists_body">A template called \"%1$s\" already exists. Replace it, or keep it and save this one under another name.</string>

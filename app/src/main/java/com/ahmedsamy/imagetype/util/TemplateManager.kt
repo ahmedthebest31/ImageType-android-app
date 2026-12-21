@@ -28,18 +28,59 @@ data class Template(
     val bgImage: String? = null
 )
 
+/**
+ * What came back from the stored template list.
+ *
+ * [unreadable] counts the entries that could not be parsed and were skipped. [failed] means
+ * the stored value could not be read at all, and nothing may be written over it.
+ */
+data class TemplateReadResult(
+    val templates: List<Template>,
+    val unreadable: Int = 0,
+    val failed: Boolean = false
+)
+
+/**
+ * Reads the stored templates one entry at a time.
+ *
+ * The list used to be parsed in a single call, so the first malformed entry threw and took
+ * every other template with it: the editor showed an empty list, and the next save wrote
+ * that empty list over the stored JSON. Each entry is parsed on its own now, and the ones
+ * that read are kept.
+ */
 class TemplateSerializer {
-    private val templateListType = Types.newParameterizedType(List::class.java, Template::class.java)
-    private val templatesAdapter = Moshi.Builder()
-        .addLast(KotlinJsonAdapterFactory())
-        .build()
-        .adapter<List<Template>>(templateListType)
+    private val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
+    private val listType = Types.newParameterizedType(List::class.java, Template::class.java)
+    private val rawListType = Types.newParameterizedType(List::class.java, Any::class.java)
+    private val templatesAdapter = moshi.adapter<List<Template>>(listType)
+    private val rawListAdapter = moshi.adapter<List<Any?>>(rawListType)
+    private val entryAdapter = moshi.adapter(Any::class.java)
+    private val templateAdapter = moshi.adapter(Template::class.java)
 
-    fun fromJson(json: String): List<Template> {
-        return templatesAdapter.fromJson(json) ?: emptyList()
+    fun read(json: String): TemplateReadResult {
+        val trimmed = json.trim()
+        if (trimmed.isEmpty() || trimmed == "null") return TemplateReadResult(emptyList())
+
+        val raw = try {
+            rawListAdapter.fromJson(trimmed)
+        } catch (e: Exception) {
+            null
+        } ?: return TemplateReadResult(emptyList(), failed = true)
+
+        val kept = ArrayList<Template>(raw.size)
+        var unreadable = 0
+        for (entry in raw) {
+            val template = try {
+                entryAdapter.toJson(entry).let { templateAdapter.fromJson(it) }
+            } catch (e: Exception) {
+                null
+            }
+            if (template != null) kept += template else unreadable++
+        }
+        return TemplateReadResult(kept, unreadable)
     }
 
-    fun toJson(templates: List<Template>): String {
-        return templatesAdapter.toJson(templates)
-    }
+    fun fromJson(json: String): List<Template> = read(json).templates
+
+    fun toJson(templates: List<Template>): String = templatesAdapter.toJson(templates)
 }

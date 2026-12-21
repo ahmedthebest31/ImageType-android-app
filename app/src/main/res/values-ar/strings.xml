@@ -145,6 +145,7 @@
     <string name="delete_template_button">حذف</string>
     <string name="template_deleted">تم حذف القالب</string>
     <string name="template_save_error">لم يُحفظ القالب</string>
+    <string name="template_unreadable">تعذّرت قراءة %1$d من القوالب المحفوظة. أما الباقي فتم تحميله بشكل سليم.</string>
     <string name="template_delete_error">لم يُحذف القالب</string>
     <string name="template_exists_title">الاسم مستخدم بالفعل</string>
     <string name="template_exists_body">يوجد قالب باسم \"%1$s\" بالفعل. يمكنك استبداله، أو الاحتفاظ به وحفظ هذا القالب باسم آخر.</string>

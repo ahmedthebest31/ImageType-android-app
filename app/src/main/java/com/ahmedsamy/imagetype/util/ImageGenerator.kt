@@ -1,5 +1,6 @@
 package com.ahmedsamy.imagetype.util
 
+import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -64,7 +65,11 @@ class ImageGenerator(private val context: Context) {
             val width = dimensions.width
             val height = dimensions.height
 
-            val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+            // A JPEG save throws the alpha away anyway, so a picture that is not transparent
+            // is drawn in RGB_565 and costs half the memory. Transparent output still needs
+            // all four channels.
+            val config = if (bgType == BgType.Transparent) Bitmap.Config.ARGB_8888 else Bitmap.Config.RGB_565
+            val bitmap = Bitmap.createBitmap(width, height, config)
             val canvas = Canvas(bitmap)
 
             drawBackground(canvas, width, height, bgType, bgColor, bgImageUri)
@@ -281,6 +286,9 @@ class ImageGenerator(private val context: Context) {
                         if (sourceBitmap != null) {
                             val scaledBg = scaleCenterCrop(sourceBitmap, w, h)
                             canvas.drawBitmap(scaledBg, 0f, 0f, paint)
+                            // The scaled copy is this call's own; the decoded source stays
+                            // cached for the next frame.
+                            if (scaledBg !== sourceBitmap && !scaledBg.isRecycled) scaledBg.recycle()
                         } else {
                             paint.color = Color.DKGRAY
                             canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
@@ -317,6 +325,15 @@ class ImageGenerator(private val context: Context) {
         return sampleSize
     }
 
+    /**
+     * How large a background is allowed to decode on this device. A phone that reports itself
+     * as low on memory gets half the bound, which is a quarter of the pixels.
+     */
+    private val maxBound: Int by lazy {
+        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+        if (activityManager?.isLowRamDevice == true) MAX_BOUND / 2 else MAX_BOUND
+    }
+
     private fun loadUriBitmap(uri: Uri): Bitmap? {
         if (uri == cachedBgUri && cachedBgBitmap != null && !cachedBgBitmap!!.isRecycled) {
             return cachedBgBitmap
@@ -328,12 +345,16 @@ class ImageGenerator(private val context: Context) {
                 BitmapFactory.decodeStream(stream, null, bounds)
             }
 
-            val sampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight)
+            val sampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight, maxBound)
 
             val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
             val bitmap = contentResolver.openInputStream(uri)?.use { stream ->
                 BitmapFactory.decodeStream(stream, null, options)
             }
+            // The bitmap being replaced is the renderer's own cache, so it can be freed here
+            // without touching anything the screen is drawing.
+            val previous = cachedBgBitmap
+            if (previous != null && previous !== bitmap && !previous.isRecycled) previous.recycle()
             cachedBgUri = uri
             cachedBgBitmap = bitmap
             bitmap

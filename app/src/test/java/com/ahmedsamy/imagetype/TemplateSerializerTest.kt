@@ -62,6 +62,29 @@ class TemplateSerializerTest {
     }
 
     @Test
+    fun oneUnreadableTemplateDoesNotTakeTheOthersWithIt() {
+        val json = """[
+            {"id":"1","name":"Good","text":"Hi","fitText":true,"fontSize":60.0,"textPosition":"Center","fontFamily":"Cairo","fontStyle":"Regular","textColor":"White","textShadow":true,"dimensions":"Square (1080x1080)","bgType":"Solid Color","bgColor":"Black","imageQuality":"100% (High)"},
+            {"id":"2","name":"Broken"},
+            {"id":"3","name":"Also good","text":"There","fitText":false,"fontSize":40.0,"textPosition":"Top Left","fontFamily":"Amiri","fontStyle":"Bold","textColor":"Red","textShadow":false,"dimensions":"HD (1280x720)","bgType":"Transparent","bgColor":"N/A","imageQuality":"80% (Medium)"}
+        ]"""
+
+        val result = serializer.read(json)
+
+        assertEquals(2, result.templates.size)
+        assertEquals(listOf("Good", "Also good"), result.templates.map { it.name })
+        assertEquals(1, result.unreadable)
+        assertTrue("a partial read is not a failure", !result.failed)
+    }
+
+    @Test
+    fun aStoredListThatCannotBeReadAtAllIsReportedAsAFailure() {
+        val result = serializer.read("""{"not":"a list"}""")
+        assertTrue("nothing may be written over a list that was not read", result.failed)
+        assertTrue(result.templates.isEmpty())
+    }
+
+    @Test
     fun fromJsonNullLiteralReturnsEmptyList() {
         val result = serializer.fromJson("null")
         assertTrue(result.isEmpty())

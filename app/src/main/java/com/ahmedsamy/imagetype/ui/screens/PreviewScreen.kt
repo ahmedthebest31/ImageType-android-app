@@ -77,12 +77,15 @@ fun TabLivePreviewWorkspace(
     // would be constant chatter, so this stays here, where the preview is being watched.
     var wasRendering by remember { mutableStateOf(false) }
     val imageReadyText = stringRes(R.string.image_ready)
-    LaunchedEffect(isRendering) {
+    val renderErrorText = stringRes(R.string.render_error)
+    LaunchedEffect(isRendering, renderFailed) {
         if (isRendering) {
             wasRendering = true
         } else if (wasRendering) {
             wasRendering = false
-            snackbarHostState.showSnackbar(imageReadyText)
+            // One outcome, not two: a failed render used to announce "Image ready" and then
+            // the error, which tells a screen reader user the opposite of what happened.
+            snackbarHostState.showSnackbar(if (renderFailed) renderErrorText else imageReadyText)
         }
     }
 

@@ -140,12 +140,16 @@ object FontManager {
         }
 
         if (requested in removedFamilies) {
-            return Resolved(
-                loadBundled(context, DEFAULT_FONT, style),
-                requested,
-                DEFAULT_FONT,
-                FallbackReason.REMOVED
-            )
+            // Guarded like every other load: this runs from the view model's constructor, so
+            // an unreadable default font would take the app down at launch instead of
+            // falling back to the system font and saying so.
+            val fallback = try {
+                loadBundled(context, DEFAULT_FONT, style)
+            } catch (e: Exception) {
+                Log.e(TAG, "The default font could not be loaded while replacing \"$requested\"", e)
+                systemTypeface(style)
+            }
+            return Resolved(fallback, requested, DEFAULT_FONT, FallbackReason.REMOVED)
         }
 
         val selected = if (isArabic && !isArabicCapable(requested)) "Amiri" else requested

@@ -147,6 +147,7 @@
     <string name="delete_template_button">Supprimer</string>
     <string name="template_deleted">Modèle supprimé</string>
     <string name="template_save_error">Impossible d\'enregistrer le modèle</string>
+    <string name="template_unreadable">%1$d modèle(s) enregistré(s) n’ont pas pu être lu(s). Le reste a été chargé normalement.</string>
     <string name="template_delete_error">Impossible de supprimer le modèle</string>
     <string name="template_exists_title">Ce nom est déjà pris</string>
     <string name="template_exists_body">Une modèle nommée \"%1$s\" existe déjà. Remplacez-la, ou gardez-la et enregistrez celle-ci sous un autre nom.</string>

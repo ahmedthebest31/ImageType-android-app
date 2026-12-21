@@ -147,6 +147,7 @@
     <string name="delete_template_button">Sil</string>
     <string name="template_deleted">Şablon silindi</string>
     <string name="template_save_error">Şablon kaydedilemedi</string>
+    <string name="template_unreadable">Kayıtlı %1$d şablon okunamadı. Kalanlar normal şekilde yüklendi.</string>
     <string name="template_delete_error">Şablon silinemedi</string>
     <string name="template_exists_title">Bu ad zaten kullanılıyor</string>
     <string name="template_exists_body">\"%1$s\" adında bir şablon zaten var. Onu değiştirin, ya da bırakıp bunu başka bir adla kaydedin.</string>

@@ -145,6 +145,7 @@
     <string name="delete_template_button">Excluir</string>
     <string name="template_deleted">Modelo excluído</string>
     <string name="template_save_error">Não foi possível salvar o modelo</string>
+    <string name="template_unreadable">Não foi possível ler %1$d modelo(s) guardado(s). Os restantes foram carregados.</string>
     <string name="template_delete_error">Não foi possível excluir o modelo</string>
     <string name="template_exists_title">Esse nome já está em uso</string>
     <string name="template_exists_body">Já existe um modelo chamado \"%1$s\". Pode substituí-lo, ou mantê-lo e guardar este com outro nome.</string>

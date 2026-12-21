@@ -134,6 +134,16 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     private val _savedTemplates = MutableStateFlow<List<Template>>(emptyList())
     val savedTemplates: StateFlow<List<Template>> = _savedTemplates.asStateFlow()
 
+    /** How many stored templates could not be read, so the screen can say so once. */
+    private val _unreadableTemplates = MutableStateFlow(0)
+    val unreadableTemplates: StateFlow<Int> = _unreadableTemplates.asStateFlow()
+
+    /**
+     * Set when the stored list could not be read at all. A save is refused while it is set,
+     * because writing over a list that was never read is how templates get lost.
+     */
+    private var templatesUnreadable = false
+
     private val _selectedTab = MutableStateFlow(0)
     val selectedTab: StateFlow<Int> = _selectedTab.asStateFlow()
 
@@ -164,11 +174,20 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
         viewModelScope.launch {
             preferencesManager.templatesFlow.collect { json ->
-                try {
-                    _savedTemplates.value = templateSerializer.fromJson(json) ?: emptyList()
+                val result = try {
+                    templateSerializer.read(json)
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed loading templates JSON block", e)
+                    TemplateReadResult(emptyList(), failed = true)
                 }
+                templatesUnreadable = result.failed
+                if (result.failed) {
+                    Log.e(TAG, "The stored template list could not be read; saving is blocked")
+                }
+                // A failed read never clears what is on screen: an empty list shown because
+                // the read broke looks exactly like having no templates.
+                if (!result.failed) _savedTemplates.value = result.templates
+                _unreadableTemplates.value = result.unreadable
             }
         }
 
@@ -372,6 +391,9 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    /** Called once the count of unreadable templates has been shown. */
+    fun consumeUnreadableTemplatesNotice() { _unreadableTemplates.value = 0 }
+
     fun deleteTemplate(template: Template, onFinished: (Boolean) -> Unit = {}) {
         val previousList = _savedTemplates.value
         val currentList = previousList.toMutableList()
@@ -395,6 +417,13 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         onFinished: (Boolean) -> Unit,
         afterPersisted: suspend () -> Unit = {}
     ) {
+        if (templatesUnreadable) {
+            // Never write over a list that was not read: that is how one bad entry used to
+            // become an empty list on disk.
+            Log.e(TAG, "Refusing to save templates: the stored list could not be read")
+            onFinished(false)
+            return
+        }
         viewModelScope.launch {
             val json = templateSerializer.toJson(updated)
             val saved = writePreferences { preferencesManager.saveTemplates(json) }
@@ -404,6 +433,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
             } else {
                 afterPersisted()
             }
+            if (saved) _unreadableTemplates.value = 0
             onFinished(saved)
         }
     }
