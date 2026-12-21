@@ -17,7 +17,7 @@ plugins {
 
 android {
     namespace = "com.ahmedsamy.imagetype"
-    compileSdk = 36
+    compileSdk = 37
     
     defaultConfig {
         applicationId = "com.ahmedsamy.imagetype"
