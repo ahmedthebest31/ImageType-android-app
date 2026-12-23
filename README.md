@@ -11,9 +11,9 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/ahmedthebest31/ImageType-android-app/releases/latest"><img src="https://img.shields.io/github/v/release/ahmedthebest31/ImageType-android-app?label=latest%20release" alt="Latest release"></a>
+  <a href="https://github.com/ahmedthebest31/ImageType-android-app/releases/latest"><img src="https://img.shields.io/github/v/release/ahmedthebest31/ImageType-android-app?label=latest%20release" alt="latest release: v1.3.0"></a>
   &nbsp;
-  <a href="https://github.com/ahmedthebest31/ImageType-android-app/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ahmedthebest31/ImageType-android-app?label=licence" alt="Licence: GPL-3.0"></a>
+  <a href="https://github.com/ahmedthebest31/ImageType-android-app/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ahmedthebest31/ImageType-android-app?label=licence" alt="licence: GPL-3.0"></a>
 </p>
 
 > Add text to any photo, with full screen-reader support: equally usable by blind and sighted people.
