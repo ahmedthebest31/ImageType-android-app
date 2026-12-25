@@ -168,7 +168,7 @@ jobs:
 
       - name: Upload the release lint report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lint-release
           path: app/build/reports/lint-results-release.html
@@ -384,7 +384,7 @@ jobs:
           cat out/BUILD-INFO.txt
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ImageType-${{ steps.ver.outputs.version }}
           path: out/*
